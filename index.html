@@ -93,12 +93,15 @@ dialog{width:min(760px,calc(100vw - 20px));max-height:92dvh;border:0;border-radi
 .tabs{display:flex;gap:8px;margin-bottom:16px}.tabs a{flex:1;max-width:240px;justify-content:center}.tabs a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tag{display:inline-block;font-weight:600;font-size:13px;border-radius:12px;padding:2px 10px;margin:4px 6px 0 0;background:var(--bg)}.tag.i3{background:var(--btn);color:#fff}.tag.i2{background:light-dark(#fed7aa,#4a2412);color:light-dark(#431407,#ffe7d1)}
 .prob h4{margin-top:12px}.prob .pre{margin:0}.prob .t{font:600 21px/1.25 Outfit,sans-serif;color:var(--ink);overflow-wrap:anywhere}
-details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--acc)}summary::before{content:'+';font-size:20px}details[open] summary::before{content:'–'}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--acc)}summary::before{content:'+';font-size:20px}details[open] summary::before{content:'–'}
 .links{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:2px}.links li{padding-block:6px;overflow-wrap:anywhere}.links b{font-weight:600}.links .meta{white-space:nowrap}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.filters [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .checks{display:flex;flex-wrap:wrap;gap:4px 16px}.checks label{display:flex;align-items:center;gap:8px;min-height:36px;font-weight:400}.checks input{width:18px;min-height:18px;height:18px;margin:0}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:15px;padding:0}
 body.view :is(.ed,#addBtn,#tform,#mform,[data-act=add],[data-act=edit],[data-act=del],[data-act=notes],[data-act=ask],[data-act=tdone],[data-act=tedit],[data-act=grade],[data-act=later],[data-act=backup]),body:not(.view) .vw{display:none}
 .days .meta{margin:10px 0 2px;font-weight:600}.days li.now{outline:2px solid var(--btn);outline-offset:-2px;border-radius:18px}.days .q{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding-block:5px}.days .q a{color:var(--ink);font-weight:600;overflow-wrap:anywhere}.cal em.k{color:var(--soft)}
+.sec{scroll-margin-top:12px}.sec h3{font-size:22px}.sec table{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:16px}.sec th,.sec td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}.sec th{border-top:0;color:var(--soft)}.sec td:first-child{font-weight:600}
+.sec .pre{max-width:75ch}.sec>:last-child{margin-bottom:0}.fig{max-width:460px;margin:0 0 16px}.fig svg{display:block;width:100%;height:auto}.arr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;text-align:center;margin-top:8px}.arr b{display:block;border:1px solid var(--soft);border-radius:8px;padding:8px 0}.arr span{font-size:13px;color:var(--soft)}.arr .me b{background:var(--btn);border-color:var(--btn);color:#fff}.arr .kid b{background:var(--deck);border-color:var(--deck);color:#fff}
+.sug{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.sug b{font:600 18px/1.3 Outfit,sans-serif}.sug .tag{margin:0}.tag.ok{background:light-dark(#d6efd8,#1d4427);color:light-dark(#14532d,#c9f2d0)}
 .empty{color:var(--soft);background:var(--card);border-radius:18px;padding:20px;margin-bottom:28px;max-width:none}
 footer{padding-block:0 40px}footer .acts{align-items:center}
 @media(max-width:899px){.bento>*{order:1}.bento>.next,.bento>.half{order:0}.half p:not(.meta){display:none}.deck.half{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}}
@@ -143,6 +146,7 @@ header nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2
 
 <section id="v-topic" hidden></section>
 <section id="v-probs" hidden></section>
+<section id="v-suggested" hidden></section>
 <section id="v-problem" hidden></section>
 
 <section id="v-calendar" hidden>
@@ -257,7 +261,13 @@ const openUrl=p=>[p.link,...(p.links||[]).map(l=>l.u)].find(u=>/^https:\/\//.tes
 function practice(p){const ls=(p.links||[]).filter(l=>/^https:\/\//.test(l.u||''));if(!ls.length&&openUrl(p))ls.push({s:'Problem',t:p.title,u:openUrl(p),same:true});
  return ls.length?`<ul class="links">${ls.map(l=>`<li><b>${esc(l.s)}:</b> <a href="${esc(l.u)}">${esc(l.t)}</a>${l.same?'':' <span class="meta">similar problem</span>'}</li>`).join('')}</ul>`:''}
 function tabs(id,on){const n=all('problems').filter(p=>p.status==='solved'&&inT(p,id)).length;
- return `<p><a href="#topics">All topics</a></p><nav class="tabs" aria-label="${esc(TOPIC[id])} pages"><a class="btn" href="#t-${id}" ${on==='notes'?'aria-current="page"':''}>Notes</a><a class="btn" href="#q-${id}" ${on==='probs'?'aria-current="page"':''}>Problems (${n})</a></nav>`}
+ return `<p><a href="#topics">All topics</a></p><nav class="tabs" aria-label="${esc(TOPIC[id])} pages"><a class="btn" href="#t-${id}" ${on==='notes'?'aria-current="page"':''}>Notes</a><a class="btn" href="#q-${id}" ${on==='probs'?'aria-current="page"':''}>Problems (${n})</a>${sugg(id).length?`<a class="btn" href="#s-${id}" ${on==='sugg'?'aria-current="page"':''}>Suggested (${sugg(id).length})</a>`:''}</nav>`}
+const sugg=id=>(S.topics.get(id)?.suggested||[]).flatMap(g=>g.items);
+const heapFig=()=>{const v=[50,30,40,10,20,35],x=[230,120,340,60,180,280],y=[30,100,100,170,170,170],c=i=>i===1?'var(--btn)':i===3||i===4?'var(--deck)':'var(--bg)',f=i=>i===1||i===3||i===4?'#fff':'var(--ink)';
+ return `<div class="fig"><svg viewBox="0 0 460 215" role="img" aria-label="Max-heap drawn as a tree. Index 1 holds 30. Its parent is index 0 and its children are indexes 3 and 4."><g stroke="var(--soft)" stroke-width="2">${[1,2,3,4,5].map(i=>{const p=(i-1)>>1;return `<path d="M${x[p]} ${y[p]}L${x[i]} ${y[i]}"/>`}).join('')}</g>${v.map((n,i)=>`<circle cx="${x[i]}" cy="${y[i]}" r="22" fill="${c(i)}" stroke="var(--soft)"/><text x="${x[i]}" y="${y[i]+6}" text-anchor="middle" font-size="17" font-weight="600" fill="${f(i)}">${n}</text><text x="${x[i]+(i%2?-27:27)}" y="${y[i]-12}" text-anchor="${i%2?'end':'start'}" font-size="14" fill="var(--soft)">${i}</text>`).join('')}</svg>
+ <div class="arr">${v.map((n,i)=>`<div class="${i===1?'me':i===3||i===4?'kid':''}"><b>${n}</b><span>${i}</span></div>`).join('')}</div><p class="meta" style="margin-top:8px">The node at index 1 (30) has its parent at (1 - 1) / 2 = 0 and its children at 3 and 4.</p></div>`};
+const tableHtml=x=>`<div class="scroll"><table><thead><tr>${x.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(w=>`<tr>${w.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const section=(s,i)=>`<div class="card sec" id="sec-${i}"><h3>${esc(s.h)}</h3>${s.t?`<p class="pre">${esc(s.t)}</p>`:''}${s.fig==='heap'?heapFig():''}${s.table?tableHtml(s.table):''}${s.after?`<p class="pre">${esc(s.after)}</p>`:''}${s.code?code('C++',s.code):''}${(s.qa||[]).map(([q,a])=>`<details><summary>${esc(q)}</summary><p class="pre">${esc(a)}</p></details>`).join('')}</div>`;
 function full(p,home){const b=(h,x)=>x?`<h4>${h}</h4><p class="pre">${esc(x)}</p>`:'';
  return `<div class="card prob"><a class="t" href="#p-${esc(p.id)}">${esc(p.title)}</a><div>${tag(p)}<span class="tag">${esc(p.diff)}</span>${home!==p.topic?`<span class="tag">Main topic: ${esc(TOPIC[p.topic]||p.topic)}</span>`:''}</div>
  <h4>Practice links</h4>${practice(p)||'<p class="meta">No link saved.</p>'}
@@ -320,15 +330,20 @@ topics(){
 topic(id){
  const ps=all('problems').filter(p=>p.topic===id).sort(byNext),s=ps.filter(p=>p.status==='solved'),todo=ps.filter(p=>p.status==='todo'),n=S.topics.get(id)||{};
  const alone=s.filter(p=>last(p)?.r==='alone').length,due=s.filter(p=>p.next<=today()).length;
- const has=Object.values(NF).some(k=>n[k]),txt=(h,k)=>n[k]?`<div class="card"><h3>${h}</h3><p class="pre">${esc(n[k])}</p></div>`:'',cod=(h,k)=>n[k]?`<div class="card">${code(h,n[k])}</div>`:'';
+ const secs=n.sections||[],has=secs.length||Object.values(NF).some(k=>n[k]),txt=(h,k)=>n[k]?`<div class="card"><h3>${h}</h3><p class="pre">${esc(n[k])}</p></div>`:'',cod=(h,k)=>n[k]?`<div class="card">${code(h,n[k])}</div>`:'';
  const by=new Map();s.forEach(p=>{const g=p.pattern||'Other';by.set(g,[...(by.get(g)||[]),p])});
  const groups=[...by].sort((a,b)=>(a[0]==='Other')-(b[0]==='Other')||a[0].localeCompare(b[0]));
  $('v-topic').innerHTML=`${tabs(id,'notes')}
  <div class="hero dark"><h2>${esc(TOPIC[id])}</h2>${n.summary?`<p class="pre">${esc(n.summary)}</p>`:''}
  <div class="figs"><div><b>${s.length}</b>solved</div><div><b>${alone}</b>solved alone at last try</div><div><b>${due}</b>due for revision</div>${todo.length?`<div><b>${todo.length}</b>still to do</div>`:''}</div></div>
  <div class="jump scroll">${s.length?`<button class="main" data-act="deal" data-sel="${id}">Flashcards</button>`:""}<button data-act="notes" data-id="${id}">${has?'Edit this page':'Write notes'}</button></div>
- ${has?`<div class="pair">${txt('When to use it','when')}${txt('Logic','logic')}</div>${cod('C++ syntax','syntax')}${cod('C++ template','template')}<div class="pair">${txt('Complexity','complexity')}${txt('Common mistakes','mistakes')}</div>`:none('No notes yet. Write your own, or ask Claude to fill this page.')}
+ ${secs.length?`<h3>In these notes</h3><div class="cats">${secs.map((s,i)=>`<button data-act="sec" data-i="${i}">${esc(s.h)}</button>`).join('')}</div>${secs.map(section).join('')}`:has?`<div class="pair">${txt('When to use it','when')}${txt('Logic','logic')}</div>${cod('C++ syntax','syntax')}${cod('C++ template','template')}<div class="pair">${txt('Complexity','complexity')}${txt('Common mistakes','mistakes')}</div>`:none('No notes yet. Write your own, or ask Claude to fill this page.')}
  ${s.length?`<a class="btn main" href="#q-${id}">See the solved problems</a>`:''}`},
+suggested(id){
+ const done=new Set(all('problems').filter(p=>p.status==='solved').flatMap(p=>[p.link,...(p.links||[]).filter(l=>l.same).map(l=>l.u)]).filter(Boolean)),gs=S.topics.get(id)?.suggested||[],ok=x=>x.links.some(l=>l.same&&done.has(l.u));
+ const every=sugg(id);
+ $('v-suggested').innerHTML=`${tabs(id,'sugg')}<h2>Suggested ${esc(TOPIC[id].toLowerCase())} problems</h2><p>Pick any you like, in any order. Try each one before you open the hint. ${every.filter(ok).length} of ${every.length} solved.</p>
+ ${gs.map(g=>`<h3>${esc(g.g)}</h3><ul class="list">${g.items.map(x=>`<li><div class="sug"><b>${esc(x.t)}</b>${ok(x)?'<span class="tag ok">Solved</span>':''}${x.must?'<span class="tag i3">Must know</span>':''}<span class="tag">${esc(x.d)}</span></div>${practice({links:x.links})}<details><summary>Hint</summary><p style="margin:0">${esc(x.hint)}</p></details></li>`).join('')}</ul>`).join('')||none('No suggestions for this topic yet.')}`},
 probs(id){
  const ps=all('problems').filter(p=>p.status==='solved'&&inT(p,id)&&(!impF||p.imp===impF)).sort((a,b)=>(b.imp||0)-(a.imp||0)||a.title.localeCompare(b.title)),every=all('problems').filter(p=>p.status==='solved'&&inT(p,id)),todo=all('problems').filter(p=>p.status==='todo'&&p.topic===id).sort(byNext);
  const by=new Map();ps.filter(p=>p.topic===id).forEach(p=>{const g=p.pattern||'Other';by.set(g,[...(by.get(g)||[]),p])});
@@ -367,10 +382,10 @@ messages(){$('msgList').innerHTML=all('messages').sort((a,b)=>b.at-a.at).map(m=>
 function code(h,t){return `<div class="codehead"><h4>${h}</h4><button data-act="copy">Copy</button></div><pre tabindex="0"><code>${esc(t)}</code></pre>`}
 
 function route(){let h=location.hash.slice(1)||'today',id='';
- if(h.startsWith('t-')&&TOPIC[h.slice(2)]){id=h.slice(2);h='topic'}else if(h.startsWith('q-')&&TOPIC[h.slice(2)]){id=h.slice(2);h='probs'}else if(h.startsWith('p-')){id=h.slice(2);h='problem'}
+ if(h.startsWith('t-')&&TOPIC[h.slice(2)]){id=h.slice(2);h='topic'}else if(h.startsWith('q-')&&TOPIC[h.slice(2)]){id=h.slice(2);h='probs'}else if(h.startsWith('s-')&&TOPIC[h.slice(2)]){id=h.slice(2);h='suggested'}else if(h.startsWith('p-')){id=h.slice(2);h='problem'}
  return V[h]?[h,id]:['today','']}
 function render(){
- const [v,id]=route(),tab={topic:'topics',probs:'topics',problem:'topics'}[v]||v;
+ const [v,id]=route(),tab={topic:'topics',probs:'topics',suggested:'topics',problem:'topics'}[v]||v;
  document.querySelectorAll('header nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const ready=got.size===4;$('state').hidden=ready;
  document.querySelectorAll('main section').forEach(s=>s.hidden=!ready||s.id!=='v-'+v);
@@ -440,6 +455,7 @@ function cats(){
 function card(){V.cards();$('cBox').querySelector('button.main')?.focus({preventScroll:true})}
 const A={
  imp({i}){impF=+i;V.probs(route()[1]);document.querySelector(`[data-act=imp][data-i="${i}"]`)?.focus()},
+ sec({i}){$('sec-'+i).scrollIntoView()},
  flip(){deck.open=true;card()},
  skip(){deck.q.push(deck.q.shift());deck.open=false;card()},
  recall({ok}){const x=deck.q.shift();if(!ok)deck.q.push(x);deck.open=false;card()},

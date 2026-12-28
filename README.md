@@ -6,7 +6,7 @@ A study tracker for data structures and algorithms practice, built as one plain 
 
 - **Today:** what to revise today and this week at a glance
 - **Cards:** flashcards that ask for a problem's trigger and key idea before showing the answer, for one category or for every solved problem
-- **Topics:** a page for each of 19 topics with notes (summary, logic, C++ syntax, a template and common mistakes) and problems (importance, key points and code)
+- **Topics:** a page for each of 19 topics with notes (summary, logic, C++ syntax, a template and common mistakes) and problems (importance, key points and code). A topic in focus also gets full revision notes and a list of suggested problems with links
 - **Calendar and Targets:** one shared daily plan of 2-3 revision questions (3 easy, or 1 medium and 1 easy). After a missed day, the plan waits instead of piling up
 - **Messages:** notes from the teacher
 
