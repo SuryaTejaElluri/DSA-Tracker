@@ -55,7 +55,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
   "mistake": "Trying all pairs is O(n²).",
-  "next": "2026-12-31",
+  "next": "2026-12-30",
   "pattern": "Track the best so far",
   "platform": "LeetCode",
   "review": "",
@@ -181,7 +181,7 @@
   "imp": 2,
   "link": "",
   "mistake": "Assuming every count exists. It jumps from 4 to 6 at 25!.",
-  "next": "2027-01-10",
+  "next": "2027-01-08",
   "pattern": "Counting factors",
   "platform": "Practice",
   "review": "",
@@ -223,7 +223,7 @@
   "imp": 2,
   "link": "https://www.geeksforgeeks.org/problems/rotation4723/1",
   "mistake": "Forgetting that rotation count = index of the minimum.",
-  "next": "2027-01-02",
+  "next": "2027-01-01",
   "pattern": "Rotated sorted array",
   "platform": "GeeksforGeeks",
   "review": "",
@@ -265,7 +265,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/find-peak-element/",
   "mistake": "Comparing both neighbours separately, which makes the code complicated.",
-  "next": "2027-01-02",
+  "next": "2027-01-01",
   "pattern": "Neighbours give the direction",
   "platform": "LeetCode",
   "review": "",
@@ -307,7 +307,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/find-pivot-index/",
   "mistake": "Calculating left and right sums separately for every index, which is O(n²).",
-  "next": "2027-01-01",
+  "next": "2026-12-31",
   "pattern": "Left side vs right side",
   "platform": "LeetCode",
   "review": "",
@@ -349,7 +349,7 @@
   "imp": 1,
   "link": "https://www.geeksforgeeks.org/problems/remove-character3815/1",
   "mistake": "Not initialising the array to false.",
-  "next": "2027-01-08",
+  "next": "2027-01-07",
   "pattern": "Letter presence array",
   "platform": "CodeChef",
   "review": "",
@@ -391,7 +391,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Adding k directly to the character without wrapping.",
-  "next": "2027-01-09",
+  "next": "2027-01-08",
   "pattern": "Circular and modulo",
   "platform": "Practice",
   "review": "",
@@ -433,7 +433,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/koko-eating-bananas/",
   "mistake": "Using float with ceil() loses precision. Use integer ceiling division.\nWith while(r - l > 1), check l before returning r.",
-  "next": "2027-01-04",
+  "next": "2027-01-02",
   "pattern": "Search on the answer",
   "platform": "LeetCode",
   "review": "Correct idea. Two improvements:\n1. The sort isn't needed. You only want the largest pile, so use max_element. The sort also adds O(n log n) that your complexity leaves out.\n2. Use long long for the total hours. It's a safer habit when summing many large values.",
@@ -475,7 +475,7 @@
   "imp": 2,
   "link": "",
   "mistake": "Updating the maximum only at the end. Mixing up substring and subsequence.",
-  "next": "2027-01-03",
+  "next": "2027-01-02",
   "pattern": "Runs and scanning",
   "platform": "Practice",
   "review": "",
@@ -517,7 +517,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/merge-sorted-array/",
   "mistake": "Merging from the front overwrites nums1.",
-  "next": "2026-12-30",
+  "next": "2026-12-29",
   "pattern": "Merge sorted arrays",
   "platform": "LeetCode",
   "review": "",
@@ -557,7 +557,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/min-stack/",
   "mistake": "Searching the whole stack for the minimum, which is O(n).",
-  "next": "2026-12-30",
+  "next": "2026-12-29",
   "pattern": "Stack with extra state",
   "platform": "GeeksforGeeks",
   "review": "",
@@ -599,7 +599,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
   "mistake": "Using normal binary search on a rotated array.",
-  "next": "2027-01-01",
+  "next": "2026-12-30",
   "pattern": "Rotated sorted array",
   "platform": "LeetCode",
   "review": "",
@@ -642,7 +642,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Checking the sum instead of whether N is odd.",
-  "next": "2027-01-07",
+  "next": "2027-01-06",
   "pattern": "Parity",
   "platform": "CodeChef",
   "review": "",
@@ -684,7 +684,7 @@
   "imp": 1,
   "link": "https://leetcode.com/problems/check-if-n-and-its-double-exist/",
   "mistake": "Checking only one direction.",
-  "next": "2027-01-12",
+  "next": "2027-01-11",
   "pattern": "Seen set",
   "platform": "LeetCode",
   "review": "",
@@ -720,7 +720,7 @@
   "imp": 2,
   "link": "https://www.geeksforgeeks.org/problems/find-nth-root-of-m5843/1",
   "mistake": "Linear search times out. pow() is risky for large values.",
-  "next": "2027-01-12",
+  "next": "2027-01-11",
   "pattern": "Search on the answer",
   "platform": "GeeksforGeeks",
   "review": "Your notes warn against pow(), but the code still uses it. pow() returns a double, so comparing it with == is fragile. Write your own multiply loop with long long that stops as soon as the product passes m.",
@@ -846,7 +846,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/rotate-image/",
   "mistake": "Starting j from 0 swaps every pair twice. Start from i + 1.",
-  "next": "2027-01-05",
+  "next": "2027-01-04",
   "pattern": "Transform in place",
   "platform": "LeetCode",
   "review": "",
@@ -888,7 +888,7 @@
   "imp": 1,
   "link": "https://www.geeksforgeeks.org/problems/count-rotations-divisible-by-43523/1",
   "mistake": "Forgetting the pair made of the last and first digits. Forgetting - '0'.",
-  "next": "2027-01-10",
+  "next": "2027-01-09",
   "pattern": "Circular and modulo",
   "platform": "CodeChef",
   "review": "",
@@ -924,7 +924,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/set-matrix-zeroes/",
   "mistake": "Changing the matrix during the first pass, so new zeros look like original ones.",
-  "next": "2027-01-07",
+  "next": "2027-01-05",
   "pattern": "Mark, then modify",
   "platform": "LeetCode / GFG",
   "review": "Correct. The usual interview follow-up is: can you do it in O(1) extra space? Try using the first row and first column as your markers.",
@@ -966,7 +966,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
   "mistake": "Writing l = mid + 1 instead of l = mid + 2. Using l <= r instead of l < r.",
-  "next": "2027-01-11",
+  "next": "2027-01-10",
   "pattern": "Neighbours give the direction",
   "platform": "LeetCode",
   "review": "",
@@ -1009,7 +1009,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Checking minimum == K instead of minimum <= K.",
-  "next": "2027-01-11",
+  "next": "2027-01-10",
   "pattern": "Runs and scanning",
   "platform": "CodeChef",
   "review": "",
@@ -1052,7 +1052,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/summary-ranges/",
   "mistake": "Ignoring integer overflow when comparing neighbours.",
-  "next": "2027-01-04",
+  "next": "2027-01-03",
   "pattern": "Group consecutive values",
   "platform": "LeetCode",
   "review": "Your final code is right, but one note isn't. nums[i+1] - nums[i] can overflow int, for example INT_MAX - INT_MIN. nums[i+1] == nums[i] + 1 is safe here because the array is sorted with no duplicates, so nums[i] is never INT_MAX when there is a next element.",
@@ -1134,7 +1134,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Using <= g instead of < g.",
-  "next": "2027-01-13",
+  "next": "2027-01-12",
   "pattern": "Cycles and modulo",
   "platform": "Practice",
   "review": "",
@@ -1168,7 +1168,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/factorial-trailing-zeroes/",
   "mistake": "Using int when N can be 10^15. Counting only multiples of 5.",
-  "next": "2027-01-05",
+  "next": "2027-01-04",
   "pattern": "Counting factors",
   "platform": "Practice",
   "review": "",
@@ -1294,7 +1294,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Using cin >> s. Forgetting cin.ignore() before the first getline.",
-  "next": "2027-01-13",
+  "next": "2027-01-12",
   "pattern": "Runs and scanning",
   "platform": "Practice",
   "review": "",
@@ -1450,6 +1450,59 @@
      },
      {
       "note": "Why 2i + 1? Every node before index i has 2 children that come first, and the root takes index 0. So the children of i start at 2i + 1."
+     },
+     {
+      "sub": "Important: leaf and non-leaf indices (0-based, n > 0)"
+     },
+     {
+      "table": {
+       "head": [
+        "What",
+        "Index"
+       ],
+       "rows": [
+        [
+         "First leaf",
+         "n / 2 (integer division)"
+        ],
+        [
+         "Last non-leaf",
+         "n / 2 - 1"
+        ],
+        [
+         "All non-leaf nodes",
+         "0 to n/2 - 1"
+        ],
+        [
+         "All leaves",
+         "n/2 to n - 1"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "**Reason:** a node is non-leaf exactly when `2*i + 1 < n`, which means its left child exists. In a complete binary tree, a parent cannot have a right child without a left child."
+     },
+     {
+      "t": "**Example, n = 6:** the parents are 0, 1, 2 and the leaves are 3, 4, 5. At i = 2, left = 5 (valid) and right = 6 (out of bounds)."
+     },
+     {
+      "list": [
+       "Check `right < n` before accessing `arr[right]`.",
+       "The left child is guaranteed to exist when `i < n/2`."
+      ]
+     },
+     {
+      "sub": "Checking whether an array is a heap"
+     },
+     {
+      "list": [
+       "**Way 1:** check each non-leaf's children, i = 0 to n/2 - 1.",
+       "**Way 2:** check each non-root node against its parent, i = 1 to n - 1.",
+       "One violating child is enough to return false, so combine violations with OR (`||`), not AND (`&&`).",
+       "Max heap: parent >= child. Reverse the comparison for a min heap.",
+       "Both ways take O(n) time and O(1) auxiliary space."
+      ]
      }
     ],
     "g": "Your notes"
@@ -2665,7 +2718,7 @@
    }
   ],
   "step": 0,
-  "next": "2027-01-08",
+  "next": "2027-01-07",
   "created": 1798478211679,
   "review": "Both approaches are correct, and it's good that you know two. I ran them on thousands of random arrays and they matched sorting every time.\n\nLead with the min heap in an interview: it uses only O(k) space and also works on a stream.\n\nSmall improvement: when the heap already has k values and the new one isn't larger than top(), skip the push. It saves work.\n\nFollow-up to prepare: quickselect finds the answer in O(n) time on average. What is its worst case, and why?",
   "sections": [
@@ -2918,17 +2971,17 @@
   "also": [
    "arrays"
   ],
-  "pattern": "Parent–child comparison / heap property validation",
+  "pattern": "Heap property check",
   "diff": "Easy",
   "status": "solved",
-  "solvedOn": "",
+  "solvedOn": "2026-12-28",
   "trigger": "Determine whether a level-order array satisfies the max-heap property.",
-  "idea": "Check every child against its parent at (i-1)/2, or iterate over the non-leaf parents and check each child that exists.",
-  "mistake": "Use zero-based child indices 2*i+1 and 2*i+2. Check right < n before indexing. A single child larger than its parent invalidates the heap.",
-  "edge": "One element, equal values, negative values, and the final parent with only a left child.",
+  "idea": "Way 1: for each parent (i < n/2), compare it with the left child, and with the right child if right < n.\nWay 2: for each i from 1 to n - 1, compare arr[i] with its parent at (i - 1) / 2. No boundary check needed.\nOne violation means false.",
+  "mistake": "Used 2*i and 2*i + 1 for children (that is 1-based). Looped over leaves too. Forgot right < n. Compared arr[i] with the index right instead of arr[right]. Used && where one violation is enough.",
+  "edge": "One element. Equal values. Negative numbers. Only the right child is larger. Last parent has no right child. Empty array gives true.",
   "time": "O(n)",
   "space": "O(1)",
-  "code": "class Solution {\n  public:\n    bool isMaxHeap(vector<int> &arr) {\n        int n = arr.size();\n        for(int i=0;i<n/2;i++){\n            int left = 2*i+1;\n            int right = 2*i+2;\n\n            if(arr[i] < arr[left]){\n                return false;\n            }\n            if(right < n && arr[i] < arr[right]){\n                return false;\n            }\n        }\n        return true;\n    }\n};\n\nclass Solution {\n  public:\n    bool isMaxHeap(vector<int> &arr) {\n        int n=arr.size();\n        for(int i=1;i<n;i++){\n            int parent = (i-1)/2;\n            if(arr[i] > arr[parent]){\n                return false;\n            }\n        }\n        return true;\n    }\n};",
+  "code": "// Approach 1: check both children of each non-leaf node\nclass Solution {\n  public:\n    bool isMaxHeap(vector<int> &arr) {\n        int n = arr.size();\n        for(int i=0;i<n/2;i++){\n            int left = 2*i+1;\n            int right = 2*i+2;\n            if(arr[i] < arr[left]){\n                return false;\n            }\n            if(right < n && arr[i] < arr[right]){\n                return false;\n            }\n        }\n        return true;\n    }\n};\n\n// Approach 2: check each child against its parent\nclass Solution {\n  public:\n    bool isMaxHeap(vector<int> &arr) {\n        int n=arr.size();\n        for(int i=1;i<n;i++){\n            int parent = (i-1)/2;\n            if(arr[i] > arr[parent]){\n                return false;\n            }\n        }\n        return true;\n    }\n};",
   "stuck": "",
   "links": [
    {
@@ -2939,31 +2992,341 @@
    }
   ],
   "imp": 2,
-  "why": "Practices the array representation and the max-heap invariant.",
-  "history": [],
+  "why": "A warm-up that tests the index formulas and bounds you need to write heapify by hand.",
+  "history": [
+   {
+    "d": "2026-12-28",
+    "r": "help"
+   }
+  ],
   "step": 0,
-  "next": "2027-01-06",
+  "next": "2027-01-05",
   "created": 1798482684414,
-  "review": "Both approaches matched std::is_heap on the document examples and 2,000 generated arrays. The child-to-parent loop avoids a separate right-child bounds check.",
+  "review": "Both approaches are correct. They matched the standard library's is_heap on 20,000 random arrays, plus all your edge cases.\n\nLead with approach 2 in an interview: one loop, one comparison, and no right-child check, so there is less to get wrong.\n\nYour mistakes list is the best part. Mistakes 1, 3 and 4 are the same ones people make when writing heapify, so reread it before you code that.\n\nFollow-up to prepare: if the array is not a max heap, how do you turn it into one in O(n), and why is it not O(n log n)?",
   "sections": [
    {
-    "h": "Array representation",
+    "h": "Problem statement",
     "blocks": [
      {
-      "t": "For zero-based indexing, left = 2*i + 1, right = 2*i + 2, and parent = (i-1)/2 for i > 0. First leaf index is n/2 and last non-leaf index is n/2 - 1 for a nonempty heap."
+      "t": "Given an array representing a complete binary tree in level order, return true if every parent is greater than or equal to its children. Otherwise return false."
      }
     ]
    },
    {
-    "h": "C++ solutions",
+    "h": "1. Important observation",
     "blocks": [
      {
-      "code": "class Solution {\n  public:\n    bool isMaxHeap(vector<int> &arr) {\n        int n = arr.size();\n        for(int i=0;i<n/2;i++){\n            int left = 2*i+1;\n            int right = 2*i+2;\n\n            if(arr[i] < arr[left]){\n                return false;\n            }\n            if(right < n && arr[i] < arr[right]){\n                return false;\n            }\n        }\n        return true;\n    }\n};",
-      "name": "Non-leaf parents"
+      "code": "left   = 2*i + 1\nright  = 2*i + 2\nparent = (i-1)/2   // for i > 0",
+      "name": "Zero-based indexing"
      },
      {
-      "code": "class Solution {\n  public:\n    bool isMaxHeap(vector<int> &arr) {\n        int n=arr.size();\n        for(int i=1;i<n;i++){\n            int parent = (i-1)/2;\n            if(arr[i] > arr[parent]){\n                return false;\n            }\n        }\n        return true;\n    }\n};",
-      "name": "Child-to-parent comparison"
+      "list": [
+       "For a nonempty heap, the first leaf is at `n/2` and the last non-leaf is at `n/2 - 1`.",
+       "All leaves lie from n/2 to n - 1.",
+       "Only a parent with an existing child needs a comparison."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "2. Approach 1: check both children of non-leaf nodes",
+    "blocks": [
+     {
+      "steps": [
+       "Loop i from 0 while i < n/2.",
+       "The left child exists for every such i. The right child may not.",
+       "If arr[i] < arr[left], return false.",
+       "If right < n AND arr[i] < arr[right], return false.",
+       "If no violation occurs, return true."
+      ]
+     },
+     {
+      "code": "class Solution {\n  public:\n    bool isMaxHeap(vector<int> &arr) {\n        int n = arr.size();\n        for(int i=0;i<n/2;i++){\n            int left = 2*i+1;\n            int right = 2*i+2;\n            if(arr[i] < arr[left]){\n                return false;\n            }\n            if(right < n && arr[i] < arr[right]){\n                return false;\n            }\n        }\n        return true;\n    }\n};"
+     }
+    ]
+   },
+   {
+    "h": "3. Approach 2: check each child against its parent",
+    "blocks": [
+     {
+      "steps": [
+       "Loop i from 1 to n - 1.",
+       "Compute parent = (i-1)/2.",
+       "Return false if arr[i] > arr[parent].",
+       "If no violation occurs, return true."
+      ]
+     },
+     {
+      "t": "This compares each parent-child edge once and avoids checking child boundaries. The root has no parent."
+     },
+     {
+      "code": "class Solution {\n  public:\n    bool isMaxHeap(vector<int> &arr) {\n        int n=arr.size();\n        for(int i=1;i<n;i++){\n            int parent = (i-1)/2;\n            if(arr[i] > arr[parent]){\n                return false;\n            }\n        }\n        return true;\n    }\n};"
+     }
+    ]
+   },
+   {
+    "h": "4. Dry run",
+    "blocks": [
+     {
+      "t": "arr = [90, 15, 10, 7, 12, 2], n = 6. Parents: 0, 1, 2. Leaves: 3, 4, 5."
+     },
+     {
+      "sub": "Approach 1: parent to children"
+     },
+     {
+      "table": {
+       "head": [
+        "Parent i",
+        "Value",
+        "Left index / value",
+        "Right index / value",
+        "Valid?"
+       ],
+       "rows": [
+        [
+         "0",
+         "90",
+         "1 / 15",
+         "2 / 10",
+         "Yes"
+        ],
+        [
+         "1",
+         "15",
+         "3 / 7",
+         "4 / 12",
+         "Yes"
+        ],
+        [
+         "2",
+         "10",
+         "5 / 2",
+         "6 / absent",
+         "Yes"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "At i = 2: left = 5 < 6, so compare 10 with 2. right = 6 is not less than n = 6, so skip the right child. Return **true**."
+     },
+     {
+      "sub": "Approach 2: child to parent"
+     },
+     {
+      "table": {
+       "head": [
+        "Child i",
+        "Child",
+        "Parent index",
+        "Parent",
+        "Valid?"
+       ],
+       "rows": [
+        [
+         "1",
+         "15",
+         "0",
+         "90",
+         "Yes"
+        ],
+        [
+         "2",
+         "10",
+         "0",
+         "90",
+         "Yes"
+        ],
+        [
+         "3",
+         "7",
+         "1",
+         "15",
+         "Yes"
+        ],
+        [
+         "4",
+         "12",
+         "1",
+         "15",
+         "Yes"
+        ],
+        [
+         "5",
+         "2",
+         "2",
+         "10",
+         "Yes"
+        ]
+       ]
+      }
+     },
+     {
+      "sub": "Invalid example: [9, 15, 10, 7, 12, 11]"
+     },
+     {
+      "list": [
+       "Approach 1 fails on i = 0: parent 9 < left child 15.",
+       "Approach 2 fails on i = 1: child 15 > parent 9.",
+       "Return **false** immediately."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "5. Understanding the pattern",
+    "blocks": [
+     {
+      "sub": "Why n/2?"
+     },
+     {
+      "list": [
+       "A parent has a left child when `2*i + 1 < n`. The indices that satisfy this are 0 through n/2 - 1.",
+       "All remaining nodes have no children, so there is nothing to validate below them.",
+       "Complete binary trees fill left to right, so every parent has a left child, but the last parent may lack a right child.",
+       "In the child-to-parent approach, every i > 0 has a valid parent, so no right-index guard is needed."
+      ]
+     },
+     {
+      "t": "For a max heap, any single violation makes the answer false. The two approaches check the same n - 1 tree edges (for n > 0), only in a different order."
+     }
+    ]
+   },
+   {
+    "h": "6. Edge cases",
+    "blocks": [
+     {
+      "table": {
+       "head": [
+        "Array",
+        "Expected",
+        "Why"
+       ],
+       "rows": [
+        [
+         "[7]",
+         "true",
+         "One element"
+        ],
+        [
+         "[9, 7]",
+         "true",
+         "Only a left child"
+        ],
+        [
+         "[7, 9]",
+         "false",
+         "Child is larger"
+        ],
+        [
+         "[5, 5, 5]",
+         "true",
+         "Equal values are allowed"
+        ],
+        [
+         "[-1, -2, -3]",
+         "true",
+         "Negative numbers"
+        ],
+        [
+         "[10, 9, 11]",
+         "false",
+         "Only the right child is larger"
+        ],
+        [
+         "[90, 15, 10, 7, 12, 2]",
+         "true",
+         "Last parent has no right child"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "An empty array is also valid if the constraints allow it: both loops return true without accessing any element."
+     }
+    ]
+   },
+   {
+    "h": "7. Common mistakes: what I faced",
+    "blocks": [
+     {
+      "table": {
+       "head": [
+        "Mistake",
+        "Correct"
+       ],
+       "rows": [
+        [
+         "1. Used 2*i and 2*i+1 for children. Those are for a 1-based heap",
+         "2*i+1 and 2*i+2 for a zero-based vector"
+        ],
+        [
+         "2. Looped over every index while checking children. Leaves have none",
+         "i < n/2 for parents, or i = 1 to n-1 comparing with the parent"
+        ],
+        [
+         "3. Forgot right < n. With n = 6, parent i = 2 has right = 6, out of bounds",
+         "Check right < n first. && stops there, so arr[right] is not evaluated"
+        ],
+        [
+         "4. Compared arr[i] with right (the index)",
+         "Compare with arr[right] (the value)"
+        ],
+        [
+         "5. Thought both children must exceed the parent to return false (&&)",
+         "One violation is enough. Separate if checks are clearest"
+        ]
+       ]
+      }
+     },
+     {
+      "code": "if (right < n && arr[i] < arr[right]) return false;",
+      "name": "Correct right-child check (mistakes 3 and 4)"
+     },
+     {
+      "code": "if (arr[i] < arr[left] || (right < n && arr[i] < arr[right]))\n    return false;",
+      "name": "Combined check (mistake 5)"
+     }
+    ]
+   },
+   {
+    "h": "8. Complexity",
+    "blocks": [
+     {
+      "table": {
+       "head": [
+        "Approach",
+        "Time (worst case)",
+        "Extra space"
+       ],
+       "rows": [
+        [
+         "Non-leaf parents",
+         "O(n)",
+         "O(1)"
+        ],
+        [
+         "Child to parent",
+         "O(n)",
+         "O(1)"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Each tree edge is compared once, and either approach can stop early. Only indices and n are stored. No sorting, extra array or priority_queue is required."
+     }
+    ]
+   },
+   {
+    "h": "9. Key takeaway",
+    "blocks": [
+     {
+      "list": [
+       "**Parent traversal:** i < n/2. First leaf n/2, last parent n/2 - 1.",
+       "**Child traversal:** start at i = 1 and compare with (i-1)/2.",
+       "Prefer child-to-parent for simple validation. The parent approach is useful for understanding bounds and heap structure."
+      ]
      }
     ]
    }
