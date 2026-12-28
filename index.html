@@ -94,6 +94,7 @@ dialog{width:min(760px,calc(100vw - 20px));max-height:92dvh;border:0;border-radi
 .tag{display:inline-block;font-weight:600;font-size:13px;border-radius:12px;padding:2px 10px;margin:4px 6px 0 0;background:var(--bg)}.tag.i3{background:var(--btn);color:#fff}.tag.i2{background:light-dark(#fed7aa,#4a2412);color:light-dark(#431407,#ffe7d1)}
 .prob h4{margin-top:12px}.prob .pre{margin:0}.prob .t{font:600 21px/1.25 Outfit,sans-serif;color:var(--ink);overflow-wrap:anywhere}
 details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--acc)}summary::before{content:'+';font-size:20px}details[open] summary::before{content:'–'}
+.links{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:2px}.links li{padding-block:6px;overflow-wrap:anywhere}.links b{font-weight:600}.links .meta{white-space:nowrap}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.filters [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .checks{display:flex;flex-wrap:wrap;gap:4px 16px}.checks label{display:flex;align-items:center;gap:8px;min-height:36px;font-weight:400}.checks input{width:18px;min-height:18px;height:18px;margin:0}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:15px;padding:0}
 .empty{color:var(--soft);background:var(--card);border-radius:18px;padding:20px;margin-bottom:28px;max-width:none}
@@ -111,6 +112,8 @@ header nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2
 <button id="addBtn" class="main" data-act="add">Add problem</button></div></header>
 <main class="band"><div class="in">
 <p id="state" class="empty" role="status">Loading your tracker…</p>
+
+<div id="ghNote" class="card" hidden><p style="margin:0">You can look around, but nothing saves until you connect GitHub on this device.</p><div class="acts"><button class="main" data-act="connect">Connect GitHub</button></div></div>
 
 <section id="v-today" hidden>
 <p id="tdSub" style="margin-bottom:14px"></p>
@@ -166,7 +169,7 @@ header nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2
 <div id="msgList"></div>
 </section>
 </div></main>
-<footer class="band"><div class="in"><p class="meta" id="where"></p><div class="acts"><button data-act="backup">Back up data</button><button data-act="restore" id="restoreBtn" hidden>Restore from backup</button></div></div></footer>
+<footer class="band"><div class="in"><p class="meta" id="where"></p><div class="acts"><button data-act="backup">Back up data</button><button data-act="restore" id="restoreBtn" hidden>Restore from backup</button><button data-act="ghoff" id="ghOff" hidden>Disconnect GitHub</button></div></div></footer>
 
 <dialog id="bd" aria-labelledby="bdHead"><form id="bform">
 <h3 id="bdHead" style="margin:0"></h3><p id="bdHelp" style="margin:0"></p>
@@ -203,6 +206,17 @@ header nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2
 <label>Complexity<textarea id="nComplexity" rows="2"></textarea></label>
 <label>Common mistakes<textarea id="nMistakes" rows="5"></textarea></label>
 <div class="acts"><button class="main">Save notes</button><button type="button" data-act="discard">Cancel</button></div>
+</form></dialog>
+<dialog id="gd" aria-labelledby="gdHead"><form id="gform">
+<h3 id="gdHead" style="margin:0">Connect GitHub</h3>
+<p style="margin:0">Do this once on each device. The key lets this page save to your repo.</p>
+<ol style="margin:0;padding-left:22px;display:grid;gap:8px"><li><a href="https://github.com/settings/personal-access-tokens/new?name=DSA+tracker&amp;description=Lets+the+DSA+tracker+save+data&amp;target_name=SuryaTejaElluri&amp;expires_in=90&amp;contents=write">Open GitHub’s new key page</a> and sign in.</li>
+<li>Under <b>Repository access</b>, choose <b>Only select repositories</b>, then <b>DSA-Tracker</b>.</li>
+<li>Under <b>Permissions</b>, check that <b>Contents</b> is set to <b>Read and write</b>. Add nothing else.</li>
+<li>Generate the token, copy it, and paste it here.</li></ol>
+<label>GitHub key<input id="gKey" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required></label>
+<p class="meta">The key stays in this browser and is sent only to GitHub. Never paste it in chat or share it. Don’t connect on a shared computer.</p>
+<div class="acts"><button class="main">Connect</button><button type="button" data-act="gclose">Cancel</button></div>
 </form></dialog>
 <div id="toast" role="status" hidden></div>
 
@@ -241,17 +255,24 @@ function toast(text,undo){const t=$('toast');clearTimeout(toastT);t.replaceChild
  t.hidden=false;toastT=setTimeout(()=>t.hidden=true,undo?9000:5000)}
 async function save(fn,ok,undo){
  if(!db){toast('Not saved: the tracker isn’t connected.');return false}
+ if(gh?.on())toast('Saving to GitHub…');
  try{await fn();if(ok)toast(ok,undo);return true}
- catch(e){toast('Not saved. '+(e&&e.code==='quota_exceeded'?'Storage is full.':e&&e.code==='invalid_argument'?'You may not have permission to edit.':'Check your connection and try again.'));return false}}
+ catch(e){if(e?.code==='connect'){$('toast').hidden=true;A.connect();return false}
+  if(e?.code==='key'||e?.code==='denied'){toast(e.code==='key'?'Not saved. Your GitHub key has expired or was removed. Connect again.':'Not saved. The key can’t write to this repo, or GitHub’s hourly limit was reached.');if(e.code==='key'){gh.forget();where()}return false}
+  toast('Not saved. '+(e&&e.code==='quota_exceeded'?'Storage is full.':e&&e.code==='invalid_argument'?'You may not have permission to edit.':'Check your connection and try again.'));return false}}
 
 function rows(ps,acts,trig){return ps.length?'<ul class="list">'+ps.map(p=>{
  const late=p.next&&p.next<today();
- return `<li><a class="t" href="#p-${esc(p.id)}">${esc(p.title)}</a><p class="meta">${esc(TOPIC[p.topic]||p.topic)}, ${esc(p.diff)}. <span class="${late?'late':''}">${p.status==='todo'?'Planned':'Revise'} ${esc(nice(p.next))}${late?' (late)':''}</span></p>${trig&&p.trigger?`<p class="pre" style="margin:6px 0 0">${esc(p.trigger)}</p>`:''}${acts?grades(p):''}</li>`}).join('')+'</ul>':''}
+ return `<li><a class="t" href="#p-${esc(p.id)}">${esc(p.title)}</a><p class="meta">${esc(TOPIC[p.topic]||p.topic)}, ${esc(p.diff)}. <span class="${late?'late':''}">${p.status==='todo'?'Planned':'Revise'} ${esc(nice(p.next))}${late?' (late)':''}</span></p>${trig&&p.trigger?`<p class="pre" style="margin:6px 0 0">${esc(p.trigger)}</p>`:''}${trig?practice(p):''}${acts?grades(p):''}</li>`}).join('')+'</ul>':''}
 function grades(p){const i=esc(p.id);return `<div class="acts">${Object.entries(RES).map(([r,t])=>`<button data-act="grade" data-r="${r}" data-id="${i}">${t}</button>`).join('')}${p.next<=today()?`<button data-act="later" data-id="${i}">Move to tomorrow</button>`:''}</div>`}
+const openUrl=p=>[p.link,...(p.links||[]).map(l=>l.u)].find(u=>/^https:\/\//.test(u||''))||'';
+function practice(p){const ls=(p.links||[]).filter(l=>/^https:\/\//.test(l.u||''));if(!ls.length&&openUrl(p))ls.push({s:'Problem',t:p.title,u:openUrl(p),same:true});
+ return ls.length?`<ul class="links">${ls.map(l=>`<li><b>${esc(l.s)}:</b> <a href="${esc(l.u)}">${esc(l.t)}</a>${l.same?'':' <span class="meta">similar problem</span>'}</li>`).join('')}</ul>`:''}
 function tabs(id,on){const n=all('problems').filter(p=>p.status==='solved'&&inT(p,id)).length;
  return `<p><a href="#topics">All topics</a></p><nav class="tabs" aria-label="${esc(TOPIC[id])} pages"><a class="btn" href="#t-${id}" ${on==='notes'?'aria-current="page"':''}>Notes</a><a class="btn" href="#q-${id}" ${on==='probs'?'aria-current="page"':''}>Problems (${n})</a></nav>`}
 function full(p,home){const b=(h,x)=>x?`<h4>${h}</h4><p class="pre">${esc(x)}</p>`:'';
  return `<div class="card prob"><a class="t" href="#p-${esc(p.id)}">${esc(p.title)}</a><div>${tag(p)}<span class="tag">${esc(p.diff)}</span>${home!==p.topic?`<span class="tag">Main topic: ${esc(TOPIC[p.topic]||p.topic)}</span>`:''}</div>
+ <h4>Practice links</h4>${practice(p)||'<p class="meta">No link saved.</p>'}
  ${b('Why it matters',p.why)}${b('Trigger',p.trigger)}${b('Key points',p.idea)}${b('Mistake to avoid',p.mistake)}${b('Complexity',[p.time&&'Time '+p.time,p.space&&'Space '+p.space].filter(Boolean).join('. '))}
  ${p.code?`<details><summary>Your code</summary>${code('C++',p.code)}</details>`:''}<p class="meta" style="margin-top:10px">Next revision ${esc(nice(p.next))}${p.review?`. <a href="#p-${esc(p.id)}">Read the teacher’s review</a>`:''}</p></div>`}
 const count=t=>all('problems').filter(p=>p.status==='solved'&&p.topic===t.topic&&(p.solvedOn||'')>=(t.from||'')).length;
@@ -269,7 +290,7 @@ today(){
  const n=due.filter(p=>p.status==='todo').length,up=due[0]||ps.filter(p=>p.next).sort(byNext)[0],rest=due.slice(1);
  $('tdSub').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'. '+(due.length?`${plural(n,'new problem')} and ${plural(due.length-n,'revision')} due.`:'Nothing due today.');
  $('tdNext').innerHTML=up?`<p class="meta" style="margin:0 0 6px">${due.length?'Up next':'Coming up, '+esc(nice(up.next))}</p><h2>${esc(up.title)}</h2><p class="meta">${esc(TOPIC[up.topic]||up.topic)}, ${esc(up.diff)}. ${up.status==='todo'?'New problem':'Revision: solve it from a blank file'}</p>
- <div class="acts">${/^https:\/\//.test(up.link||'')?`<a class="btn main" href="${esc(up.link)}">Start solving</a>`:''}<a class="btn" href="#p-${esc(up.id)}">Open notes</a></div>${due.length?'<p class="meta" style="margin-top:18px">When you finish, how did it go?</p>'+grades(up):''}`:'<h2>Add your first problem</h2><p class="meta">Log one you solved, or plan one for later.</p><div class="acts"><button class="main" data-act="add">Add problem</button></div>';
+ <div class="acts">${openUrl(up)?`<a class="btn main" href="${esc(openUrl(up))}">Start solving</a>`:''}<a class="btn" href="#p-${esc(up.id)}">Open notes</a></div>${due.length?'<p class="meta" style="margin-top:18px">When you finish, how did it go?</p>'+grades(up):''}`:'<h2>Add your first problem</h2><p class="meta">Log one you solved, or plan one for later.</p><div class="acts"><button class="main" data-act="add">Add problem</button></div>';
  $('tdCount').textContent=solved.length;$('tdCountSub').textContent=`solved, ${ps.length-solved.length} planned`;
  const mon=new Date();mon.setDate(mon.getDate()-(mon.getDay()+6)%7);
  $('tdWeek').innerHTML=Array.from({length:7},(_,i)=>{const x=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i),d=ymd(x),c=ps.filter(p=>p.next===d).length;
@@ -322,13 +343,14 @@ probs(id){
  ${groups.map(([g,x])=>`<h3>${esc(g)}</h3>${x.map(p=>full(p,id)).join('')}`).join('')}
  ${rel.length?`<h3>Related problems from other topics</h3>${rel.map(p=>full(p,id)).join('')}`:''}
  ${ps.length?'':none(every.length?'No problems with this importance. Pick another filter.':'Nothing solved here yet.')}
- <h3 style="margin-top:28px">To do</h3>${todo.length?`<p>The pattern stays hidden until you solve it.</p>`+rows(todo):none('Nothing planned in this topic.')}`},
+ <h3 style="margin-top:28px">To do</h3>${todo.length?`<p>The pattern stays hidden until you solve it.</p>`+rows(todo,0,1):none('Nothing planned in this topic.')}`},
 problem(id){
  const p=S.problems.get(id),b=(h,t)=>t?`<h4>${h}</h4><p class="pre">${esc(t)}</p>`:'';
  if(!p){$('v-problem').innerHTML=none('This problem isn’t in the tracker. <a href="#topics">See all topics</a>');return}
  const i=esc(p.id);
  $('v-problem').innerHTML=`<p><a href="#t-${esc(p.topic)}">${esc(TOPIC[p.topic]||p.topic)}</a>${p.pattern&&p.status==='solved'?', '+esc(p.pattern):''}</p><h2>${esc(p.title)}</h2>
- <p>${esc(p.diff)}${p.platform?', '+esc(p.platform):''}. ${/^https:\/\//.test(p.link||'')?`<a href="${esc(p.link)}">Open the problem</a>`:'No link saved.'}</p>
+ <p>${esc(p.diff)}${p.platform?', '+esc(p.platform):''}.</p>
+ <div class="card"><h3>Practice links</h3>${practice(p)||'<p class="meta">No link saved. Add one with Edit.</p>'}</div>
  ${tag(p)||p.why||(p.also||[]).length?`<div class="card">${tag(p)}${p.why?`<p style="margin:10px 0 0">${esc(p.why)}</p>`:''}${(p.also||[]).length?`<p class="meta" style="margin-top:8px">Also in ${p.also.filter(x=>TOPIC[x]).map(x=>`<a href="#q-${x}">${TOPIC[x]}</a>`).join(', ')}</p>`:''}</div>`:''}
  ${p.review?`<div class="review"><h4>Teacher’s review</h4><p class="pre">${esc(p.review)}</p></div>`:''}
  <div class="cols"><div>${b('Trigger',p.trigger)}${b('Key points',p.idea)}${p.code?code('Your code',p.code):none(p.status==='todo'?'Solve it first, then pick a result to save your notes and code.':'No code saved.')}${b('Mistake to avoid',p.mistake)}${b('Edge cases',p.edge)}${b('Complexity',[p.time&&'Time '+p.time,p.space&&'Space '+p.space].filter(Boolean).join('\n'))}${b('Still confused about',p.stuck)}</div>
@@ -386,7 +408,9 @@ $('alsoBox').innerHTML=Object.entries(TOPIC).map(([i,n])=>`<label><input type="c
 $('alsoBox').addEventListener('input',()=>$('fAlso').value=[...$('alsoBox').querySelectorAll(':checked')].map(c=>c.value).join(','));
 for(const k of ['pd','nd']){$(k).addEventListener('input',()=>{if(form)store(form.key,vals($(k)));if(k==='pd')need()});$(k).addEventListener('close',()=>form=null)}
 
-$('pform').addEventListener('submit',async e=>{e.preventDefault();
+const working=new Set();
+const once=(k,fn)=>async e=>{e.preventDefault();if(working.has(k))return;working.add(k);try{await fn(e)}finally{working.delete(k)}};
+$('pform').addEventListener('submit',once('p',async()=>{
  const f=form,b=Object.fromEntries(Object.entries(PF).map(([i,k])=>[k,k==='code'?$(i).value.replace(/\s+$/,''):$(i).value.trim()]));
  b.imp=+b.imp||0;b.also=b.also.split(',').filter(x=>TOPIC[x]&&x!==b.topic);
  let ok;
@@ -395,17 +419,17 @@ $('pform').addEventListener('submit',async e=>{e.preventDefault();
   const step=st==='alone'?1:0;
   Object.assign(b,{platform:/leetcode\.com/.test(b.link)?'LeetCode':'',review:'',created:Date.now(),step},st==='todo'?{status:'todo',solvedOn:'',next:$('fNext').value||today(),history:[]}:{status:'solved',solvedOn:today(),next:plus(GAPS[step]),history:[{d:today(),r:st}]});
   ok=await save(()=>db.doc('problems/'+id).set(b),'Problem added. '+(st==='todo'?'Planned for ':'Next revision ')+nice(b.next)+'.')}
- if(ok){store(f.key);if(form===f)shut()}});
-$('nform').addEventListener('submit',async e=>{e.preventDefault();const f=form,b=Object.fromEntries(Object.entries(NF).map(([i,k])=>[k,/nSyntax|nTemplate/.test(i)?$(i).value.replace(/\s+$/,''):$(i).value.trim()]));
- if(await save(()=>db.doc('topics/'+f.id).set(b),'Notes saved.')){store(f.key);if(form===f)shut()}});
+ if(ok){store(f.key);if(form===f)shut()}}));
+$('nform').addEventListener('submit',once('n',async()=>{const f=form,b=Object.fromEntries(Object.entries(NF).map(([i,k])=>[k,/nSyntax|nTemplate/.test(i)?$(i).value.replace(/\s+$/,''):$(i).value.trim()]));
+ if(await save(()=>db.doc('topics/'+f.id).set(b),'Notes saved.')){store(f.key);if(form===f)shut()}}));
 function clearT(){tEdit=null;$('tform').reset();$('tDue').value=plus(7);$('tformHead').textContent='Add a target';$('tCancel').hidden=true}
-$('tform').addEventListener('submit',async e=>{e.preventDefault();const topic=$('tTopic').value,goal=+$('tGoal').value||0;
+$('tform').addEventListener('submit',once('t',async()=>{const topic=$('tTopic').value,goal=+$('tGoal').value||0;
  if(!!topic!==!!goal){toast('Pick both a topic and a number, or leave both empty.');return}
  const old=tEdit&&S.targets.get(tEdit),{id:_,...rest}=old||{},b={...rest,title:$('tTitle').value.trim(),due:$('tDue').value,topic,goal,from:old?.from||today(),done:!!old?.done};
  const r=old?db?.doc('targets/'+tEdit):db?.collection('targets').doc();
- if(await save(()=>r.set(b),'Target saved.'))clearT()});
-$('mform').addEventListener('submit',async e=>{e.preventDefault();const text=$('mText').value.trim();if(!text)return;
- if(await save(()=>db.collection('messages').add({from:'you',text,at:Date.now(),pid:msgPid}),LOCAL?'Message saved.':'Message saved. Tell Claude “check my tracker” in chat.')){$('mText').value='';msgPid=''}});
+ if(await save(()=>r.set(b),'Target saved.'))clearT()}));
+$('mform').addEventListener('submit',once('m',async()=>{const text=$('mText').value.trim();if(!text)return;
+ if(await save(()=>db.collection('messages').add({from:'you',text,at:Date.now(),pid:msgPid}),'Message saved. Tell Claude “check my tracker” in chat.')){$('mText').value='';msgPid=''}}));
 $('q').addEventListener('input',()=>got.size===4&&V.topics());
 addEventListener('change',e=>{if(e.target.id!=='mv'||!e.target.value)return;const p=S.problems.get(e.target.dataset.id),next=e.target.value,old=p.next;
  save(()=>db.doc('problems/'+p.id).update({next}),'Moved to '+nice(next)+'.',()=>save(()=>db.doc('problems/'+p.id).update({next:old}),'Moved back.'))});
@@ -429,12 +453,14 @@ const A={
   $('bdHead').textContent='Back up data';$('bdHelp').textContent='Copy this text and keep it in a file. It holds every problem, note, target and message.';$('bText').value=JSON.stringify(o);$('bText').readOnly=true;$('bGo').textContent='Copy';$('bd').showModal()},
  restore(){$('bdHead').textContent='Restore from backup';$('bdHelp').textContent='Paste a backup. Items with the same name are replaced, and everything else stays.';$('bText').value='';$('bText').readOnly=false;$('bGo').textContent='Restore';$('bd').showModal()},
  bclose(){$('bd').close()},
+ connect(){$('gKey').value='';if(!$('gd').open)$('gd').showModal()},gclose(){$('gKey').value='';$('gd').close()},
+ ghoff(){gh.forget();where();toast('Disconnected on this device. Your data is still on GitHub.')},
  add(){open('pd','')},edit(b){open('pd',b.id)},notes(b){open('nd',b.id)},discard(){shut(true)},
- async grade({id,r}){const p=S.problems.get(id),step=r==='alone'?Math.min((p.step||0)+1,3):r==='help'?(p.step||0):0,was=p.status==='todo';
+ async grade({id,r}){if(working.has(id))return false;const p=S.problems.get(id),step=r==='alone'?Math.min((p.step||0)+1,3):r==='help'?(p.step||0):0,was=p.status==='todo';
   const b={step,next:plus(GAPS[step]),history:[...(p.history||[]),{d:today(),r}]};
   if(was&&r!=='fail'){b.status='solved';b.solvedOn=today()}
   const old={step:p.step||0,next:p.next,history:p.history||[],status:p.status,solvedOn:p.solvedOn||''};
-  const ok=await save(()=>db.doc('problems/'+id).update(b),RES[r]+'. Next: '+nice(b.next)+'.',()=>save(()=>db.doc('problems/'+id).update(old),'Undone.'));
+  working.add(id);const ok=await save(()=>db.doc('problems/'+id).update(b),RES[r]+'. Next: '+nice(b.next)+'.',()=>save(()=>db.doc('problems/'+id).update(old),'Undone.'));working.delete(id);
   if(ok&&b.status&&!p.code)open('pd',id);return ok},
  later({id}){const old=S.problems.get(id).next;save(()=>db.doc('problems/'+id).update({next:plus(1)}),'Moved to tomorrow.',()=>save(()=>db.doc('problems/'+id).update({next:old}),'Moved back.'))},
  del({k,id},el){if(armed!==el){armed=el;el.textContent='Click again to delete';return}
@@ -447,6 +473,11 @@ const A={
  day({d}){day=d;V.calendar();document.querySelector(`[data-d="${d}"]`)?.focus()},
  async copy(_,el){const t=el.closest('.codehead').nextElementSibling.textContent;try{await navigator.clipboard.writeText(t);toast('Copied.')}catch{toast('Copy was blocked. Select the code and copy it.')}}
 };
+let joining=false;
+$('gform').addEventListener('submit',async e=>{e.preventDefault();const k=$('gKey').value.trim();if(!k||joining)return;joining=true;toast('Checking the key…');
+ try{const n=await gh.connect(k);$('gKey').value='';$('gd').close();toast(n?`Connected. ${plural(n,'saved result')} moved to GitHub.`:'Connected. Your changes now save to GitHub.')}
+ catch(x){toast(x?.code==='key'?'GitHub didn’t accept that key. Copy it again.':x?.code==='denied'?'That key can’t save to DSA-Tracker. Check steps 2 and 3.':'Couldn’t reach GitHub. Try again.')}
+ joining=false;where()});
 $('bform').addEventListener('submit',async e=>{e.preventDefault();const x=$('bText');
  if(x.readOnly){try{await navigator.clipboard.writeText(x.value);toast('Copied.')}catch{x.select();toast('Copy was blocked. Press Ctrl+C to copy the selected text.')}return}
  let o;try{o=JSON.parse(x.value)}catch{}
@@ -458,29 +489,68 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 const opts=GROUPS.map(([g,ts])=>`<optgroup label="${g}">${ts.map(([i,n])=>`<option value="${i}">${n}</option>`).join('')}</optgroup>`).join('');
 $('fTopic').innerHTML=opts;$('tTopic').innerHTML='<option value="">No topic</option>'+opts;$('cTopic').innerHTML='<option value="">All topics</option>'+opts;day=today();clearT();
 
-/* Outside Claude there is no shared database, so data stays in this browser. */
-async function localDb(){
- const K='dsa-tracker-data',subs=[];let D;
- try{D=JSON.parse(localStorage.getItem(K))}catch{}
- D??={};
- /* data.json holds the starting notes and problems. Each item is added once, so later edits and deletions are kept. */
- try{const r=await fetch('data.json',{cache:'no-cache'});if(r.ok){const all=await r.json();let had=[];try{had=JSON.parse(localStorage.getItem(K+'-added'))||[]}catch{}
-  const fresh=Object.keys(all).filter(k=>!had.includes(k));for(const k of fresh)D[k]??=all[k];
-  if(fresh.length){localStorage.setItem(K,JSON.stringify(D));localStorage.setItem(K+'-added',JSON.stringify([...new Set([...had,...fresh])]))}}}catch{}
- const snap=c=>({docs:Object.keys(D).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),data:()=>structuredClone(D[k])})),empty:false,metadata:{fromCache:false}});
- const put=n=>{try{localStorage.setItem(K,JSON.stringify(n))}catch{throw{code:'quota_exceeded'}}D=n;for(const [c,f] of subs)f(snap(c))};
- const ref=p=>({set:async v=>put({...D,[p]:structuredClone(v)}),update:async v=>{if(!D[p])throw{code:'invalid_argument'};put({...D,[p]:{...D[p],...structuredClone(v)}})},delete:async()=>{const {[p]:_,...n}=D;put(n)}});
+/* On the hosted site, the database is data.json on the "data" branch of this repo. Anyone can read it; saving needs a GitHub key. */
+const REPO='SuryaTejaElluri/DSA-Tracker',BRANCH='data',KEY='dsa-github-key';
+let gh=null;
+async function githubDb(){
+ const API='https://api.github.com/repos/'+REPO,FILE='/contents/data.json',subs=[];
+ let key='',base={},view={},sha='',q=[],busy=false,at=0;try{key=localStorage.getItem(KEY)||''}catch{}
+ const fail=s=>({code:s===401?'key':s===403||s===404?'denied':s===413?'quota_exceeded':'unavailable'});
+ const call=async(p,o)=>{try{return await fetch(API+p,{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+key}})}catch{throw fail(0)}};
+ const enc=s=>{let b='';const u=new TextEncoder().encode(s);for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(b)};
+ const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+ async function pull(){
+  if(!key){const r=await fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/data.json?t=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw fail(r.status);base=await r.json()}
+  else{const r=await call(FILE+'?ref='+BRANCH);if(!r.ok)throw fail(r.status);const j=await r.json();sha=j.sha;base=JSON.parse(dec(j.content))}
+  at=Date.now()}
+ const apply=(d,ops)=>{const n={...d};for(const [k,kind,v] of ops)if(kind==='delete')delete n[k];else if(kind==='set')n[k]=v;else if(n[k])n[k]={...n[k],...v};return n};
+ const snap=c=>({docs:Object.keys(view).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),data:()=>structuredClone(view[k])})),empty:false,metadata:{fromCache:false}});
+ const show=()=>{view=apply(base,q.flatMap(x=>x.ops));for(const [c,f] of subs)f(snap(c))};
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ async function push(ops,note){
+  for(let i=0;i<4;i++){
+   const next=apply(base,ops),r=await call(FILE,{method:'PUT',body:JSON.stringify({message:note,branch:BRANCH,sha,content:enc(JSON.stringify(next,null,1)+'\n')})});
+   if(r.ok){sha=(await r.json()).content.sha;base=next;at=Date.now();return}
+   if(r.status!==409&&r.status!==422)throw fail(r.status);
+   await wait(400*(i+1));await pull()}/* another device saved first: take its version and add these changes again */
+  throw fail(0)}
+ async function flush(){
+  if(busy)return;busy=true;
+  while(q.length){await wait(250);const b=q.slice();
+   try{await push(b.flatMap(x=>x.ops),b.length>1?`Update tracker (${b.length} changes)`:b[0].note);q=q.slice(b.length);show();b.forEach(x=>x.ok())}
+   catch(e){q=q.slice(b.length);show();b.forEach(x=>x.no(e))}}
+  busy=false}
+ const write=(ops,note)=>{if(!key)return Promise.reject({code:'connect'});return new Promise((ok,no)=>{q.push({ops:structuredClone(ops),note,ok,no});show();flush()})};
+ const name=p=>view[p]?.title||p.split('/')[1],ref=p=>({set:v=>write([[p,'set',v]],(view[p]?'Update ':'Add ')+(v.title||name(p))),update:v=>view[p]||!key?write([[p,'update',v]],'Update '+name(p)):Promise.reject({code:'invalid_argument'}),delete:()=>write([[p,'delete']],'Delete '+name(p))});
  const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
- return {doc:ref,load:async o=>put({...D,...structuredClone(o)}),collection:c=>({doc:i=>ref(c+'/'+(i||id())),add:async v=>ref(c+'/'+id()).set(v),onSnapshot:f=>{subs.push([c,f]);f(snap(c))}})}}
-$('where').textContent=LOCAL?'Your changes save only in this browser, and Claude can’t see them. Back up now and then, and paste the backup to Claude for a review.':'Saved online in your private tracker. Claude can read it when you ask.';
-if(LOCAL){$('restoreBtn').hidden=false;$('mHelp').textContent='Keep your doubts here. This copy can’t reach Claude, so paste them into chat yourself.'}
+ gh={on:()=>!!key,pending:()=>q.length>0,
+  async connect(k){const old=key;key=k;
+   try{const r=await call('/git/blobs',{method:'POST',body:JSON.stringify({content:'key check',encoding:'utf-8'})});if(!r.ok)throw fail(r.status);await pull()}
+   catch(e){key=old;throw e}
+   try{localStorage.setItem(KEY,k)}catch{}show();return moveOld()},
+  forget(){key='';sha='';try{localStorage.removeItem(KEY)}catch{}}};
+ /* bring over results saved in this browser by the earlier version of the site */
+ async function moveOld(){const K='dsa-tracker-data';let old,had;try{if(localStorage.getItem(K+'-moved'))return 0;old=JSON.parse(localStorage.getItem(K))||{};had=JSON.parse(localStorage.getItem(K+'-added'))||[]}catch{return 0}
+  const ops=[];for(const [k,v] of Object.entries(old)){if(!base[k]){if(!had.includes(k))ops.push([k,'set',v])}else if((v.history||[]).length>(base[k].history||[]).length)ops.push([k,'update',v])}
+  if(ops.length)await write(ops,'Move saved results from the browser');try{localStorage.setItem(K+'-moved','1')}catch{}return ops.length}
+ try{await pull()}catch(e){if(!key||e.code==='unavailable')throw e;gh.forget();await pull();toast('Your GitHub key no longer works. Connect again to save.')}
+ view=base;
+ document.addEventListener('visibilitychange',async()=>{if(document.hidden||!key||q.length||busy||Date.now()-at<30000)return;try{await pull();show()}catch{}});
+ addEventListener('beforeunload',e=>{if(q.length)e.preventDefault()});
+ return {doc:ref,load:o=>write(Object.entries(o).map(([k,v])=>[k,'set',v]),'Restore a backup'),collection:c=>({doc:i=>ref(c+'/'+(i||id())),add:v=>ref(c+'/'+id()).set(v),onSnapshot:f=>{subs.push([c,f]);f(snap(c))}})}}
+function where(){
+ if(!LOCAL){$('where').textContent='Saved online in your private tracker. Claude can read it when you ask.';return}
+ const on=gh?.on();$('ghNote').hidden=on||!gh;$('ghOff').hidden=!on;$('restoreBtn').hidden=!on;
+ $('where').textContent=on?'Every change is saved to your GitHub repo, so all your connected devices match. The repo is public, so anyone can read what you save.':'You are viewing the tracker from GitHub. Connect GitHub to save changes.'}
+where();
 
 let resume=null;
 async function start(s){
  if(s){$('mText').value=s.m||'';$('q').value=s.q||'';msgPid=s.pid||'';if(s.t)for(const [k,v] of Object.entries(s.t))$(k).value=v;if(s.te){tEdit=s.te;$('tformHead').textContent='Edit target';$('tCancel').hidden=false}resume=s.form}
  render();
  const slow=setTimeout(()=>{$('state').textContent='Your tracker is taking a while to load. Check your connection; it will appear by itself.'},10000);
- db=LOCAL?await localDb():await window.claude.use?.('db')??null;
+ try{db=LOCAL?await githubDb():await window.claude.use?.('db')??null}catch{clearTimeout(slow);$('state').textContent='Couldn’t load your data from GitHub. Check your connection, then reload the page.';return}
+ where();
  if(!db){clearTimeout(slow);$('state').textContent='Your saved data isn’t available in this view. Open the tracker on claude.ai while signed in.';return}
  for(const k of Object.keys(S))db.collection(k).onSnapshot(sn=>{
   if(sn.metadata.fromCache&&sn.empty)return;
