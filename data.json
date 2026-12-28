@@ -181,7 +181,7 @@
   "imp": 2,
   "link": "",
   "mistake": "Assuming every count exists. It jumps from 4 to 6 at 25!.",
-  "next": "2027-01-07",
+  "next": "2027-01-08",
   "pattern": "Counting factors",
   "platform": "Practice",
   "review": "",
@@ -720,7 +720,7 @@
   "imp": 2,
   "link": "https://www.geeksforgeeks.org/problems/find-nth-root-of-m5843/1",
   "mistake": "Linear search times out. pow() is risky for large values.",
-  "next": "2027-01-10",
+  "next": "2027-01-11",
   "pattern": "Search on the answer",
   "platform": "GeeksforGeeks",
   "review": "Your notes warn against pow(), but the code still uses it. pow() returns a double, so comparing it with == is fragile. Write your own multiply loop with long long that stops as soon as the product passes m.",
@@ -966,7 +966,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
   "mistake": "Writing l = mid + 1 instead of l = mid + 2. Using l <= r instead of l < r.",
-  "next": "2027-01-08",
+  "next": "2027-01-10",
   "pattern": "Neighbours give the direction",
   "platform": "LeetCode",
   "review": "",
@@ -1294,7 +1294,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Using cin >> s. Forgetting cin.ignore() before the first getline.",
-  "next": "2027-01-11",
+  "next": "2027-01-12",
   "pattern": "Runs and scanning",
   "platform": "Practice",
   "review": "",
@@ -1381,8 +1381,392 @@
   "summary": "A heap keeps the best element on top, so you can take the largest or smallest again and again without sorting everything.",
   "sections": [
    {
+    "h": "1. Array representation (0-based indexing)",
+    "blocks": [
+     {
+      "list": [
+       "**Max heap:** each parent is greater than or equal to its children.",
+       "**Min heap:** each parent is less than or equal to its children.",
+       "A heap is a **complete binary tree**."
+      ]
+     },
+     {
+      "code": "parent = (i - 1) / 2   // only when i > 0\nleft   = 2 * i + 1\nright  = 2 * i + 2",
+      "name": "Index formulas"
+     },
+     {
+      "list": [
+       "The root is at index 0.",
+       "Always check that a child index is less than `n`.",
+       "These notes always use 0-based C++ arrays."
+      ]
+     },
+     {
+      "fig": "heap"
+     },
+     {
+      "sub": "Quick reference"
+     },
+     {
+      "table": {
+       "head": [
+        "From index i",
+        "0-indexed",
+        "1-indexed"
+       ],
+       "rows": [
+        [
+         "Left child",
+         "2i + 1",
+         "2i"
+        ],
+        [
+         "Right child",
+         "2i + 2",
+         "2i + 1"
+        ],
+        [
+         "Parent",
+         "(i - 1) / 2",
+         "i / 2"
+        ],
+        [
+         "Root",
+         "0",
+         "1"
+        ],
+        [
+         "Last node with a child",
+         "n/2 - 1",
+         "n/2"
+        ],
+        [
+         "Leaves",
+         "n/2 to n - 1",
+         "n/2 + 1 to n"
+        ]
+       ]
+      }
+     },
+     {
+      "note": "Why 2i + 1? Every node before index i has 2 children that come first, and the root takes index 0. So the children of i start at 2i + 1."
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "2. Priority queue syntax in C++",
+    "blocks": [
+     {
+      "code": "#include <queue>\n#include <vector>\n#include <functional>\nusing namespace std;\n\npriority_queue<int> pq;                                  // max heap (default)\npriority_queue<int, vector<int>, greater<int>> minPQ;    // min heap",
+      "name": "Declare"
+     },
+     {
+      "code": "// Build from an existing vector nums, in O(n):\npriority_queue<int> maxHeap(nums.begin(), nums.end());\npriority_queue<int, vector<int>, greater<int>> minHeap(nums.begin(), nums.end());",
+      "name": "Build from a vector"
+     },
+     {
+      "sub": "Functions"
+     },
+     {
+      "table": {
+       "head": [
+        "Function",
+        "What it does",
+        "Time"
+       ],
+       "rows": [
+        [
+         "push(x)",
+         "Inserts x",
+         "O(log n)"
+        ],
+        [
+         "pop()",
+         "Removes the root. Returns nothing",
+         "O(log n)"
+        ],
+        [
+         "top()",
+         "Reads the root without removing it",
+         "O(1)"
+        ],
+        [
+         "size()",
+         "Number of elements",
+         "O(1)"
+        ],
+        [
+         "empty()",
+         "True if there are no elements",
+         "O(1)"
+        ],
+        [
+         "emplace(a, b)",
+         "Builds the element inside the queue, useful for pairs",
+         "O(log n)"
+        ],
+        [
+         "Range constructor",
+         "Builds from a vector",
+         "O(n)"
+        ]
+       ]
+      }
+     },
+     {
+      "list": [
+       "In a max heap, `pq.top()` returns the **maximum**.",
+       "In a min heap, `minPQ.top()` returns the **minimum**.",
+       "Read `top()` first, then call `pop()`."
+      ]
+     },
+     {
+      "note": "What a priority_queue can't do: loop over items, search, change a value inside, remove from the middle, or clear(). If you need those, use set or multiset."
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "3. Insertion (push): heapify from bottom to top",
+    "blocks": [
+     {
+      "steps": [
+       "Append the new element at the first empty array position.",
+       "Compare it with its parent.",
+       "In a max heap, if the new element is greater than its parent, exchange them.",
+       "Repeat until it reaches the root or the heap property holds."
+      ]
+     },
+     {
+      "t": "In a min heap, reverse the comparison."
+     },
+     {
+      "table": {
+       "head": [
+        "Task",
+        "Time",
+        "Extra space"
+       ],
+       "rows": [
+        [
+         "One insertion",
+         "O(log n)",
+         "O(1), iterative"
+        ],
+        [
+         "Build by inserting n values one by one",
+         "O(n log n) worst case",
+         "O(1)"
+        ]
+       ]
+      }
+     },
+     {
+      "sub": "Example: insert 3, 2, 1, 5, 6, 4 in that order"
+     },
+     {
+      "t": "The highlighted nodes are the new element, or the pair being exchanged."
+     },
+     {
+      "img": "img/heap-insertion-1.png",
+      "w": 800,
+      "h": 713,
+      "alt": "Six steps that insert 3, 2, 1 and 5 into a max heap. The 5 is appended, swaps with 2, then with 3, and becomes the root. The array ends as 5, 3, 1, 2.",
+      "cap": "Steps 1 to 6: insert 3, 2 and 1, then bubble 5 up to the root."
+     },
+     {
+      "img": "img/heap-insertion-2.png",
+      "w": 800,
+      "h": 713,
+      "alt": "Five steps that insert 6 and 4. The 6 swaps with 3, then with 5, and becomes the root. The 4 swaps with 1. The array ends as 6, 5, 4, 2, 3, 1.",
+      "cap": "Steps 7 to 11: bubble 6 up to the root, then bubble 4 up. Final heap: [6, 5, 4, 2, 3, 1]."
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "4. Heapify from top to bottom (sift down)",
+    "blocks": [
+     {
+      "steps": [
+       "At index i, compare the node with both existing children.",
+       "If a child is larger, swap with the **larger** child.",
+       "Move to that child's index and repeat.",
+       "Stop when neither child is larger."
+      ]
+     },
+     {
+      "t": "For a min heap, choose the **smaller** child."
+     },
+     {
+      "table": {
+       "head": [
+        "Task",
+        "Time",
+        "Extra space"
+       ],
+       "rows": [
+        [
+         "Sift down",
+         "O(log n)",
+         "O(1), iterative"
+        ]
+       ]
+      }
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "5. Build a max heap from an unsorted array",
+    "blocks": [
+     {
+      "steps": [
+       "Find the last non-leaf node: `n/2 - 1`.",
+       "Call `heapifyDown` from this index down to 0."
+      ]
+     },
+     {
+      "t": "Each call moves a node from top to bottom within its subtree. The overall construction goes bottom-up across the tree."
+     },
+     {
+      "sub": "Example: a = [3, 2, 1, 5, 6, 4], n = 6"
+     },
+     {
+      "t": "Start at i = 2, then i = 1, then i = 0."
+     },
+     {
+      "img": "img/heap-build.png",
+      "w": 800,
+      "h": 713,
+      "alt": "Five steps that build a max heap from 3, 2, 1, 5, 6, 4. At i = 2, swap 1 and 4. At i = 1, swap 2 and 6. At i = 0, swap 3 and 6, then 3 and 5. The array ends as 6, 5, 4, 3, 2, 1.",
+      "cap": "Bottom-up build. Final heap: [6, 5, 4, 3, 2, 1]."
+     },
+     {
+      "t": "The result differs from repeated insertion, but both satisfy the max-heap property."
+     },
+     {
+      "table": {
+       "head": [
+        "Task",
+        "Time",
+        "Extra space"
+       ],
+       "rows": [
+        [
+         "Build bottom-up",
+         "O(n), not O(n log n)",
+         "O(1), iterative"
+        ]
+       ]
+      }
+     },
+     {
+      "note": "Why O(n)? Most nodes are close to the leaves and hardly move. Half the nodes are leaves and make 0 moves, a quarter move at most 1 level, an eighth at most 2, and so on. The total is at most n."
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "6. Deletion (pop): remove the root",
+    "blocks": [
+     {
+      "steps": [
+       "Save the root if you need its value.",
+       "Copy the last element to index 0.",
+       "Decrease n.",
+       "If the heap is not empty, heapify down from index 0."
+      ]
+     },
+     {
+      "t": "Never call `top` or `pop` on an empty priority queue."
+     },
+     {
+      "sub": "Example: delete from [6, 5, 4, 3, 2, 1]"
+     },
+     {
+      "table": {
+       "head": [
+        "Step",
+        "Array"
+       ],
+       "rows": [
+        [
+         "Start",
+         "6, 5, 4, 3, 2, 1"
+        ],
+        [
+         "Move the last element (1) to the root",
+         "1, 5, 4, 3, 2"
+        ],
+        [
+         "Swap 1 and 5",
+         "5, 1, 4, 3, 2"
+        ],
+        [
+         "Swap 1 and 3",
+         "5, 3, 4, 1, 2"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Removed value: **6**."
+     },
+     {
+      "table": {
+       "head": [
+        "Task",
+        "Time",
+        "Extra space"
+       ],
+       "rows": [
+        [
+         "Deletion",
+         "O(log n)",
+         "O(1)"
+        ]
+       ]
+      }
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "7. Complete C++ program: manual array heap",
+    "blocks": [
+     {
+      "list": [
+       "No built-in heap algorithms, `priority_queue`, `sort` or `swap` are used.",
+       "The heap is a fixed-size array of capacity 100, and `n` tracks how many positions are used.",
+       "The `&` in `int& n` lets insertion and deletion update the caller's heap size."
+      ]
+     },
+     {
+      "code": "#include <iostream>\nusing namespace std;\n\nvoid exchange(int &a, int &b) {\n    int temp = a;\n    a = b;\n    b = temp;\n}\n\n// Bottom to top (insertion)\nvoid heapifyUp(int a[], int i) {\n    while (i > 0) {\n        int parent = (i - 1) / 2;\n        if (a[parent] >= a[i]) break;\n        exchange(a[parent], a[i]);\n        i = parent;\n    }\n}\n\n// Top to bottom (deletion / build)\nvoid heapifyDown(int a[], int n, int i) {\n    while (true) {\n        int largest = i;\n        int left = 2 * i + 1;\n        int right = 2 * i + 2;\n        if (left < n && a[left] > a[largest])\n            largest = left;\n        if (right < n && a[right] > a[largest])\n            largest = right;\n        if (largest == i) break;\n        exchange(a[i], a[largest]);\n        i = largest;\n    }\n}\n\nvoid insertion(int a[], int &n, int value) {\n    if (n == 100) return;  // array full\n    a[n] = value;\n    n++;\n    heapifyUp(a, n - 1);\n}\n\nvoid deletion(int a[], int &n) {\n    if (n == 0) return;    // heap empty\n    a[0] = a[n - 1];\n    n--;\n    if (n > 0)\n        heapifyDown(a, n, 0);\n}\n\nvoid buildHeap(int a[], int n) {\n    for (int i = n / 2 - 1; i >= 0; i--)\n        heapifyDown(a, n, i);\n}\n\nvoid print(int a[], int n) {\n    for (int i = 0; i < n; i++)\n        cout << a[i] << \" \";\n    cout << \"\\n\";\n}\n\nint main() {\n    int a[100] = {3, 2, 1, 5, 6, 4};\n    int n = 6;\n    buildHeap(a, n);\n    print(a, n);\n    insertion(a, n, 7);\n    print(a, n);\n    deletion(a, n);\n    print(a, n);\n    return 0;\n}"
+     },
+     {
+      "code": "6 5 4 3 2 1\n7 5 6 3 2 1 4\n6 5 4 3 2 1",
+      "name": "Output"
+     },
+     {
+      "sub": "Remember"
+     },
+     {
+      "list": [
+       "**push** = insert + sift up",
+       "**pop** = remove root + sift down",
+       "**buildHeap** = sift down from the last non-leaf to the root"
+      ]
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
     "h": "What a heap is",
-    "t": "A heap is a complete binary tree with one rule:\n- Max-heap: every parent is >= its children, so the largest value is at the top.\n- Min-heap: every parent is <= its children, so the smallest value is at the top.\n\n\"Complete\" means every level is full, except the last one, which fills from left to right. That is what lets us store it in a plain array.\n\nOnly the top is guaranteed. The rest is not sorted, and left and right children have no order between them.\n\nA priority queue is the idea (\"give me the best item first\"). A heap is the usual way to build it."
+    "t": "A heap is a complete binary tree with one rule:\n- Max-heap: every parent is >= its children, so the largest value is at the top.\n- Min-heap: every parent is <= its children, so the smallest value is at the top.\n\n\"Complete\" means every level is full, except the last one, which fills from left to right. That is what lets us store it in a plain array.\n\nOnly the top is guaranteed. The rest is not sorted, and left and right children have no order between them.\n\nA priority queue is the idea (\"give me the best item first\"). A heap is the usual way to build it.",
+    "g": "More for revision"
    },
    {
     "h": "A heap is not a BST",
@@ -1430,151 +1814,59 @@
        "set, map"
       ]
      ]
-    }
-   },
-   {
-    "h": "Using an array instead of a tree",
-    "fig": "heap",
-    "t": "Write the tree level by level, left to right, into an array. No pointers are needed, because positions are pure arithmetic.\n\nWhy 2i + 1? Every node before index i has 2 children that come first, and the root takes index 0. So the children of i start at 2i + 1.",
-    "table": {
-     "head": [
-      "From index i",
-      "0-indexed",
-      "1-indexed"
-     ],
-     "rows": [
-      [
-       "Left child",
-       "2i + 1",
-       "2i"
-      ],
-      [
-       "Right child",
-       "2i + 2",
-       "2i + 1"
-      ],
-      [
-       "Parent",
-       "(i - 1) / 2",
-       "i / 2"
-      ],
-      [
-       "Root",
-       "0",
-       "1"
-      ],
-      [
-       "Last node with a child",
-       "n/2 - 1",
-       "n/2"
-      ],
-      [
-       "Leaves",
-       "n/2 to n - 1",
-       "n/2 + 1 to n"
-      ]
-     ]
     },
-    "after": "Division is integer division, so both children lead back to the same parent: (3 - 1) / 2 = 1 and (4 - 1) / 2 = 1.\n\nAlways check bounds: a left child exists only if 2i + 1 < n, and a right child only if 2i + 2 < n. The root has no parent, so stop at i = 0."
-   },
-   {
-    "h": "How push and pop work",
-    "t": "Push (climb up):\n1. Add the new value at the end of the array.\n2. While it beats its parent, swap them.\n\nPop (sink down):\n1. Move the last value to the top and shrink the array.\n2. While a child beats it, swap with the better child: the larger one in a max-heap, the smaller one in a min-heap.\n\nEach step moves one level. A complete tree with n nodes has about log n levels, so both take O(log n). Reading the top is just a[0], so it is O(1)."
-   },
-   {
-    "h": "Build a heap in O(n)",
-    "t": "Start at the last node that has a child (n/2 - 1) and sink each node, moving back to the root.\n\nWhy O(n) and not O(n log n)? Most nodes are near the bottom and hardly move:\n- Half the nodes are leaves: 0 moves.\n- A quarter move at most 1 level.\n- An eighth move at most 2 levels, and so on.\n\nThe total is n × (1/4 + 2/8 + 3/16 + …), which is at most n.\n\nPushing n items one by one is O(n log n) in the worst case, because the many bottom nodes may climb all the way up."
+    "g": "More for revision"
    },
    {
     "h": "Write a min-heap by hand",
     "t": "Interviewers sometimes ask for this. For a max-heap, flip the three comparisons between values.",
-    "code": "class MinHeap {\n    vector<int> a;\n    void up(int i) {                          // after push: climb while smaller than the parent\n        while (i > 0) {\n            int p = (i - 1) / 2;\n            if (a[p] <= a[i]) break;\n            swap(a[p], a[i]);\n            i = p;\n        }\n    }\n    void down(int i) {                        // after pop: sink below the smaller child\n        int n = a.size();\n        while (true) {\n            int s = i, l = 2 * i + 1, r = 2 * i + 2;\n            if (l < n && a[l] < a[s]) s = l;\n            if (r < n && a[r] < a[s]) s = r;\n            if (s == i) break;\n            swap(a[s], a[i]);\n            i = s;\n        }\n    }\npublic:\n    MinHeap() {}\n    MinHeap(vector<int> v) : a(v) {           // build in O(n)\n        for (int i = (int)a.size() / 2 - 1; i >= 0; i--) down(i);\n    }\n    void push(int x) { a.push_back(x); up((int)a.size() - 1); }\n    void pop() { a[0] = a.back(); a.pop_back(); if (!a.empty()) down(0); }\n    int top() const { return a[0]; }          // check empty() before top() and pop()\n    bool empty() const { return a.empty(); }\n    int size() const { return a.size(); }\n};"
-   },
-   {
-    "h": "priority_queue functions",
-    "t": "In C++, include <queue>.",
-    "table": {
-     "head": [
-      "Function",
-      "What it does",
-      "Time"
-     ],
-     "rows": [
-      [
-       "push(x)",
-       "Adds x",
-       "O(log n)"
-      ],
-      [
-       "emplace(a, b)",
-       "Builds the item inside the queue, useful for pairs",
-       "O(log n)"
-      ],
-      [
-       "top()",
-       "Reads the best item without removing it",
-       "O(1)"
-      ],
-      [
-       "pop()",
-       "Removes the best item and returns nothing",
-       "O(log n)"
-      ],
-      [
-       "size()",
-       "Number of items",
-       "O(1)"
-      ],
-      [
-       "empty()",
-       "True if there are no items",
-       "O(1)"
-      ],
-      [
-       "pq(v.begin(), v.end())",
-       "Builds from a vector",
-       "O(n)"
-      ]
-     ]
-    },
-    "after": "What it can't do: loop over items, search, change a value inside, remove from the middle, or clear().\n\nIf you need to remove any item or read both ends, use set or multiset."
+    "code": "class MinHeap {\n    vector<int> a;\n    void up(int i) {                          // after push: climb while smaller than the parent\n        while (i > 0) {\n            int p = (i - 1) / 2;\n            if (a[p] <= a[i]) break;\n            swap(a[p], a[i]);\n            i = p;\n        }\n    }\n    void down(int i) {                        // after pop: sink below the smaller child\n        int n = a.size();\n        while (true) {\n            int s = i, l = 2 * i + 1, r = 2 * i + 2;\n            if (l < n && a[l] < a[s]) s = l;\n            if (r < n && a[r] < a[s]) s = r;\n            if (s == i) break;\n            swap(a[s], a[i]);\n            i = s;\n        }\n    }\npublic:\n    MinHeap() {}\n    MinHeap(vector<int> v) : a(v) {           // build in O(n)\n        for (int i = (int)a.size() / 2 - 1; i >= 0; i--) down(i);\n    }\n    void push(int x) { a.push_back(x); up((int)a.size() - 1); }\n    void pop() { a[0] = a.back(); a.pop_back(); if (!a.empty()) down(0); }\n    int top() const { return a[0]; }          // check empty() before top() and pop()\n    bool empty() const { return a.empty(); }\n    int size() const { return a.size(); }\n};",
+    "g": "More for revision"
    },
    {
     "h": "Max-heap, min-heap and custom order",
     "t": "The default is a max-heap. The comparator feels backwards: it says who goes lower, so greater<int> puts the smallest on top.",
-    "code": "priority_queue<int> maxHeap;                                // largest on top (default)\npriority_queue<int, vector<int>, greater<int>> minHeap;     // smallest on top\n\n// pairs compare .first, then .second\npriority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> minPairs;\n\n// your own order: \"return true\" means a goes BELOW b\nstruct ByFreq {\n    bool operator()(const pair<int,int>& a, const pair<int,int>& b) const {\n        if (a.second != b.second) return a.second < b.second;   // higher second on top\n        return a.first > b.first;                               // tie: smaller first on top\n    }\n};\npriority_queue<pair<int,int>, vector<pair<int,int>>, ByFreq> custom;"
+    "code": "priority_queue<int> maxHeap;                                // largest on top (default)\npriority_queue<int, vector<int>, greater<int>> minHeap;     // smallest on top\n\n// pairs compare .first, then .second\npriority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> minPairs;\n\n// your own order: \"return true\" means a goes BELOW b\nstruct ByFreq {\n    bool operator()(const pair<int,int>& a, const pair<int,int>& b) const {\n        if (a.second != b.second) return a.second < b.second;   // higher second on top\n        return a.first > b.first;                               // tie: smaller first on top\n    }\n};\npriority_queue<pair<int,int>, vector<pair<int,int>>, ByFreq> custom;",
+    "g": "More for revision"
    },
    {
     "h": "Using it",
-    "code": "vector<int> v = {4, 1, 7, 3};\npriority_queue<int> pq(v.begin(), v.end());     // build from a vector in O(n)\npq.push(9);\nint best = pq.top();                            // read first: 9\npq.pop();                                       // then remove; pop() returns nothing\nwhile (!pq.empty()) {                           // visits 7 4 3 1, largest first\n    cout << pq.top() << \" \";\n    pq.pop();\n}\npq = priority_queue<int>();                     // the way to clear it"
+    "code": "vector<int> v = {4, 1, 7, 3};\npriority_queue<int> pq(v.begin(), v.end());     // build from a vector in O(n)\npq.push(9);\nint best = pq.top();                            // read first: 9\npq.pop();                                       // then remove; pop() returns nothing\nwhile (!pq.empty()) {                           // visits 7 4 3 1, largest first\n    cout << pq.top() << \" \";\n    pq.pop();\n}\npq = priority_queue<int>();                     // the way to clear it",
+    "g": "More for revision"
    },
    {
     "h": "Brainstorming: is this a heap problem?",
-    "t": "Say yes to a heap when you notice:\n- The words largest, smallest, closest, most frequent or cheapest, together with a K\n- You repeatedly take the best item, and new items keep arriving\n- Several sorted lists that must be combined\n- The middle value of data that keeps changing\n- Choosing tasks, meetings or workers by priority\n\nAsk yourself:\n1. What is \"best\" here? That is your comparator.\n2. What do I store: a value, a pair with its index, or a frequency?\n3. When does an item leave the heap?\n4. Can I keep only K items?\n\nMaybe not a heap:\n- You need the best only once: use max_element.\n- All data is ready and you need everything in order: just sort.\n- Best of every fixed window: a monotonic deque gives O(n).\n- You must search or delete any value: use a set."
+    "t": "Say yes to a heap when you notice:\n- The words largest, smallest, closest, most frequent or cheapest, together with a K\n- You repeatedly take the best item, and new items keep arriving\n- Several sorted lists that must be combined\n- The middle value of data that keeps changing\n- Choosing tasks, meetings or workers by priority\n\nAsk yourself:\n1. What is \"best\" here? That is your comparator.\n2. What do I store: a value, a pair with its index, or a frequency?\n3. When does an item leave the heap?\n4. Can I keep only K items?\n\nMaybe not a heap:\n- You need the best only once: use max_element.\n- All data is ready and you need everything in order: just sort.\n- Best of every fixed window: a monotonic deque gives O(n).\n- You must search or delete any value: use a set.",
+    "g": "More for revision"
    },
    {
     "h": "Pattern 1: Top K",
     "t": "Clue: \"K largest\", \"K closest\", \"K most frequent\".\n\nUse the opposite heap: a min-heap for the K largest, and a max-heap for the K smallest. The top is the weakest of your K, so it is the one to throw away.\n\nTime O(n log k), space O(k). Sorting takes O(n log n).",
-    "code": "// kth largest: keep the k largest seen so far in a MIN-heap\nint kthLargest(const vector<int>& a, int k) {\n    priority_queue<int, vector<int>, greater<int>> pq;\n    for (int x : a) {\n        pq.push(x);\n        if ((int)pq.size() > k) pq.pop();       // throw away the smallest\n    }\n    return pq.top();                            // smallest of the k largest\n}"
+    "code": "// kth largest: keep the k largest seen so far in a MIN-heap\nint kthLargest(const vector<int>& a, int k) {\n    priority_queue<int, vector<int>, greater<int>> pq;\n    for (int x : a) {\n        pq.push(x);\n        if ((int)pq.size() > k) pq.pop();       // throw away the smallest\n    }\n    return pq.top();                            // smallest of the k largest\n}",
+    "g": "More for revision"
    },
    {
     "h": "Pattern 2: K-way merge",
     "t": "Clue: K sorted lists, or a matrix with sorted rows.\n\nKeep one item from each list in a min-heap. Pop the smallest, then push the next item from the same list.\n\nTime O(N log k) for N items in total.",
-    "code": "// merge k sorted arrays\nvector<int> mergeK(const vector<vector<int>>& a) {\n    using Node = pair<int, pair<int,int>>;      // value, (row, column)\n    priority_queue<Node, vector<Node>, greater<Node>> pq;\n    for (int i = 0; i < (int)a.size(); i++)\n        if (!a[i].empty()) pq.push({a[i][0], {i, 0}});\n    vector<int> out;\n    while (!pq.empty()) {\n        Node cur = pq.top(); pq.pop();\n        int r = cur.second.first, c = cur.second.second;\n        out.push_back(cur.first);\n        if (c + 1 < (int)a[r].size()) pq.push({a[r][c + 1], {r, c + 1}});\n    }\n    return out;\n}"
+    "code": "// merge k sorted arrays\nvector<int> mergeK(const vector<vector<int>>& a) {\n    using Node = pair<int, pair<int,int>>;      // value, (row, column)\n    priority_queue<Node, vector<Node>, greater<Node>> pq;\n    for (int i = 0; i < (int)a.size(); i++)\n        if (!a[i].empty()) pq.push({a[i][0], {i, 0}});\n    vector<int> out;\n    while (!pq.empty()) {\n        Node cur = pq.top(); pq.pop();\n        int r = cur.second.first, c = cur.second.second;\n        out.push_back(cur.first);\n        if (c + 1 < (int)a[r].size()) pq.push({a[r][c + 1], {r, c + 1}});\n    }\n    return out;\n}",
+    "g": "More for revision"
    },
    {
     "h": "Pattern 3: Two heaps",
     "t": "Clue: the median, or splitting data into a smaller half and a larger half.\n\nThe two tops sit next to the middle. Keep the sizes equal, or let low have one extra.\n\nadd is O(log n), and median is O(1).",
-    "code": "struct MedianFinder {\n    priority_queue<int> low;                                // smaller half, largest on top\n    priority_queue<int, vector<int>, greater<int>> high;    // larger half, smallest on top\n    void add(int x) {\n        low.push(x);\n        high.push(low.top()); low.pop();                    // pass the largest of low across\n        if (high.size() > low.size()) { low.push(high.top()); high.pop(); }\n    }\n    double median() const {                                 // low has the extra item if odd\n        if (low.size() > high.size()) return low.top();\n        return ((double)low.top() + high.top()) / 2;\n    }\n};"
+    "code": "struct MedianFinder {\n    priority_queue<int> low;                                // smaller half, largest on top\n    priority_queue<int, vector<int>, greater<int>> high;    // larger half, smallest on top\n    void add(int x) {\n        low.push(x);\n        high.push(low.top()); low.pop();                    // pass the largest of low across\n        if (high.size() > low.size()) { low.push(high.top()); high.pop(); }\n    }\n    double median() const {                                 // low has the extra item if odd\n        if (low.size() > high.size()) return low.top();\n        return ((double)low.top() + high.top()) / 2;\n    }\n};",
+    "g": "More for revision"
    },
    {
     "h": "Pattern 4: Greedy with a heap",
     "t": "Clue: \"at each step, take the largest or cheapest one available\".\n\nA useful variation: sort items by when they become available, push them as they unlock, and pop the best one.",
-    "code": "// k times: take the largest pile, remove half of it (rounded down), put the rest back\nlong long afterK(const vector<int>& piles, int k) {\n    priority_queue<int> pq(piles.begin(), piles.end());\n    long long sum = accumulate(piles.begin(), piles.end(), 0LL);\n    while (k-- && !pq.empty()) {\n        int x = pq.top(); pq.pop();\n        sum -= x / 2;\n        pq.push(x - x / 2);\n    }\n    return sum;\n}"
+    "code": "// k times: take the largest pile, remove half of it (rounded down), put the rest back\nlong long afterK(const vector<int>& piles, int k) {\n    priority_queue<int> pq(piles.begin(), piles.end());\n    long long sum = accumulate(piles.begin(), piles.end(), 0LL);\n    while (k-- && !pq.empty()) {\n        int x = pq.top(); pq.pop();\n        sum -= x / 2;\n        pq.push(x - x / 2);\n    }\n    return sum;\n}",
+    "g": "More for revision"
    },
    {
     "h": "Pattern 5: Lazy deletion",
-    "t": "Clue: an item in the middle of the heap is no longer valid, as in a sliding window or Dijkstra.\n\nA priority_queue can't remove it, so leave it there. Store its index or version with it. When a stale item reaches the top, pop it and move on:\n\nwhile the heap isn't empty and the top is stale: pop."
+    "t": "Clue: an item in the middle of the heap is no longer valid, as in a sliding window or Dijkstra.\n\nA priority_queue can't remove it, so leave it there. Store its index or version with it. When a stale item reaches the top, pop it and move on:\n\nwhile the heap isn't empty and the top is stale: pop.",
+    "g": "More for revision"
    },
    {
     "h": "Complexity",
@@ -1621,11 +1913,13 @@
        ""
       ]
      ]
-    }
+    },
+    "g": "More for revision"
    },
    {
     "h": "Common mistakes",
-    "t": "- Calling top() or pop() on an empty heap. Check empty() first.\n- Writing int x = pq.pop(). It returns nothing.\n- Using a max-heap for the K largest and keeping all n items.\n- Getting the comparator the wrong way round.\n- Using <= or >= in a comparator. It must be strict.\n- Thinking the array inside a heap is sorted.\n- Overflow when you add two tops, for example in the median."
+    "t": "- Calling top() or pop() on an empty heap. Check empty() first.\n- Writing int x = pq.pop(). It returns nothing.\n- Using a max-heap for the K largest and keeping all n items.\n- Getting the comparator the wrong way round.\n- Using <= or >= in a comparator. It must be strict.\n- Thinking the array inside a heap is sorted.\n- Overflow when you add two tops, for example in the median.",
+    "g": "More for revision"
    },
    {
     "h": "Test yourself",
@@ -1659,7 +1953,8 @@
       "Is heap sort stable?",
       "No. Equal items can change their order. It takes O(n log n) time and O(1) extra space."
      ]
-    ]
+    ],
+    "g": "More for revision"
    }
   ],
   "suggested": [
@@ -2322,9 +2617,297 @@
   "at": 1798468936569,
   "from": "teacher",
   "pid": "",
-  "text": "This week's topic is heaps. In Topics, open Heap:\n\n- Notes has everything for revision, ending with a short self-test.\n- Suggested has LeetCode and GFG problems. Pick any you like.\n\nSend Claude what you solve, and it moves into your Problems."
+  "text": "This week's topic is heaps. In Topics, open Heap:\n\n- Notes starts with your own notes and images, then more for revision and a self-test.\n- Problems has what you have solved.\n- Suggested has LeetCode and GFG problems. The ones you finish are marked as completed."
  },
  "plan/current": {
   "focus": []
+ },
+ "problems/kth-largest-element-in-an-array": {
+  "title": "Kth Largest Element in an Array",
+  "platform": "LeetCode",
+  "link": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+  "topic": "heap",
+  "also": [
+   "arrays"
+  ],
+  "pattern": "Top K",
+  "diff": "Medium",
+  "status": "solved",
+  "solvedOn": "2026-12-28",
+  "trigger": "Find the kth largest element without fully sorting the array.",
+  "idea": "Min heap of size k: push each value, and pop the smallest whenever the size goes above k. At the end, top() is the kth largest.\nMax heap: build it from all elements, pop k - 1 times, then read the top.",
+  "mistake": "Max heap: pop k - 1 times, not k. Min heap: pop only when size > k. Duplicates count, so this is not the kth distinct value.",
+  "edge": "One element. k = 1. k = n. Duplicates. Negative numbers.",
+  "time": "O(n log k) with the min heap, O(n + k log n) with the max heap",
+  "space": "O(k) with the min heap, O(n) with the max heap",
+  "code": "// Approach 1: max heap\nclass Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        priority_queue<int> pq(nums.begin(), nums.end());\n        for (int i = 0; i < k - 1; i++) {\n            pq.pop();\n        }\n        return pq.top();\n    }\n};\n\n// Approach 2: min heap (size k)\nclass Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        priority_queue<int, vector<int>, greater<int>> pq;\n        int n = nums.size();\n        for (int i = 0; i < n; i++) {\n            pq.push(nums[i]);\n            if (pq.size() > k) {\n                pq.pop();\n            }\n        }\n        return pq.top();\n    }\n};",
+  "stuck": "",
+  "links": [
+   {
+    "s": "LeetCode",
+    "t": "215. Kth Largest Element in an Array",
+    "u": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+    "same": true
+   },
+   {
+    "s": "GeeksforGeeks",
+    "t": "k Largest Elements",
+    "u": "https://www.geeksforgeeks.org/problems/k-largest-elements4206/1",
+    "same": false
+   }
+  ],
+  "imp": 3,
+  "why": "One of the most asked heap questions. Interviewers want the size-k min heap, and then ask how it compares with sorting and quickselect.",
+  "history": [
+   {
+    "d": "2026-12-28",
+    "r": "help"
+   }
+  ],
+  "step": 0,
+  "next": "2027-01-07",
+  "created": 1798478211679,
+  "review": "Both approaches are correct, and it's good that you know two. I ran them on thousands of random arrays and they matched sorting every time.\n\nLead with the min heap in an interview: it uses only O(k) space and also works on a stream.\n\nSmall improvement: when the heap already has k values and the new one isn't larger than top(), skip the push. It saves work.\n\nFollow-up to prepare: quickselect finds the answer in O(n) time on average. What is its worst case, and why?",
+  "sections": [
+   {
+    "h": "Problem statement",
+    "blocks": [
+     {
+      "t": "Given an integer array `nums` and an integer `k`, return the kth largest element in sorted order, **not** the kth distinct element."
+     },
+     {
+      "t": "Example: nums = [3, 2, 1, 5, 6, 4], k = 2. Answer: **5**."
+     }
+    ]
+   },
+   {
+    "h": "1. Important observation",
+    "blocks": [
+     {
+      "list": [
+       "A max heap gives the largest remaining element at its root.",
+       "A min heap of size k can hold only the k largest elements seen so far. Its root is the smallest of those k elements, which is exactly the kth largest."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "2. Approach 1: max heap",
+    "blocks": [
+     {
+      "steps": [
+       "Build the heap from all n elements.",
+       "Pop k - 1 times.",
+       "The next top is the kth largest."
+      ]
+     },
+     {
+      "code": "class Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        priority_queue<int> pq(nums.begin(), nums.end());\n        for (int i = 0; i < k - 1; i++) {\n            pq.pop();\n        }\n        return pq.top();\n    }\n};"
+     }
+    ]
+   },
+   {
+    "h": "3. Approach 2: min heap of size k",
+    "blocks": [
+     {
+      "steps": [
+       "Push each value.",
+       "Whenever the size becomes greater than k, pop the smallest value.",
+       "At the end, `top()` is the kth largest."
+      ]
+     },
+     {
+      "code": "class Solution {\npublic:\n    int findKthLargest(vector<int>& nums, int k) {\n        priority_queue<int, vector<int>, greater<int>> pq;\n        int n = nums.size();\n        for (int i = 0; i < n; i++) {\n            pq.push(nums[i]);\n            if (pq.size() > k) {\n                pq.pop();\n            }\n        }\n        return pq.top();\n    }\n};"
+     }
+    ]
+   },
+   {
+    "h": "4. Dry run",
+    "blocks": [
+     {
+      "t": "nums = [3, 2, 1, 5, 6, 4], k = 2"
+     },
+     {
+      "sub": "Max heap"
+     },
+     {
+      "steps": [
+       "Build the heap: top = 6.",
+       "Pop once (k - 1 = 1), which removes 6.",
+       "The new top is 5. Return 5."
+      ]
+     },
+     {
+      "sub": "Min heap"
+     },
+     {
+      "table": {
+       "head": [
+        "Value",
+        "Kept",
+        "Removed",
+        "Top"
+       ],
+       "rows": [
+        [
+         "3",
+         "[3]",
+         "-",
+         "3"
+        ],
+        [
+         "2",
+         "[2, 3]",
+         "-",
+         "2"
+        ],
+        [
+         "1",
+         "[2, 3]",
+         "1",
+         "2"
+        ],
+        [
+         "5",
+         "[3, 5]",
+         "2",
+         "3"
+        ],
+        [
+         "6",
+         "[5, 6]",
+         "3",
+         "5"
+        ],
+        [
+         "4",
+         "[5, 6]",
+         "4",
+         "5"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Kept values are shown sorted for clarity. The priority queue itself is not a sorted array. Final answer: **5**."
+     }
+    ]
+   },
+   {
+    "h": "5. Understanding the pattern",
+    "blocks": [
+     {
+      "t": "After each step, the min heap contains the largest min(k, elements processed) values."
+     },
+     {
+      "list": [
+       "If a new value belongs to the top k, it survives the removal.",
+       "If it is too small, it becomes the minimum and is removed."
+      ]
+     },
+     {
+      "t": "This invariant proves why `top()` gives the answer at the end."
+     },
+     {
+      "t": "In the max-heap approach, each pop removes one larger-ranked element. After k - 1 pops, the root has rank k, counting duplicates."
+     }
+    ]
+   },
+   {
+    "h": "6. Edge cases",
+    "blocks": [
+     {
+      "table": {
+       "head": [
+        "nums",
+        "k",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "[7]",
+         "1",
+         "7"
+        ],
+        [
+         "[3, 2, 1]",
+         "1",
+         "3"
+        ],
+        [
+         "[3, 2, 1]",
+         "3",
+         "1"
+        ],
+        [
+         "[5, 5, 4]",
+         "2",
+         "5"
+        ],
+        [
+         "[-3, -1, -2]",
+         "2",
+         "-2"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "h": "7. Common mistakes",
+    "blocks": [
+     {
+      "list": [
+       "Max heap: pop k - 1 times, not k times.",
+       "Min heap: use `greater<int>`, and pop only when size > k, not size >= k.",
+       "Don't return the kth distinct value. Duplicates count.",
+       "`pop()` returns nothing. Use `top()` to read the value."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "8. Complexity",
+    "blocks": [
+     {
+      "table": {
+       "head": [
+        "Approach",
+        "Time",
+        "Extra space"
+       ],
+       "rows": [
+        [
+         "Max heap",
+         "O(n + k log n)",
+         "O(n)"
+        ],
+        [
+         "Min heap of size k",
+         "O(n log k)",
+         "O(k)"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Max heap: O(n) to build, then k - 1 pops at O(log n) each. Min heap: n steps with at most k + 1 elements in the heap."
+     }
+    ]
+   },
+   {
+    "h": "9. Key takeaway",
+    "blocks": [
+     {
+      "list": [
+       "**Kth largest** or top k largest: keep a **min** heap of size k.",
+       "**Kth smallest:** keep a **max** heap of size k.",
+       "A full max heap is also useful for removing the largest elements in order."
+      ]
+     }
+    ]
+   }
+  ]
  }
 }
