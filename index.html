@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DSA tracker</title>
+<meta name="claude:search" content="A study tracker for data structures and algorithms practice. You log solved problems with their trigger, key idea, mistakes and C++ code, open a parent page per topic with its summary, logic, C++ syntax and templates, see problems grouped by pattern, and re-solve them on a spaced revision calendar. It has a flashcard mode for recalling triggers, plus targets and messages. Light grey bento tiles with black, burnt orange and deep violet. Also: LeetCode log, flashcards, coding interview revision planner, spaced repetition notebook.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=JetBrains+Mono&family=Outfit:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ecebe8,#12100f);--card:light-dark(#fff,#1f1c1a);--ink:light-dark(#1c1917,#f5f3f0);--soft:light-dark(#57534e,#b8b1aa);--line:light-dark(#dbd8d3,#3a3532);--acc:light-dark(#a8380a,#fdba74);--alt:light-dark(#5b3fb8,#b9a8ff);--bad:light-dark(#b42318,#fda29b);--head:light-dark(#1c1917,#2d2825);--btn:#c2410c;--deck:#2a2350;--peach:#ffb4a2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding-inline:max(3vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+header{padding-block:18px 0}
+header .in{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+h1,h2,h3,.big{font-family:Outfit,'DM Sans',system-ui,sans-serif}
+h1{font-size:26px;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,5vw,40px);font-weight:600;line-height:1.08;margin:0 0 8px;text-wrap:balance;overflow-wrap:anywhere}
+h3{font-size:20px;font-weight:600;line-height:1.2;margin:0 0 10px}
+h4{font-size:16px;font-weight:600;margin:0 0 4px;color:var(--soft)}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--acc)}
+nav{display:flex;gap:2px;background:var(--card);border-radius:26px;padding:4px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:0 15px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px}
+nav a[aria-current]{background:var(--head);color:#fff}
+main{padding-block:24px 72px}
+.scroll,pre{overflow-x:auto}.scroll a{flex:none}
+button,.btn{font:600 15px/1.2 'DM Sans',system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+button.main,.btn.main{background:var(--btn);border-color:var(--btn);color:#fff}
+button.no{color:var(--bad)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.dark :focus-visible,.deck :focus-visible{outline-color:#fff}
+input,select,textarea{font:16px/1.45 'DM Sans',system-ui,sans-serif;width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--soft);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{resize:vertical;min-height:84px}
+textarea.code,pre{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:14px;line-height:1.55}
+label{display:block;font-weight:600;font-size:15px}label>*{margin-top:4px;font-weight:400}
+.cols{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.card,.tile{background:var(--card);border-radius:18px;padding:20px}.card{margin-bottom:16px}
+.dark{background:var(--head);color:#fff}.dark .meta,.dark h4{color:#d6d3d1}.dark a:not(.btn){color:#fff}
+.dark button:not(.main),.dark .btn:not(.main){background:transparent;color:#fff;border-color:#78716c}
+.bento{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.bento>*{grid-column:1/-1}.bento>.half{grid-column:auto}
+.bento .list,.bento .empty{background:none;margin:0;padding:0}.bento .list>li{padding-inline:0}.bento .list>li:first-child{padding-top:2px}.bento .list>li:last-child{padding-bottom:0}
+.bento .msg{background:none;color:inherit;padding:0;margin:0}
+.big{font-size:clamp(44px,7vw,64px);font-weight:600;line-height:1}
+.next h2{margin-bottom:4px}
+.deck{background:var(--deck);color:#f1eeff}.deck .meta{color:#c5bdec}
+.deck button{background:#4a4080;color:#fff;border-color:#4a4080}.deck button.main,.deck .btn.main{background:var(--peach);border-color:var(--peach);color:#3b0f0a}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.week button{border:0;border-radius:14px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:400;font-size:14px;background:var(--bg);min-height:84px}
+.week b{font:600 20px/1.2 Outfit,sans-serif}.week .today{background:var(--btn);color:#fff}
+.prog{display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.prog a{color:var(--ink);text-decoration:none;font-weight:600;display:block;padding-block:4px}.prog a:hover{color:var(--acc)}.prog span{float:right;font-weight:400;color:var(--soft)}
+.list{list-style:none;margin:0 0 28px;padding:0;background:var(--card);border-radius:18px}
+.list>li{padding:16px 20px;border-top:1px solid var(--line)}.list>li:first-child{border-top:0}
+.list a.t{font-weight:600;font-size:17px;color:var(--ink);overflow-wrap:anywhere}
+.meta{color:var(--soft);font-size:14px;margin:2px 0 0}
+.late{color:var(--bad);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));margin-bottom:28px}
+.tgrid a{background:var(--card);border-radius:18px;padding:18px;color:var(--ink);text-decoration:none}
+.tgrid a:hover{outline:2px solid var(--btn)}
+.tgrid b{font:600 19px/1.25 Outfit,sans-serif;display:block}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--btn)}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px}.figs div{font-size:15px;color:#d6d3d1}.figs b{display:block;font:600 38px/1.1 Outfit,sans-serif;color:#fff}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 16px;max-width:70ch}
+pre{background:light-dark(#1c1917,#0b0a09);color:#f5f3f0;padding:18px;border-radius:14px;margin:0 0 16px;tab-size:4}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.codehead h4{margin:0}
+.review{background:light-dark(#fed7aa,#4a2412);color:light-dark(#431407,#ffe7d1);border-radius:18px;padding:20px;margin-bottom:20px}.review h4{color:inherit}.review .pre{margin:0}
+.flash{max-width:720px;margin-inline:auto}
+.flash .deck{border-radius:26px;min-height:min(58vh,440px);padding:clamp(22px,5vw,44px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.flash .front{text-align:center;align-items:center}.flash .deck h2{margin:0}.flash .deck h4{color:var(--peach);margin:0 0 2px}.flash .deck .pre{margin:0}
+.flash .deck a{color:#fff}
+.pick{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-bottom:16px}
+@keyframes flip{from{transform:perspective(1200px) rotateY(-70deg);opacity:.3}to{transform:none;opacity:1}}.back{animation:flip .28s ease-out}
+@media(prefers-reduced-motion:reduce){.back{animation:none}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.cal span.d{text-align:center;font-size:14px;color:var(--soft)}
+.cal button{min-height:78px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:400;border-color:transparent;border-radius:14px}
+.cal button b{font-size:15px}.cal .today{border:2px solid var(--btn)}.cal [aria-pressed=true]{background:var(--btn);color:#fff}
+.cal em{font-style:normal;font-weight:600;color:var(--acc)}.cal em.r{color:var(--alt)}.cal em.g{color:var(--ink)}.cal [aria-pressed=true] em{color:#fff}
+.calhead{display:flex;gap:8px;align-items:center;margin-bottom:14px}.calhead h2{flex:1;margin:0;font-size:28px}
+.msg{border-radius:18px;padding:16px 20px;margin:0 0 12px;max-width:760px;background:var(--card)}.msg.teacher{background:var(--head);color:#fff}.msg.teacher .meta{color:#d6d3d1}.msg .pre{margin:4px 0 0}.msg.teacher a{color:#fff}
+form .two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+form{display:grid;gap:14px}
+dialog{width:min(760px,calc(100vw - 20px));max-height:92dvh;border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:24px}dialog::backdrop{background:#1c1917b3}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:22px;padding:10px 18px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:5}
+#toast button{background:transparent;color:inherit;border-color:currentColor}
+.hero{border-radius:22px;padding:clamp(22px,4vw,38px);margin-bottom:16px}.hero .pre{font-size:18px;margin-bottom:20px}
+.jump{display:flex;gap:8px;margin-bottom:16px}.jump>*{flex:none}
+.pair{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-bottom:16px}.pair .card{margin:0}.card .pre:last-child,.card pre:last-child{margin-bottom:0}
+.empty{color:var(--soft);background:var(--card);border-radius:18px;padding:20px;margin-bottom:28px;max-width:none}
+footer{padding-block:0 40px}footer .acts{align-items:center}
+@media(max-width:899px){.bento>*{order:1}.bento>.next,.bento>.half{order:0}.half p:not(.meta){display:none}.deck.half{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.bento{grid-template-columns:repeat(6,minmax(0,1fr))}.bento>.s4{grid-column:span 4}.bento>.half{grid-column:span 2}.bento>.s3{grid-column:span 3}}
+@media(max-width:760px){.w{display:none}.cal button{min-height:58px;padding:5px}main{padding-top:18px}
+nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}nav a{font-size:13px;padding:0;letter-spacing:-.02em;border-radius:12px}
+#toast{bottom:68px}footer{padding-bottom:90px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in"><h1>DSA tracker</h1>
+<nav aria-label="Pages"><a href="#today">Today</a><a href="#cards">Cards</a><a href="#topics">Topics</a><a href="#calendar">Calendar</a><a href="#targets">Targets</a><a href="#messages">Messages</a></nav>
+<button id="addBtn" class="main" data-act="add">Add problem</button></div></header>
+<main class="band"><div class="in">
+<p id="state" class="empty" role="status">Loading your tracker…</p>
+
+<section id="v-today" hidden>
+<p id="tdSub" style="margin-bottom:14px"></p>
+<div class="bento">
+<div class="tile dark next s4" id="tdNext"></div>
+<div class="tile half"><div class="big" id="tdCount"></div><p class="meta" id="tdCountSub"></p></div>
+<div class="tile"><h3>This week</h3><div class="week" id="tdWeek"></div></div>
+<div class="tile s4"><h3>Also due today</h3><div id="tdRest"></div></div>
+<div class="tile deck half" id="tdDeck"></div>
+<div class="tile" id="tdProgT"><h3>Topics in progress</h3><div class="prog" id="tdProg"></div></div>
+<div class="tile s3"><h3>Open targets</h3><div id="tdTar"></div></div>
+<div class="tile s3"><h3>Latest from your teacher</h3><div id="tdMsg"></div></div>
+</div>
+</section>
+
+<section id="v-cards" hidden><div class="flash">
+<div class="pick"><label>Deck<select id="cMode"><option value="due">Revise what’s due</option><option value="quick">Quick recall</option></select></label><label>Topic<select id="cTopic"></select></label></div>
+<div id="cBox"></div></div>
+</section>
+
+<section id="v-topics" hidden>
+<h2>Topics</h2>
+<label style="max-width:520px;margin-bottom:24px">Search all problems<input id="q" type="search" placeholder="Name, trigger or code"></label>
+<div id="tpList"></div>
+</section>
+
+<section id="v-topic" hidden></section>
+<section id="v-problem" hidden></section>
+
+<section id="v-calendar" hidden>
+<div class="calhead"><h2 id="calName"></h2><button data-act="month" data-n="-1" aria-label="Previous month">‹</button><button data-act="month" data-n="0">Today</button><button data-act="month" data-n="1" aria-label="Next month">›</button></div>
+<div class="cal" id="cal"></div>
+<p class="meta" style="margin-bottom:24px">In each day: <b style="color:var(--acc)">new problems</b>, <b style="color:var(--alt)">revisions</b>, <b>targets due</b>. Pick a day to see them.</p>
+<h3 id="dayName"></h3><div id="dayList"></div>
+</section>
+
+<section id="v-targets" hidden>
+<h2>Targets</h2>
+<div class="cols"><div id="tarList"></div>
+<form id="tform" class="card" style="align-self:start"><h3 id="tformHead" style="margin:0">Add a target</h3>
+<label>Target<input id="tTitle" required maxlength="200"></label>
+<label>Due date<input id="tDue" type="date" required></label>
+<div class="two"><label>Count problems in<select id="tTopic"></select></label><label>How many<input id="tGoal" type="number" min="1" max="500"></label></div>
+<p class="meta">Pick a topic and a number to track progress automatically, or leave both empty and tick it off yourself.</p>
+<div class="acts"><button class="main">Save target</button><button type="button" data-act="tcancel" id="tCancel" hidden>Cancel edit</button></div></form></div>
+</section>
+
+<section id="v-messages" hidden>
+<h2>Messages</h2>
+<p><span id="mHelp">Write your doubts here, then tell Claude “check my tracker” in chat. Claude isn’t notified on its own.</span></p>
+<form id="mform" class="card" style="max-width:760px"><label>Your message<textarea id="mText" required maxlength="8000"></textarea></label><div><button class="main">Save message</button></div></form>
+<div id="msgList"></div>
+</section>
+</div></main>
+<footer class="band"><div class="in"><p class="meta" id="where"></p><div class="acts"><button data-act="backup">Back up data</button><button data-act="restore" id="restoreBtn" hidden>Restore from backup</button></div></div></footer>
+
+<dialog id="bd" aria-labelledby="bdHead"><form id="bform">
+<h3 id="bdHead" style="margin:0"></h3><p id="bdHelp" style="margin:0"></p>
+<label>Backup text<textarea id="bText" class="code" rows="10" spellcheck="false" required></textarea></label>
+<div class="acts"><button class="main" id="bGo"></button><button type="button" data-act="bclose">Close</button></div>
+</form></dialog>
+
+<dialog id="pd" aria-labelledby="pdHead"><form id="pform">
+<h3 id="pdHead" style="margin:0">Add problem</h3>
+<label>Problem name<input id="fTitle" required maxlength="200"></label>
+<div class="two"><label>Topic<select id="fTopic" required></select></label><label>Difficulty<select id="fDiff"><option>Easy<option>Medium<option>Hard</select></label></div>
+<div class="two" id="newOnly"><label>How did it go?<select id="fState"><option value="alone">Solved alone<option value="help">Needed help<option value="todo">I’ll solve it later</select></label><label id="fNextL">Solve on<input id="fNext" type="date"></label></div>
+<label>Pattern group inside the topic<input id="fPattern" list="patList" maxlength="80" placeholder="Such as Top K"></label><datalist id="patList"></datalist>
+<label>Link<input id="fLink" type="url" placeholder="https://leetcode.com/problems/…"></label>
+<label><span id="trigL">Trigger: what clue points to this approach?</span><textarea id="fTrigger"></textarea></label>
+<label>Your code<textarea id="fCode" class="code" rows="10" spellcheck="false"></textarea></label>
+<label>Key points<textarea id="fIdea"></textarea></label>
+<label>Mistake to avoid<textarea id="fMistake"></textarea></label>
+<label>Edge cases<textarea id="fEdge"></textarea></label>
+<div class="two"><label>Time<input id="fTime" placeholder="O(n log k)"></label><label>Space<input id="fSpace" placeholder="O(k)"></label></div>
+<label>Still confused about<textarea id="fStuck"></textarea></label>
+<div class="acts"><button class="main">Save problem</button><button type="button" data-act="discard">Cancel</button></div>
+</form></dialog>
+
+<dialog id="nd" aria-labelledby="ndHead"><form id="nform">
+<h3 id="ndHead" style="margin:0"></h3>
+<label>Quick summary<textarea id="nSummary" rows="3"></textarea></label>
+<label>When to use it<textarea id="nWhen" rows="5"></textarea></label>
+<label>Logic<textarea id="nLogic" rows="7"></textarea></label>
+<label>C++ syntax<textarea id="nSyntax" class="code" rows="8" spellcheck="false"></textarea></label>
+<label>C++ template<textarea id="nTemplate" class="code" rows="12" spellcheck="false"></textarea></label>
+<label>Complexity<textarea id="nComplexity" rows="2"></textarea></label>
+<label>Common mistakes<textarea id="nMistakes" rows="5"></textarea></label>
+<div class="acts"><button class="main">Save notes</button><button type="button" data-act="discard">Cancel</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GROUPS=[
+ ['Core patterns',[['sliding-window','Sliding window'],['two-pointers','Two pointers'],['binary-search','Binary search'],['intervals','Intervals'],['greedy','Greedy and sorting']]],
+ ['Data structures',[['heap','Heap'],['stack-queue','Stack and queue'],['linked-list','Linked list'],['trees','Trees and BST'],['tries','Tries']]],
+ ['Advanced',[['recursion','Recursion and backtracking'],['graphs','Graphs'],['dp','Dynamic programming']]],
+ ['Foundations',[['arrays','Arrays'],['strings','Strings'],['hashing','Hashing'],['prefix-sum','Prefix sum'],['matrix','Matrix'],['math','Math']]]];
+const TOPIC=Object.fromEntries(GROUPS.flatMap(g=>g[1]));
+const GAPS=[1,7,30,90];
+const RES={alone:'Solved alone',help:'Needed help',fail:'Couldn’t solve'};
+const S={problems:new Map(),topics:new Map(),targets:new Map(),messages:new Map()};
+const got=new Set();
+let db=null,month=new Date(),day='',tEdit=null,msgPid='',form=null,toastT,armed=null,deck=null;
+const LOCAL=!window.claude;
+
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date());
+const nice=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?parse(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):'no date';
+const all=k=>[...S[k].values()];
+const byNext=(a,b)=>(a.next||'9').localeCompare(b.next||'9')||String(a.title).localeCompare(String(b.title));
+const last=p=>(p.history||[]).at(-1);
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+
+function toast(text,undo){const t=$('toast');clearTimeout(toastT);t.replaceChildren(document.createTextNode(text));
+ if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}
+ t.hidden=false;toastT=setTimeout(()=>t.hidden=true,undo?9000:5000)}
+async function save(fn,ok,undo){
+ if(!db){toast('Not saved: the tracker isn’t connected.');return false}
+ try{await fn();if(ok)toast(ok,undo);return true}
+ catch(e){toast('Not saved. '+(e&&e.code==='quota_exceeded'?'Storage is full.':e&&e.code==='invalid_argument'?'You may not have permission to edit.':'Check your connection and try again.'));return false}}
+
+function rows(ps,acts,trig){return ps.length?'<ul class="list">'+ps.map(p=>{
+ const late=p.next&&p.next<today();
+ return `<li><a class="t" href="#p-${esc(p.id)}">${esc(p.title)}</a><p class="meta">${esc(TOPIC[p.topic]||p.topic)}, ${esc(p.diff)}. <span class="${late?'late':''}">${p.status==='todo'?'Planned':'Revise'} ${esc(nice(p.next))}${late?' (late)':''}</span></p>${trig&&p.trigger?`<p class="pre" style="margin:6px 0 0">${esc(p.trigger)}</p>`:''}${acts?grades(p):''}</li>`}).join('')+'</ul>':''}
+function grades(p){const i=esc(p.id);return `<div class="acts">${Object.entries(RES).map(([r,t])=>`<button data-act="grade" data-r="${r}" data-id="${i}">${t}</button>`).join('')}${p.next<=today()?`<button data-act="later" data-id="${i}">Move to tomorrow</button>`:''}</div>`}
+const count=t=>all('problems').filter(p=>p.status==='solved'&&p.topic===t.topic&&(p.solvedOn||'')>=(t.from||'')).length;
+const isDone=t=>t.goal?count(t)>=t.goal:!!t.done;
+function targets(ts,edit){return ts.length?'<ul class="list">'+ts.map(t=>{
+ const c=t.goal?count(t):0,d=isDone(t),late=!d&&t.due<today(),i=esc(t.id);
+ return `<li><b>${esc(t.title)}</b><p class="meta">${d?'Done':`<span class="${late?'late':''}">Due ${esc(nice(t.due))}${late?' (late)':''}</span>`}${t.goal?`. ${c} of ${esc(t.goal)} solved`:''}</p>${t.goal?`<div class="bar"><i style="width:${Math.min(100,c/t.goal*100)}%"></i></div>`:''}<div class="acts">${t.goal?'':`<button data-act="tdone" data-id="${i}">${d?'Mark not done':'Mark done'}</button>`}${edit?`<button data-act="tedit" data-id="${i}">Edit</button><button class="no" data-act="del" data-k="targets" data-id="${i}">Delete</button>`:''}</div></li>`}).join('')+'</ul>':''}
+const none=t=>`<p class="empty">${t}</p>`;
+function msg(m,del){const p=m.pid&&S.problems.get(m.pid);
+ return `<div class="msg ${m.from==='teacher'?'teacher':''}"><p class="meta">${m.from==='teacher'?'Teacher':'You'}, ${esc(new Date(m.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}${p?`, about <a href="#p-${esc(p.id)}">${esc(p.title)}</a>`:''}</p><p class="pre">${esc(m.text)}</p>${del&&m.from!=='teacher'?`<div class="acts"><button class="no" data-act="del" data-k="messages" data-id="${esc(m.id)}">Delete</button></div>`:''}</div>`}
+
+const V={
+today(){
+ const ps=all('problems'),due=ps.filter(p=>p.next&&p.next<=today()).sort((a,b)=>(a.status!=='todo')-(b.status!=='todo')||byNext(a,b)),solved=ps.filter(p=>p.status==='solved');
+ const n=due.filter(p=>p.status==='todo').length,up=due[0]||ps.filter(p=>p.next).sort(byNext)[0],rest=due.slice(1);
+ $('tdSub').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'. '+(due.length?`${plural(n,'new problem')} and ${plural(due.length-n,'revision')} due.`:'Nothing due today.');
+ $('tdNext').innerHTML=up?`<p class="meta" style="margin:0 0 6px">${due.length?'Up next':'Coming up, '+esc(nice(up.next))}</p><h2>${esc(up.title)}</h2><p class="meta">${esc(TOPIC[up.topic]||up.topic)}, ${esc(up.diff)}. ${up.status==='todo'?'New problem':'Revision: solve it from a blank file'}</p>
+ <div class="acts">${/^https:\/\//.test(up.link||'')?`<a class="btn main" href="${esc(up.link)}">Start solving</a>`:''}<a class="btn" href="#p-${esc(up.id)}">Open notes</a></div>${due.length?'<p class="meta" style="margin-top:18px">When you finish, how did it go?</p>'+grades(up):''}`:'<h2>Add your first problem</h2><p class="meta">Log one you solved, or plan one for later.</p><div class="acts"><button class="main" data-act="add">Add problem</button></div>';
+ $('tdCount').textContent=solved.length;$('tdCountSub').textContent=`solved, ${ps.length-solved.length} planned`;
+ const mon=new Date();mon.setDate(mon.getDate()-(mon.getDay()+6)%7);
+ $('tdWeek').innerHTML=Array.from({length:7},(_,i)=>{const x=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i),d=ymd(x),c=ps.filter(p=>p.next===d).length;
+  return `<button data-act="goday" data-d="${d}" class="${d===today()?'today':''}" aria-label="${esc(nice(d))}: ${plural(c,'problem')}"><span>${x.toLocaleDateString('en-GB',{weekday:'short'})}</span><b>${x.getDate()}</b><span>${c||'–'}<span class="w">${c?' to do':''}</span></span></button>`}).join('');
+ $('tdRest').innerHTML=rows(rest,1)||none('Nothing else is due today.');
+ const rev=due.length-n;
+ $('tdDeck').innerHTML=`<p class="meta" style="margin:0 0 6px">Flashcards</p><h3 style="font-size:24px">${rev?plural(rev,'card')+' to revise':solved.length?'Recall a trigger':'No cards yet'}</h3><p>${solved.length?'See the problem, say the clue and idea out loud, then flip.':'Solve a problem and it becomes a card.'}</p>${solved.length?`<a class="btn main" href="#cards">${rev?'Revise now':'Quick recall'}</a>`:''}`;
+ const act=Object.keys(TOPIC).filter(k=>ps.some(p=>p.topic===k&&p.status==='todo'));$('tdProgT').hidden=!act.length;
+ $('tdProg').innerHTML=act.map(k=>{const x=ps.filter(p=>p.topic===k),s=x.filter(p=>p.status==='solved').length;return `<a href="#t-${k}">${TOPIC[k]}<span>${s} of ${x.length}</span><div class="bar"><i style="width:${s/x.length*100}%"></i></div></a>`}).join('');
+ const m=all('messages').filter(m=>m.from==='teacher').sort((a,b)=>b.at-a.at)[0];
+ $('tdMsg').innerHTML=m?msg({...m,from:''}).replace('>You, ','>'):none('No messages yet.');
+ $('tdTar').innerHTML=targets(all('targets').filter(t=>!isDone(t)).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5))||none('No open targets.');
+},
+cards(){
+ if(!deck)newDeck();
+ deck.q=deck.q.filter(i=>S.problems.get(i)?.status==='solved');
+ const p=S.problems.get(deck.q[0]),due=deck.mode==='due';
+ if(!p){$('cBox').innerHTML=`<div class="deck front"><h2>${deck.total?'Deck finished':due?'Nothing to revise today':'No cards here'}</h2><p>${deck.total?(due?'Every due problem has a new date.':`You went through ${plural(deck.total,'card')}.`):due?'Try quick recall to practise triggers. It doesn’t change your revision dates.':'Pick another topic, or solve a problem to make a card.'}</p><div class="acts" style="justify-content:center"><button class="main" data-act="deal" data-m="quick">${deck.total&&!due?'Go again':'Start quick recall'}</button></div></div>`;return}
+ const b=(h,x)=>x?`<div><h4>${h}</h4><p class="pre">${esc(x)}</p></div>`:'',i=esc(p.id);
+ const head=`<p class="meta" style="margin:0">${plural(deck.q.length,'card')} left. ${esc(TOPIC[p.topic]||p.topic)}, ${esc(p.diff)}</p>`;
+ $('cBox').innerHTML=deck.open?`<div class="deck back">${head}<h3 style="font-size:26px;margin:0">${esc(p.title)}</h3>${b('Trigger',p.trigger)}${b('Key points',p.idea)}${b('Mistake to avoid',p.mistake)}${b('Complexity',[p.time&&'Time '+p.time,p.space&&'Space '+p.space].filter(Boolean).join('. '))}<a href="#p-${i}">See the code and full notes</a>
+  ${due?`<p class="meta" style="margin:8px 0 0">Solve it from a blank file, then pick a result. This sets the next date.</p><div class="acts" style="margin:0">${['fail','help','alone'].map(r=>`<button class="${r==='alone'?'main':''}" data-act="cgrade" data-r="${r}" data-id="${i}">${RES[r]}</button>`).join('')}</div>`:`<div class="acts"><button data-act="recall" data-ok="">Forgot, show again</button><button class="main" data-act="recall" data-ok="1">Knew it</button></div>`}</div>`
+ :`<div class="deck front">${head}<h2>${esc(p.title)}</h2><p>What clue tells you the approach? What is the key idea? Say it out loud first.</p><div class="acts" style="justify-content:center"><button class="main" id="cFlip" data-act="flip">Show answer</button>${deck.q.length>1?'<button data-act="skip">Skip for now</button>':''}</div></div>`;
+},
+topics(){
+ const q=$('q').value.trim().toLowerCase();
+ if(q){const f=all('problems').filter(p=>[p.title,p.trigger,p.idea,p.code,p.status==='solved'?p.pattern:'',TOPIC[p.topic]].join('\n').toLowerCase().includes(q)).sort((a,b)=>a.title.localeCompare(b.title));
+  $('tpList').innerHTML=`<h3>${plural(f.length,'match').replace('matchs','matches')}</h3>`+(rows(f)||none('Nothing matches. Try a shorter word.'));return}
+ $('tpList').innerHTML=GROUPS.map(([g,ts])=>`<h3>${g}</h3><div class="tgrid">${ts.map(([id,n])=>{
+  const ps=all('problems').filter(p=>p.topic===id),s=ps.filter(p=>p.status==='solved').length;
+  return `<a href="#t-${id}"><b>${n}</b><span class="meta">${ps.length?`${s} solved${ps.length>s?`, ${ps.length-s} to do`:''}`:'Not started'}</span><div class="bar"><i style="width:${ps.length?s/ps.length*100:0}%"></i></div></a>`}).join('')}</div>`).join('')},
+topic(id){
+ const ps=all('problems').filter(p=>p.topic===id).sort(byNext),s=ps.filter(p=>p.status==='solved'),todo=ps.filter(p=>p.status==='todo'),n=S.topics.get(id)||{};
+ const alone=s.filter(p=>last(p)?.r==='alone').length,due=s.filter(p=>p.next<=today()).length;
+ const has=Object.values(NF).some(k=>n[k]),txt=(h,k)=>n[k]?`<div class="card"><h3>${h}</h3><p class="pre">${esc(n[k])}</p></div>`:'',cod=(h,k)=>n[k]?`<div class="card">${code(h,n[k])}</div>`:'';
+ const by=new Map();s.forEach(p=>{const g=p.pattern||'Other';by.set(g,[...(by.get(g)||[]),p])});
+ const groups=[...by].sort((a,b)=>(a[0]==='Other')-(b[0]==='Other')||a[0].localeCompare(b[0]));
+ $('v-topic').innerHTML=`<p><a href="#topics">All topics</a></p>
+ <div class="hero dark"><h2>${esc(TOPIC[id])}</h2>${n.summary?`<p class="pre">${esc(n.summary)}</p>`:''}
+ <div class="figs"><div><b>${s.length}</b>solved</div><div><b>${alone}</b>solved alone at last try</div><div><b>${due}</b>due for revision</div><div><b>${todo.length}</b>still to do</div></div></div>
+ <div class="jump scroll">${s.length?`<button class="main" data-act="deal" data-m="quick" data-t="${id}">Flashcards</button>`:""}<button data-act="jump" data-to="s-solved">Solved problems</button><button data-act="jump" data-to="s-todo">To do</button><button data-act="notes" data-id="${id}">${has?'Edit this page':'Write notes'}</button></div>
+ ${has?`<div class="pair">${txt('When to use it','when')}${txt('Logic','logic')}</div>${cod('C++ syntax','syntax')}${cod('C++ template','template')}<div class="pair">${txt('Complexity','complexity')}${txt('Common mistakes','mistakes')}</div>`:none('No notes yet. Write your own, or ask Claude to fill this page.')}
+ <h2 id="s-solved" style="font-size:28px;margin-top:32px">Solved problems</h2>${groups.map(([g,x])=>`<h3>${esc(g)}</h3>${rows(x,0,1)}`).join('')||none('Nothing solved in this topic yet.')}
+ <h2 id="s-todo" style="font-size:28px">To do</h2>${todo.length?`<p>The pattern stays hidden until you solve it.</p>`+rows(todo):none('Nothing planned in this topic.')}`},
+problem(id){
+ const p=S.problems.get(id),b=(h,t)=>t?`<h4>${h}</h4><p class="pre">${esc(t)}</p>`:'';
+ if(!p){$('v-problem').innerHTML=none('This problem isn’t in the tracker. <a href="#topics">See all topics</a>');return}
+ const i=esc(p.id);
+ $('v-problem').innerHTML=`<p><a href="#t-${esc(p.topic)}">${esc(TOPIC[p.topic]||p.topic)}</a>${p.pattern&&p.status==='solved'?', '+esc(p.pattern):''}</p><h2>${esc(p.title)}</h2>
+ <p>${esc(p.diff)}${p.platform?', '+esc(p.platform):''}. ${/^https:\/\//.test(p.link||'')?`<a href="${esc(p.link)}">Open the problem</a>`:'No link saved.'}</p>
+ ${p.review?`<div class="review"><h4>Teacher’s review</h4><p class="pre">${esc(p.review)}</p></div>`:''}
+ <div class="cols"><div>${b('Trigger',p.trigger)}${b('Key points',p.idea)}${p.code?code('Your code',p.code):none(p.status==='todo'?'Solve it first, then pick a result to save your notes and code.':'No code saved.')}${b('Mistake to avoid',p.mistake)}${b('Edge cases',p.edge)}${b('Complexity',[p.time&&'Time '+p.time,p.space&&'Space '+p.space].filter(Boolean).join('\n'))}${b('Still confused about',p.stuck)}</div>
+ <div><div class="card"><h3>${p.status==='todo'?'Planned for':'Next revision'}</h3><label>Date<input type="date" id="mv" data-id="${i}" value="${esc(p.next)}"></label><p class="meta" style="margin-top:12px">After you try it, pick a result:</p>${grades(p)}</div>
+ <div class="card"><h3>Attempts</h3>${(p.history||[]).length?p.history.slice().reverse().map(h=>`<p style="margin:0 0 4px">${esc(nice(h.d))}: ${esc(RES[h.r]||h.r)}</p>`).join(''):'<p style="margin:0">None logged here yet.</p>'}</div>
+ <div class="acts"><button data-act="edit" data-id="${i}">Edit</button><button data-act="ask" data-id="${i}">Ask about this</button><button class="no" data-act="del" data-k="problems" data-id="${i}">Delete</button></div></div></div>`},
+calendar(){
+ const y=month.getFullYear(),m=month.getMonth(),lead=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate(),by={};
+ const put=(d,k)=>{if(d)(by[d]??={n:0,r:0,g:0})[k]++};
+ all('problems').forEach(p=>put(p.next,p.status==='todo'?'n':'r'));all('targets').forEach(t=>isDone(t)||put(t.due,'g'));
+ $('calName').textContent=month.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ $('cal').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span class="d">${d}</span>`).join('')+'<span></span>'.repeat(lead)+Array.from({length:len},(_,i)=>{
+  const d=ymd(new Date(y,m,i+1)),c=by[d]||{n:0,r:0,g:0};
+  return `<button data-act="day" data-d="${d}" class="${d===today()?'today':''}" aria-pressed="${d===day}" aria-label="${esc(nice(d))}: ${c.n} new, ${c.r} to revise, ${plural(c.g,'target')}"><b>${i+1}</b>${c.n?`<em>${c.n}<span class="w"> new</span></em>`:''}${c.r?`<em class="r">${c.r}<span class="w"> revise</span></em>`:''}${c.g?`<em class="g">${c.g}<span class="w"> due</span></em>`:''}</button>`}).join('');
+ $('dayName').textContent=nice(day);
+ $('dayList').innerHTML=(rows(all('problems').filter(p=>p.next===day).sort(byNext))+targets(all('targets').filter(t=>t.due===day)))||none('Nothing planned for this day.')},
+targets(){$('tarList').innerHTML=targets(all('targets').sort((a,b)=>isDone(a)-isDone(b)||a.due.localeCompare(b.due)),1)||none('No targets yet. Add your first one.')},
+messages(){$('msgList').innerHTML=all('messages').sort((a,b)=>b.at-a.at).map(m=>msg(m,1)).join('')||none('No messages yet.')}
+};
+function code(h,t){return `<div class="codehead"><h4>${h}</h4><button data-act="copy">Copy</button></div><pre tabindex="0"><code>${esc(t)}</code></pre>`}
+
+function route(){let h=location.hash.slice(1)||'today',id='';
+ if(h.startsWith('t-')&&TOPIC[h.slice(2)]){id=h.slice(2);h='topic'}else if(h.startsWith('p-')){id=h.slice(2);h='problem'}
+ return V[h]?[h,id]:['today','']}
+function render(){
+ const [v,id]=route(),tab={topic:'topics',problem:'topics'}[v]||v;
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const ready=got.size===4;$('state').hidden=ready;
+ document.querySelectorAll('main section').forEach(s=>s.hidden=!ready||s.id!=='v-'+v);
+ if(!ready)return;
+ if(document.activeElement?.id==='mv')return;
+ armed=null;V[v](id)}
+addEventListener('hashchange',()=>{document.activeElement?.blur();if(route()[0]==='cards'&&!deck?.q.length)deck=null;render();scrollTo(0,0)});
+
+/* dialogs: unsaved text is kept in this browser until saved or cancelled */
+const PF={fTitle:'title',fTopic:'topic',fDiff:'diff',fPattern:'pattern',fLink:'link',fTrigger:'trigger',fCode:'code',fIdea:'idea',fMistake:'mistake',fEdge:'edge',fTime:'time',fSpace:'space',fStuck:'stuck'};
+const NF={nSummary:'summary',nWhen:'when',nLogic:'logic',nSyntax:'syntax',nTemplate:'template',nComplexity:'complexity',nMistakes:'mistakes'};
+const store=(k,v)=>{try{v===undefined?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const vals=f=>Object.fromEntries([...f.querySelectorAll('input,select,textarea')].map(e=>[e.id,e.value]));
+function open(kind,id){
+ const d=$(kind),map=kind==='pd'?PF:NF,src=(kind==='pd'?S.problems:S.topics).get(id)||{};
+ form={kind,id,key:'dsa-draft-'+kind+'-'+id};
+ for(const [f,k] of Object.entries(map))$(f).value=src[k]??(f==='fDiff'?'Medium':f==='fTopic'?(route()[0]==='topic'?route()[1]:'heap'):'');
+ if(kind==='pd'){$('pdHead').textContent=id?'Edit problem':'Add problem';$('newOnly').hidden=!!id;$('fState').value='alone';$('fNext').value=today()}
+ else $('ndHead').textContent=TOPIC[id]+' page';
+ const dr=load(form.key);if(dr)for(const [f,v] of Object.entries(dr))if($(f))$(f).value=v;
+ need();if(!d.open)d.showModal();d.scrollTop=0}
+function need(){const ed=form?.id,p=ed&&S.problems.get(ed),todo=ed?p?.status==='todo':$('fState').value==='todo';
+ $('fTrigger').required=$('fCode').required=!todo;$('fNextL').hidden=!todo||!!ed;
+ $('patList').innerHTML=[...new Set(all('problems').filter(p=>p.topic===$('fTopic').value&&p.pattern).map(p=>p.pattern))].map(x=>`<option value="${esc(x)}">`).join('')}
+function shut(discard){if(!form)return;if(discard)store(form.key);const d=$(form.kind);form=null;d.close()}
+for(const k of ['pd','nd']){$(k).addEventListener('input',()=>{if(form)store(form.key,vals($(k)));if(k==='pd')need()});$(k).addEventListener('close',()=>form=null)}
+
+$('pform').addEventListener('submit',async e=>{e.preventDefault();
+ const f=form,b=Object.fromEntries(Object.entries(PF).map(([i,k])=>[k,k==='code'?$(i).value.replace(/\s+$/,''):$(i).value.trim()]));
+ let ok;
+ if(f.id)ok=await save(()=>db.doc('problems/'+f.id).update(b),'Problem saved.');
+ else{const st=$('fState').value,id=(b.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'problem')+'-'+Math.random().toString(36).slice(2,6);
+  const step=st==='alone'?1:0;
+  Object.assign(b,{platform:/leetcode\.com/.test(b.link)?'LeetCode':'',review:'',created:Date.now(),step},st==='todo'?{status:'todo',solvedOn:'',next:$('fNext').value||today(),history:[]}:{status:'solved',solvedOn:today(),next:plus(GAPS[step]),history:[{d:today(),r:st}]});
+  ok=await save(()=>db.doc('problems/'+id).set(b),'Problem added. '+(st==='todo'?'Planned for ':'Next revision ')+nice(b.next)+'.')}
+ if(ok){store(f.key);if(form===f)shut()}});
+$('nform').addEventListener('submit',async e=>{e.preventDefault();const f=form,b=Object.fromEntries(Object.entries(NF).map(([i,k])=>[k,/nSyntax|nTemplate/.test(i)?$(i).value.replace(/\s+$/,''):$(i).value.trim()]));
+ if(await save(()=>db.doc('topics/'+f.id).set(b),'Notes saved.')){store(f.key);if(form===f)shut()}});
+function clearT(){tEdit=null;$('tform').reset();$('tDue').value=plus(7);$('tformHead').textContent='Add a target';$('tCancel').hidden=true}
+$('tform').addEventListener('submit',async e=>{e.preventDefault();const topic=$('tTopic').value,goal=+$('tGoal').value||0;
+ if(!!topic!==!!goal){toast('Pick both a topic and a number, or leave both empty.');return}
+ const old=tEdit&&S.targets.get(tEdit),{id:_,...rest}=old||{},b={...rest,title:$('tTitle').value.trim(),due:$('tDue').value,topic,goal,from:old?.from||today(),done:!!old?.done};
+ const r=old?db?.doc('targets/'+tEdit):db?.collection('targets').doc();
+ if(await save(()=>r.set(b),'Target saved.'))clearT()});
+$('mform').addEventListener('submit',async e=>{e.preventDefault();const text=$('mText').value.trim();if(!text)return;
+ if(await save(()=>db.collection('messages').add({from:'you',text,at:Date.now(),pid:msgPid}),LOCAL?'Message saved.':'Message saved. Tell Claude “check my tracker” in chat.')){$('mText').value='';msgPid=''}});
+$('q').addEventListener('input',()=>got.size===4&&V.topics());
+addEventListener('change',e=>{if(e.target.id!=='mv'||!e.target.value)return;const p=S.problems.get(e.target.dataset.id),next=e.target.value,old=p.next;
+ save(()=>db.doc('problems/'+p.id).update({next}),'Moved to '+nice(next)+'.',()=>save(()=>db.doc('problems/'+p.id).update({next:old}),'Moved back.'))});
+
+function newDeck(mode,topic){
+ const s=all('problems').filter(p=>p.status==='solved'),due=s.filter(p=>p.next<=today());
+ mode??=due.length?'due':'quick';topic??='';
+ const q=(mode==='due'?due.sort(byNext):s.map(p=>[Math.random(),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])).filter(p=>!topic||p.topic===topic).map(p=>p.id);
+ deck={mode,topic,q,total:q.length,open:false};$('cMode').value=mode;$('cTopic').value=topic}
+function card(){V.cards();$('cBox').querySelector('button.main')?.focus({preventScroll:true})}
+for(const i of ['cMode','cTopic'])$(i).addEventListener('change',()=>{newDeck($('cMode').value,$('cTopic').value);V.cards()});
+const A={
+ flip(){deck.open=true;card()},
+ skip(){deck.q.push(deck.q.shift());deck.open=false;card()},
+ recall({ok}){const x=deck.q.shift();if(!ok)deck.q.push(x);deck.open=false;card()},
+ async cgrade(d){const id=d.id;if(await A.grade(d)){deck.q=deck.q.filter(x=>x!==id);deck.open=false;if(route()[0]==='cards')card()}},
+ deal({m,t}){newDeck(m,t||(route()[0]==='cards'?$('cTopic').value:''));if(route()[0]==='cards')card();else location.hash='cards'},
+ goday({d}){day=d;month=parse(d);location.hash='calendar'},
+ backup(){const o={};for(const k of Object.keys(S))for(const {id,...v} of all(k))o[k+'/'+id]=v;
+  $('bdHead').textContent='Back up data';$('bdHelp').textContent='Copy this text and keep it in a file. It holds every problem, note, target and message.';$('bText').value=JSON.stringify(o);$('bText').readOnly=true;$('bGo').textContent='Copy';$('bd').showModal()},
+ restore(){$('bdHead').textContent='Restore from backup';$('bdHelp').textContent='Paste a backup. Items with the same name are replaced, and everything else stays.';$('bText').value='';$('bText').readOnly=false;$('bGo').textContent='Restore';$('bd').showModal()},
+ bclose(){$('bd').close()},
+ add(){open('pd','')},jump({to}){$(to).scrollIntoView()},edit(b){open('pd',b.id)},notes(b){open('nd',b.id)},discard(){shut(true)},
+ async grade({id,r}){const p=S.problems.get(id),step=r==='alone'?Math.min((p.step||0)+1,3):r==='help'?(p.step||0):0,was=p.status==='todo';
+  const b={step,next:plus(GAPS[step]),history:[...(p.history||[]),{d:today(),r}]};
+  if(was&&r!=='fail'){b.status='solved';b.solvedOn=today()}
+  const old={step:p.step||0,next:p.next,history:p.history||[],status:p.status,solvedOn:p.solvedOn||''};
+  const ok=await save(()=>db.doc('problems/'+id).update(b),RES[r]+'. Next: '+nice(b.next)+'.',()=>save(()=>db.doc('problems/'+id).update(old),'Undone.'));
+  if(ok&&b.status&&!p.code)open('pd',id);return ok},
+ later({id}){const old=S.problems.get(id).next;save(()=>db.doc('problems/'+id).update({next:plus(1)}),'Moved to tomorrow.',()=>save(()=>db.doc('problems/'+id).update({next:old}),'Moved back.'))},
+ del({k,id},el){if(armed!==el){armed=el;el.textContent='Click again to delete';return}
+  const {id:_,...old}=S[k].get(id);save(()=>db.doc(k+'/'+id).delete(),'Deleted.',()=>save(()=>db.doc(k+'/'+id).set(old),'Restored.')).then(ok=>{if(ok&&k==='problems')location.hash='topics'})},
+ ask({id}){msgPid=id;location.hash='messages';$('mText').value='About '+S.problems.get(id).title+': ';setTimeout(()=>$('mText').focus(),50)},
+ tdone({id}){const d=!S.targets.get(id).done;save(()=>db.doc('targets/'+id).update({done:d}),d?'Target done.':'Marked not done.')},
+ tedit({id}){const t=S.targets.get(id);tEdit=id;$('tTitle').value=t.title;$('tDue').value=t.due;$('tTopic').value=t.topic||'';$('tGoal').value=t.goal||'';$('tformHead').textContent='Edit target';$('tCancel').hidden=false;$('tTitle').focus()},
+ tcancel(){clearT()},
+ month({n}){month=+n?new Date(month.getFullYear(),month.getMonth()+ +n,1):new Date();if(!+n)day=today();V.calendar()},
+ day({d}){day=d;V.calendar();document.querySelector(`[data-d="${d}"]`)?.focus()},
+ async copy(_,el){const t=el.closest('.codehead').nextElementSibling.textContent;try{await navigator.clipboard.writeText(t);toast('Copied.')}catch{toast('Copy was blocked. Select the code and copy it.')}}
+};
+$('bform').addEventListener('submit',async e=>{e.preventDefault();const x=$('bText');
+ if(x.readOnly){try{await navigator.clipboard.writeText(x.value);toast('Copied.')}catch{x.select();toast('Copy was blocked. Press Ctrl+C to copy the selected text.')}return}
+ let o;try{o=JSON.parse(x.value)}catch{}
+ const ks=o&&typeof o==='object'&&!Array.isArray(o)?Object.keys(o):[],good=ks.length&&ks.every(k=>/^(problems|topics|targets|messages)\/[\w.~:@+-]+$/.test(k)&&o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k]));
+ if(!good){toast('That isn’t a tracker backup. Paste the whole text, from { to }.');return}
+ if(await save(()=>db.load(o),plural(ks.length,'item')+' restored.')){deck=null;$('bd').close()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)A[b.dataset.act](b.dataset,b)});
+
+const opts=GROUPS.map(([g,ts])=>`<optgroup label="${g}">${ts.map(([i,n])=>`<option value="${i}">${n}</option>`).join('')}</optgroup>`).join('');
+$('fTopic').innerHTML=opts;$('tTopic').innerHTML='<option value="">No topic</option>'+opts;$('cTopic').innerHTML='<option value="">All topics</option>'+opts;day=today();clearT();
+
+/* Outside Claude there is no shared database, so data stays in this browser. */
+async function localDb(){
+ const K='dsa-tracker-data',subs=[];let D;
+ try{D=JSON.parse(localStorage.getItem(K))}catch{}
+ if(!D){D={};try{const r=await fetch('topics.json');if(r.ok)for(const [k,v] of Object.entries(await r.json()))D['topics/'+k]=v}catch{}}
+ const snap=c=>({docs:Object.keys(D).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),data:()=>structuredClone(D[k])})),empty:false,metadata:{fromCache:false}});
+ const put=n=>{try{localStorage.setItem(K,JSON.stringify(n))}catch{throw{code:'quota_exceeded'}}D=n;for(const [c,f] of subs)f(snap(c))};
+ const ref=p=>({set:async v=>put({...D,[p]:structuredClone(v)}),update:async v=>{if(!D[p])throw{code:'invalid_argument'};put({...D,[p]:{...D[p],...structuredClone(v)}})},delete:async()=>{const {[p]:_,...n}=D;put(n)}});
+ const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ return {doc:ref,load:async o=>put({...D,...structuredClone(o)}),collection:c=>({doc:i=>ref(c+'/'+(i||id())),add:async v=>ref(c+'/'+id()).set(v),onSnapshot:f=>{subs.push([c,f]);f(snap(c))}})}}
+$('where').textContent=LOCAL?'This copy saves only in this browser, and Claude can’t read it. Back up your data often.':'Saved online in your private tracker. Claude can read it when you ask.';
+if(LOCAL){$('restoreBtn').hidden=false;$('mHelp').textContent='Keep your doubts here. This copy can’t reach Claude, so paste them into chat yourself.'}
+
+let resume=null;
+async function start(s){
+ if(s){$('mText').value=s.m||'';$('q').value=s.q||'';msgPid=s.pid||'';if(s.t)for(const [k,v] of Object.entries(s.t))$(k).value=v;if(s.te){tEdit=s.te;$('tformHead').textContent='Edit target';$('tCancel').hidden=false}resume=s.form}
+ render();
+ const slow=setTimeout(()=>{$('state').textContent='Your tracker is taking a while to load. Check your connection; it will appear by itself.'},10000);
+ db=LOCAL?await localDb():await window.claude.use?.('db')??null;
+ if(!db){clearTimeout(slow);$('state').textContent='Your saved data isn’t available in this view. Open the tracker on claude.ai while signed in.';return}
+ for(const k of Object.keys(S))db.collection(k).onSnapshot(sn=>{
+  if(sn.metadata.fromCache&&sn.empty)return;
+  S[k]=new Map(sn.docs.map(d=>[d.id,{...d.data(),id:d.id}]));got.add(k);
+  if(got.size===4){clearTimeout(slow);if(resume){const r=resume;resume=null;open(r.kind,r.id)}}
+  render()},()=>{clearTimeout(slow);$('state').hidden=false;$('state').textContent='Lost the connection to your data. Reload the page to continue.'})}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({m:$('mText').value,q:$('q').value,pid:msgPid,t:vals($('tform')),te:tEdit,form:form&&{kind:form.kind,id:form.id}}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+{
+ "binary-search": {
+  "summary": "Halve the search space at every step. It works whenever you can turn the question into a row of false, false, true, true and look for the first true.",
+  "when": "- Sorted or rotated sorted data\n- O(log n) is required\n- \"Smallest value that works\" or \"largest value that works\"\n- Neighbours tell you which side to go to",
+  "logic": "1. Decide what the search space is: indexes, or possible answers.\n2. Write a check ok(x) that switches from false to true only once.\n3. If ok(mid) is true, keep mid and go left. Otherwise go right.\n4. Stop when the two ends meet, then check that an answer exists.\n\nSearch on the answer: for speed, capacity or distance problems, guess an answer and check whether it works.",
+  "syntax": "sort(v.begin(), v.end());                                   // the data must be sorted\nint a = lower_bound(v.begin(), v.end(), x) - v.begin();     // first index with v[i] >= x\nint b = upper_bound(v.begin(), v.end(), x) - v.begin();     // first index with v[i] > x\nbool found = binary_search(v.begin(), v.end(), x);\nint times = b - a;                                          // how many times x appears",
+  "template": "// first index where ok(i) is true; returns n if there is none\ntemplate <class F>\nint firstTrue(int n, F ok) {\n    int l = -1, r = n;\n    while (r - l > 1) {\n        int mid = l + (r - l) / 2;\n        if (ok(mid)) r = mid;\n        else l = mid;\n    }\n    return r;\n}",
+  "complexity": "Time O(log n), or O(n log range) when searching on the answer. Space O(1).",
+  "mistakes": "- Mixing loop styles. Pick one and use it every time.\n- Not handling \"nothing was true\" (r == n).\n- Overflow in (l + r) / 2, or in the check function's sum.\n- Using l = mid with l < r, which can loop forever."
+ },
+ "sliding-window": {
+  "summary": "Keep a window [l, r] over a contiguous part of an array or string. Grow it with r and shrink it with l, so you never recompute the whole window.",
+  "when": "- Longest, shortest or number of subarrays or substrings\n- The part must be contiguous\n- A rule on what's inside: at most K, no repeats, sum at least S",
+  "logic": "Fixed size: add the new element, remove the one that left, update the answer.\n\nVariable size, longest: grow r. While the window breaks the rule, move l. Then update the answer.\n\nVariable size, shortest: grow r. While the window satisfies the rule, update the answer and move l.\n\nExactly K = atMost(K) - atMost(K - 1).",
+  "syntax": "unordered_map<char, int> cnt;\ncnt[s[r]]++;                                 // add on the right\nif (--cnt[s[l]] == 0) cnt.erase(s[l]);       // remove on the left\nint distinct = cnt.size();\nint freq[26] = {0};                          // faster for lowercase letters\nfreq[s[r] - 'a']++;",
+  "template": "// longest substring with at most k distinct characters\nint longest(const string& s, int k) {\n    unordered_map<char, int> cnt;\n    int l = 0, best = 0;\n    for (int r = 0; r < (int)s.size(); r++) {\n        cnt[s[r]]++;\n        while ((int)cnt.size() > k) {\n            if (--cnt[s[l]] == 0) cnt.erase(s[l]);\n            l++;\n        }\n        best = max(best, r - l + 1);\n    }\n    return best;\n}",
+  "complexity": "Time O(n): each element enters and leaves once. Space O(k) or O(26).",
+  "mistakes": "- Using it for sum problems with negative numbers.\n- Updating the answer before the window is valid again.\n- Forgetting to erase keys whose count is 0.\n- Using if where you need while when shrinking."
+ },
+ "two-pointers": {
+  "summary": "Move two indexes with a clear reason for every move, so each element is visited only a few times.",
+  "when": "- A pair or triple in a sorted array\n- Compare from both ends: palindrome, container\n- Edit an array in place\n- Merge two sorted arrays",
+  "logic": "Opposite ends: start at both ends and move the side that cannot improve the answer.\n\nSlow and fast: fast reads every element, slow marks where the next good one goes.\n\nTwo arrays: compare the two current elements and move the one you used.",
+  "syntax": "sort(v.begin(), v.end());\nswap(v[l], v[r]);\nreverse(v.begin(), v.end());\nv.erase(unique(v.begin(), v.end()), v.end());    // remove duplicates from sorted v",
+  "template": "// pair with a given sum in a sorted array\nbool pairSum(const vector<int>& a, long long target) {\n    int l = 0, r = (int)a.size() - 1;\n    while (l < r) {\n        long long sum = (long long)a[l] + a[r];\n        if (sum == target) return true;\n        if (sum < target) l++;\n        else r--;\n    }\n    return false;\n}\n// keep only non-zero elements in place; returns the new length\nint compact(vector<int>& a) {\n    int slow = 0;\n    for (int x : a) if (x != 0) a[slow++] = x;\n    return slow;\n}",
+  "complexity": "Time O(n), or O(n log n) with sorting. 3Sum is O(n²). Space O(1).",
+  "mistakes": "- Using opposite ends on an unsorted array.\n- Not being able to say why a move is safe. Interviewers ask this.\n- Forgetting to skip duplicates in 3Sum."
+ },
+ "intervals": {
+  "summary": "Sort the intervals, then walk through them once and compare each one with the last one you kept.",
+  "when": "- Meetings, bookings, ranges, time slots\n- Merge, insert, or count overlaps\n- Minimum number of rooms",
+  "logic": "Merge: sort by start. If the next start <= the last end, extend the last end. Otherwise start a new interval.\n\nMost non-overlapping intervals: sort by end and always keep the one that ends first.\n\nRooms needed: sort by start and keep a min-heap of end times.",
+  "syntax": "sort(iv.begin(), iv.end());                                  // by start\nsort(iv.begin(), iv.end(), [](const vector<int>& a, const vector<int>& b) {\n    return a[1] < b[1];                                      // by end\n});\nbool overlap = max(iv[0][0], iv[1][0]) < min(iv[0][1], iv[1][1]);",
+  "template": "vector<vector<int>> mergeAll(vector<vector<int>> iv) {\n    sort(iv.begin(), iv.end());\n    vector<vector<int>> out;\n    for (auto& x : iv) {\n        if (!out.empty() && x[0] <= out.back()[1])\n            out.back()[1] = max(out.back()[1], x[1]);\n        else\n            out.push_back(x);\n    }\n    return out;\n}",
+  "complexity": "Time O(n log n) for sorting. Space O(n) for the output.",
+  "mistakes": "- Setting the end to x[1] instead of the max of both ends.\n- Not asking whether touching intervals such as [1,2] and [2,3] overlap.\n- Sorting by start when the greedy choice needs the end."
+ },
+ "greedy": {
+  "summary": "Make the best local choice at each step, and be able to prove it never hurts the final answer. Sorting often reveals that choice.",
+  "when": "- Order doesn't matter, so you may sort\n- Maximize or minimize with a simple repeated choice\n- Pair, assign or schedule things",
+  "logic": "1. Guess a rule, such as smallest first or earliest end first.\n2. Try to break it with a small example.\n3. Justify it by exchange: swapping any other choice for yours never makes the result worse.\n\nIf a counterexample breaks every rule you try, think DP.",
+  "syntax": "sort(v.begin(), v.end());                       // ascending\nsort(v.begin(), v.end(), greater<int>());       // descending\nsort(p.begin(), p.end(), [](const pair<int,int>& a, const pair<int,int>& b) {\n    if (a.second != b.second) return a.second < b.second;\n    return a.first > b.first;                   // tie-break\n});\nint big = *max_element(v.begin(), v.end());\nlong long sum = accumulate(v.begin(), v.end(), 0LL);",
+  "template": "// sum of the k largest values: sort, then choose\nlong long bestK(vector<int> v, int k) {\n    sort(v.begin(), v.end(), greater<int>());\n    long long sum = 0;\n    for (int i = 0; i < min(k, (int)v.size()); i++) sum += v[i];\n    return sum;\n}",
+  "complexity": "Usually O(n log n) for sorting, then O(n).",
+  "mistakes": "- Trusting a rule without testing a counterexample.\n- Using <= in a comparator. It must be strict (<), or sort may crash.\n- Overflow: use long long for sums."
+ },
+ "heap": {
+  "summary": "A heap keeps the best element on top, so you can take the largest or smallest again and again without sorting everything.",
+  "when": "- K largest, K smallest or K most frequent\n- Merge K sorted lists or arrays\n- Repeatedly take the best, then add something back\n- Running median",
+  "logic": "Top K: keep a heap of size K and throw away the worst each time.\n\nK-way merge: put the first item of each list in the heap. Pop the smallest, then push the next item from that list.\n\nTwo heaps: one holds the smaller half, one the larger half, and their sizes differ by at most 1.",
+  "syntax": "priority_queue<int> maxHeap;                                // largest on top\npriority_queue<int, vector<int>, greater<int>> minHeap;     // smallest on top\nminHeap.push(5);\nint best = minHeap.top();\nminHeap.pop();\nbool none = minHeap.empty();\n// custom order: smallest .first on top\nauto cmp = [](const pair<int,int>& a, const pair<int,int>& b) { return a.first > b.first; };\npriority_queue<pair<int,int>, vector<pair<int,int>>, decltype(cmp)> pq(cmp);",
+  "template": "// merge k sorted arrays\nvector<int> mergeK(const vector<vector<int>>& a) {\n    using Node = pair<int, pair<int,int>>;                  // value, (row, column)\n    priority_queue<Node, vector<Node>, greater<Node>> pq;\n    for (int i = 0; i < (int)a.size(); i++)\n        if (!a[i].empty()) pq.push({a[i][0], {i, 0}});\n    vector<int> out;\n    while (!pq.empty()) {\n        Node cur = pq.top(); pq.pop();\n        int r = cur.second.first, c = cur.second.second;\n        out.push_back(cur.first);\n        if (c + 1 < (int)a[r].size()) pq.push({a[r][c + 1], {r, c + 1}});\n    }\n    return out;\n}",
+  "complexity": "Push and pop O(log n), top O(1). Top K is O(n log k). Space O(k) or O(n).",
+  "mistakes": "- The comparator feels backwards: a > b puts the smallest on top.\n- Calling top() or pop() on an empty heap.\n- pop() returns nothing. Read top() first."
+ },
+ "stack-queue": {
+  "summary": "A stack gives you the most recent item first (LIFO). A queue gives you the oldest first (FIFO). A monotonic stack keeps its items in sorted order.",
+  "when": "- Matching brackets, undo, nested structure\n- Next greater or smaller element\n- Largest rectangle, daily temperatures\n- Maximum of every window (deque)",
+  "logic": "Matching: push openers. For each closer, the top must match.\n\nMonotonic stack: before pushing, pop everything the new element beats. For each popped item, the new element is its answer.\n\nEach element is pushed and popped at most once, so the total is O(n).",
+  "syntax": "stack<int> st;  st.push(1);  int a = st.top();  st.pop();\nqueue<int> q;   q.push(1);   int b = q.front(); q.pop();\ndeque<int> dq;  dq.push_back(1);  dq.push_front(2);\nint c = dq.front() + dq.back();  dq.pop_front();  dq.pop_back();",
+  "template": "// next greater element for every index, -1 if none\nvector<int> nextGreater(const vector<int>& a) {\n    vector<int> ans(a.size(), -1);\n    stack<int> st;                              // indexes still waiting for an answer\n    for (int i = 0; i < (int)a.size(); i++) {\n        while (!st.empty() && a[st.top()] < a[i]) {\n            ans[st.top()] = a[i];\n            st.pop();\n        }\n        st.push(i);\n    }\n    return ans;\n}",
+  "complexity": "Time O(n) for a monotonic stack, O(1) per operation. Space O(n).",
+  "mistakes": "- Calling top() on an empty stack.\n- Storing values when you need indexes for distances.\n- Mixing up < and <= when there are duplicates."
+ },
+ "linked-list": {
+  "summary": "Nodes joined by pointers. Almost every problem is careful pointer rewiring, slow and fast pointers, or both.",
+  "when": "- Reverse all or part of a list\n- Find the middle or a cycle\n- Merge or reorder lists\n- LRU cache: list + hashmap",
+  "logic": "Use a dummy node when the head might change.\n\nSave next before you rewire a pointer.\n\nSlow and fast: when fast reaches the end, slow is in the middle. If they meet, there is a cycle.",
+  "syntax": "ListNode dummy(0);\ndummy.next = head;\nListNode* tail = &dummy;\nwhile (tail->next) tail = tail->next;\ntail->next = new ListNode(5);\nhead = dummy.next;",
+  "template": "ListNode* reverseList(ListNode* head) {\n    ListNode* prev = nullptr;\n    while (head) {\n        ListNode* next = head->next;\n        head->next = prev;\n        prev = head;\n        head = next;\n    }\n    return prev;\n}\nListNode* middle(ListNode* head) {\n    ListNode *slow = head, *fast = head;\n    while (fast && fast->next) {\n        slow = slow->next;\n        fast = fast->next->next;\n    }\n    return slow;\n}",
+  "complexity": "Time O(n). Space O(1) if you only move pointers.",
+  "mistakes": "- Losing the rest of the list by rewiring before saving next.\n- Not checking fast && fast->next.\n- Leaving an old next pointer that creates a cycle."
+ },
+ "trees": {
+  "summary": "Solve a tree by trusting recursion: get answers from the left and right subtrees, then combine them at the node.",
+  "when": "- Depth, height, diameter, path sum\n- Lowest common ancestor\n- Level by level: use BFS\n- BST: inorder traversal is sorted",
+  "logic": "Ask two questions at every node:\n1. What do I need from my children?\n2. What do I return to my parent?\n\nThe value you return and the final answer can differ. In diameter, you return the height but update a global best.\n\nValidate a BST by passing down a low and high limit.",
+  "syntax": "queue<TreeNode*> q;                      // level order\nif (root) q.push(root);\nwhile (!q.empty()) {\n    int size = q.size();                 // nodes in this level\n    while (size--) {\n        TreeNode* cur = q.front(); q.pop();\n        if (cur->left) q.push(cur->left);\n        if (cur->right) q.push(cur->right);\n    }\n}",
+  "template": "// diameter in edges: return the height, update the best\nint height(TreeNode* node, int& best) {\n    if (!node) return 0;\n    int l = height(node->left, best);\n    int r = height(node->right, best);\n    best = max(best, l + r);\n    return 1 + max(l, r);\n}\nbool validBST(TreeNode* node, long long lo, long long hi) {\n    if (!node) return true;\n    if (node->val <= lo || node->val >= hi) return false;\n    return validBST(node->left, lo, node->val) && validBST(node->right, node->val, hi);\n}",
+  "complexity": "Time O(n). Space O(h) for recursion: O(log n) balanced, O(n) worst case.",
+  "mistakes": "- Missing the null base case.\n- Checking a BST only against the direct children.\n- Mixing up depth in nodes and depth in edges."
+ },
+ "tries": {
+  "summary": "A tree of characters. Words with the same prefix share the same path, so a lookup costs the word length and not the number of words.",
+  "when": "- Prefix search, autocomplete\n- Many words checked against one board or text\n- Maximum XOR, using bits as characters",
+  "logic": "Insert: walk down one character at a time, create missing nodes, and mark the end.\n\nSearch: walk down. Fail if a node is missing, and check the end mark for whole words.",
+  "syntax": "int i = c - 'a';                         // letter to index\nint bit = (x >> 5) & 1;                  // bit 5 of x, for XOR tries",
+  "template": "struct Trie {\n    struct Node { Node* next[26] = {}; bool end = false; };\n    Node* root = new Node();\n    void insert(const string& w) {\n        Node* cur = root;\n        for (char c : w) {\n            if (!cur->next[c - 'a']) cur->next[c - 'a'] = new Node();\n            cur = cur->next[c - 'a'];\n        }\n        cur->end = true;\n    }\n    bool search(const string& w, bool prefixOnly = false) {\n        Node* cur = root;\n        for (char c : w) {\n            cur = cur->next[c - 'a'];\n            if (!cur) return false;\n        }\n        return prefixOnly || cur->end;\n    }\n};",
+  "complexity": "Insert and search O(L), where L is the word length. Space up to O(total characters × 26).",
+  "mistakes": "- Forgetting the end mark, so prefixes count as words.\n- Characters outside a to z.\n- Using a trie when a hash set of words is enough."
+ },
+ "recursion": {
+  "summary": "Solve a problem using a smaller version of itself. Backtracking tries a choice, explores it, then undoes it.",
+  "when": "- All subsets, permutations or combinations\n- Fill a board: N-Queens, Sudoku\n- Small limits, such as n <= 20",
+  "logic": "1. State: what have I chosen, and where am I?\n2. Base case: when do I record an answer?\n3. Choices: what can I try next?\n4. Choose, recurse, undo.\n\nPrune early: skip choices that can't lead to an answer.",
+  "syntax": "path.push_back(x);                       // choose\n// recurse here\npath.pop_back();                         // undo\nsort(v.begin(), v.end());                // sort first so equal values sit together\nfor (int i = 0; i < (int)v.size(); i++)\n    if (i > 0 && v[i] == v[i - 1]) continue;    // skip duplicates",
+  "template": "void subsets(const vector<int>& a, int start, vector<int>& path, vector<vector<int>>& out) {\n    out.push_back(path);\n    for (int i = start; i < (int)a.size(); i++) {\n        path.push_back(a[i]);\n        subsets(a, i + 1, path, out);\n        path.pop_back();\n    }\n}",
+  "complexity": "Subsets O(n × 2^n). Permutations O(n × n!). Space O(n) for the recursion depth.",
+  "mistakes": "- Forgetting to undo.\n- Passing big vectors by value.\n- A base case that is never reached.\n- Duplicate answers when the input has equal values."
+ },
+ "graphs": {
+  "summary": "Nodes and edges. The hard part is often seeing that a problem is a graph, then picking the right traversal.",
+  "when": "- Grids, networks, dependencies, transformations\n- Fewest steps with equal cost: BFS\n- Order with prerequisites: topological sort\n- Different costs: Dijkstra\n- Connected groups: union-find or DFS",
+  "logic": "1. Name the nodes and the edges.\n2. Unweighted shortest path: BFS. Several starting points: push them all first.\n3. Non-negative weights: Dijkstra with a min-heap.\n4. Topological sort: repeatedly take nodes with no remaining prerequisites. If some are left, there is a cycle.",
+  "syntax": "vector<vector<int>> adj(n);\nfor (auto& e : edges) {\n    adj[e[0]].push_back(e[1]);\n    adj[e[1]].push_back(e[0]);           // only for undirected graphs\n}\nint dr[] = {1, -1, 0, 0}, dc[] = {0, 0, 1, -1};     // grid neighbours",
+  "template": "vector<int> bfs(const vector<vector<int>>& adj, int src) {\n    vector<int> dist(adj.size(), -1);\n    queue<int> q;\n    dist[src] = 0; q.push(src);\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        for (int v : adj[u]) if (dist[v] == -1) {\n            dist[v] = dist[u] + 1;\n            q.push(v);\n        }\n    }\n    return dist;\n}\nstruct DSU {\n    vector<int> parent;\n    DSU(int n) : parent(n) { for (int i = 0; i < n; i++) parent[i] = i; }\n    int find(int x) { return parent[x] == x ? x : parent[x] = find(parent[x]); }\n    bool unite(int a, int b) {\n        a = find(a); b = find(b);\n        if (a == b) return false;\n        parent[a] = b;\n        return true;\n    }\n};",
+  "complexity": "BFS and DFS O(V + E). Dijkstra O(E log V). Space O(V + E).",
+  "mistakes": "- Marking visited when popping instead of when pushing, which adds duplicates.\n- Forgetting disconnected parts.\n- Dijkstra with negative weights.\n- Going outside the grid."
+ },
+ "dp": {
+  "summary": "Recursion that remembers. If the same smaller question comes up again and again, store its answer.",
+  "when": "- Count the ways, or find the minimum or maximum\n- Choices at each step affect later ones\n- Greedy fails on a small example",
+  "logic": "1. State: what does dp[i] mean, in one sentence?\n2. Transition: which smaller states build it?\n3. Base case.\n4. Order: compute smaller states first.\n5. Answer: which state do you return?\n\nStart with recursion + memo. Convert to a table afterwards, then reduce space.",
+  "syntax": "vector<int> dp(n + 1, 0);\nvector<vector<int>> grid(n, vector<int>(m, -1));     // -1 means not computed yet\nconst int INF = 1e9;                                 // safe to add small numbers to\ndp[n] = min(dp[n], INF);",
+  "template": "// fewest coins to make the amount, -1 if impossible\nint coinChange(const vector<int>& coins, int amount) {\n    const int INF = 1e9;\n    vector<int> dp(amount + 1, INF);             // dp[a] = fewest coins that make a\n    dp[0] = 0;\n    for (int a = 1; a <= amount; a++)\n        for (int c : coins)\n            if (c <= a) dp[a] = min(dp[a], dp[a - c] + 1);\n    return dp[amount] == INF ? -1 : dp[amount];\n}",
+  "complexity": "Time = number of states × work per state. Space = number of states, often reducible by one dimension.",
+  "mistakes": "- Coding before you can say what dp[i] means.\n- INT_MAX + 1 overflow. Use 1e9 as infinity.\n- 0/1 knapsack in one dimension needs the capacity loop to go backwards."
+ },
+ "arrays": {
+  "summary": "Walk through once while keeping just enough information, such as the best so far, the current run or a running total.",
+  "when": "- Best, second best or maximum gain\n- Maximum subarray sum\n- Groups of consecutive values\n- Edit in place",
+  "logic": "Before nesting loops, ask: what would I need to remember from the left to answer at index i?\n\nKadane: the best sum ending here is either this element alone, or this element added to the previous best.",
+  "syntax": "vector<int> v(5, 0);\nv.push_back(3);\nint mx = *max_element(v.begin(), v.end());\nint mn = *min_element(v.begin(), v.end());\nreverse(v.begin(), v.end());\nrotate(v.begin(), v.begin() + 2, v.end());       // rotate left by 2\nlong long total = accumulate(v.begin(), v.end(), 0LL);",
+  "template": "// Kadane: maximum subarray sum\nlong long maxSubarray(const vector<int>& a) {\n    long long cur = a[0], best = a[0];\n    for (int i = 1; i < (int)a.size(); i++) {\n        cur = max((long long)a[i], cur + a[i]);\n        best = max(best, cur);\n    }\n    return best;\n}",
+  "complexity": "Time O(n). Space O(1).",
+  "mistakes": "- Starting the best at 0 when all numbers can be negative.\n- Using INT_MIN or LONG_MIN as \"empty\" when the input can contain it.\n- Integer overflow in sums and differences."
+ },
+ "strings": {
+  "summary": "Arrays of characters. Most problems are a single scan, a count of 26 letters, or simple index arithmetic.",
+  "when": "- Count or compare letters: anagrams\n- Longest run that meets a condition\n- Shift or wrap letters\n- Palindromes",
+  "logic": "Convert a letter to an index with c - 'a', and a digit to a number with c - '0'.\n\nCircular strings: use (i + 1) % n.\n\nRuns: increase a counter while the condition holds, and reset it when it breaks.",
+  "syntax": "int idx = s[0] - 'a';\nint digit = '7' - '0';\nstring part = s.substr(1, 3);                // start, length\nsize_t at = s.find(\"ab\");                    // string::npos if missing\nstring n = to_string(42);\nint x = stoi(\"42\");\nstring line;\ngetline(cin, line);                          // reads spaces too\nbool ok = isalpha(s[0]) && islower(s[0]);",
+  "template": "// are two lowercase strings anagrams?\nbool anagram(const string& a, const string& b) {\n    if (a.size() != b.size()) return false;\n    int cnt[26] = {0};\n    for (char c : a) cnt[c - 'a']++;\n    for (char c : b) if (--cnt[c - 'a'] < 0) return false;\n    return true;\n}",
+  "complexity": "Time O(n). Space O(1) for a fixed alphabet.",
+  "mistakes": "- s = s + c in a loop copies the string each time. Use s += c.\n- Mixing cin >> and getline without cin.ignore().\n- s.size() - 1 when s is empty: size() is unsigned.\n- Mixing up substring and subsequence."
+ },
+ "hashing": {
+  "summary": "Trade memory for speed: remember what you have seen, so the next lookup takes O(1) on average.",
+  "when": "- Have I seen this before?\n- Pair with a given sum\n- Count frequencies\n- Group items by a shared key",
+  "logic": "Seen set: check first, then insert.\n\nComplement: for each x, look for target - x among earlier elements.\n\nGrouping: give equal items the same key, such as a word's sorted letters.",
+  "syntax": "unordered_set<int> seen;\nseen.insert(5);\nbool has = seen.count(5);                    // 1 or 0\nunordered_map<int, int> freq;\nfreq[7]++;                                   // creates the key with 0 first\nauto it = freq.find(7);\nif (it != freq.end()) cout << it->first << \" \" << it->second;\nfor (auto& kv : freq) cout << kv.first << \" \" << kv.second;\nmap<int, int> ordered;                       // sorted keys, O(log n)",
+  "template": "// group words that are anagrams of each other\nvector<vector<string>> groupAnagrams(const vector<string>& words) {\n    unordered_map<string, vector<string>> groups;\n    for (const string& w : words) {\n        string key = w;\n        sort(key.begin(), key.end());\n        groups[key].push_back(w);\n    }\n    vector<vector<string>> out;\n    for (auto& g : groups) out.push_back(g.second);\n    return out;\n}",
+  "complexity": "Average O(1) per operation, worst case O(n). Space O(n).",
+  "mistakes": "- Inserting before checking, so an element matches itself.\n- Reading map[key] creates the key. Use count() or find() to test.\n- set and map are O(log n). unordered_ versions are O(1) on average."
+ },
+ "prefix-sum": {
+  "summary": "Precompute running totals, so the sum of any range is one subtraction.",
+  "when": "- Many range-sum questions\n- Compare the left side with the right side\n- Count subarrays with a given sum, even with negative numbers",
+  "logic": "pre[i] = sum of the first i elements.\nSum of [l, r] = pre[r + 1] - pre[l].\n\nRight side = total - left - current.\n\nCount subarrays with sum k: at each prefix p, add how many earlier prefixes equal p - k.",
+  "syntax": "vector<long long> pre(v.size() + 1, 0);\nfor (size_t i = 0; i < v.size(); i++) pre[i + 1] = pre[i] + v[i];\nlong long sumLR = pre[r + 1] - pre[l];           // sum of v[l..r]",
+  "template": "// range updates: add x to a[l..r] many times, then build the array once\nstruct Diff {\n    vector<long long> d;\n    Diff(int n) : d(n + 1, 0) {}\n    void add(int l, int r, long long x) { d[l] += x; d[r + 1] -= x; }\n    vector<long long> build() {\n        vector<long long> a(d.size() - 1);\n        long long cur = 0;\n        for (size_t i = 0; i < a.size(); i++) a[i] = cur += d[i];\n        return a;\n    }\n};",
+  "complexity": "Build O(n), each range sum O(1). Space O(n).",
+  "mistakes": "- Off by one: make the prefix array size n + 1 with pre[0] = 0.\n- Forgetting the empty prefix (sum 0, count 1) in the hashmap version.\n- Overflow: use long long."
+ },
+ "matrix": {
+  "summary": "A 2D array. Most problems are about visiting cells in the right order or changing them without losing the original data.",
+  "when": "- Rotate, transpose, spiral order\n- Set whole rows or columns\n- Search a sorted matrix\n- Grids that are really graphs",
+  "logic": "Rotate 90 degrees clockwise = transpose, then reverse each row.\n\nMark first, modify later, so changed cells don't affect the result.\n\nCell number: id = r × cols + c. Back again: r = id / cols, c = id % cols.",
+  "syntax": "vector<vector<int>> g(3, vector<int>(4, 0));     // 3 rows, 4 columns\nint rows = g.size(), cols = g[0].size();\nfor (auto& row : g) reverse(row.begin(), row.end());\nswap(g[0][1], g[1][0]);",
+  "template": "// search a matrix whose rows and columns are both sorted\nbool searchSorted(const vector<vector<int>>& g, int x) {\n    int r = 0, c = (int)g[0].size() - 1;         // start at the top right\n    while (r < (int)g.size() && c >= 0) {\n        if (g[r][c] == x) return true;\n        if (g[r][c] > x) c--;\n        else r++;\n    }\n    return false;\n}",
+  "complexity": "Visiting every cell is O(rows × cols). In-place changes use O(1) extra space.",
+  "mistakes": "- In a transpose, starting j at 0 swaps every pair twice. Start at i + 1.\n- Mixing up rows and columns when the matrix isn't square.\n- Changing cells while you still need the originals."
+ },
+ "math": {
+  "summary": "Look for a formula, a repeating cycle, or a count of factors before you simulate anything.",
+  "when": "- Huge n, such as 10^15\n- Something repeats after a fixed length\n- Divisibility, factors, trailing zeros\n- Parity: odd or even",
+  "logic": "Cycle: position = t % cycle.\n\nTrailing zeros in n!: count factors of 5.\n\nParity: if every step changes the total by 2, odd and even never mix.\n\nFast power: square the base and halve the exponent.",
+  "syntax": "long long big = 1LL * a * b;                 // avoid int overflow\nint up = (a + b - 1) / b;                    // round up, for positive numbers\nint m = ((a % b) + b) % b;                   // safe modulo for negative a\nconst int MOD = 1000000007;\nint g = __gcd(a, b);",
+  "template": "long long power(long long base, long long exp, long long mod) {\n    long long result = 1;\n    base %= mod;\n    while (exp > 0) {\n        if (exp & 1) result = result * base % mod;\n        base = base * base % mod;\n        exp >>= 1;\n    }\n    return result;\n}\nvector<bool> sieve(int n) {                  // prime[i] tells whether i is prime\n    vector<bool> prime(n + 1, true);\n    prime[0] = false;\n    if (n >= 1) prime[1] = false;\n    for (long long i = 2; i * i <= n; i++)\n        if (prime[i]) for (long long j = i * i; j <= n; j += i) prime[j] = false;\n    return prime;\n}",
+  "complexity": "Fast power and gcd O(log n). Sieve O(n log log n).",
+  "mistakes": "- int overflow: check the limits first.\n- pow() returns a double, so don't compare it with ==.\n- Negative numbers: -3 % 5 is -3 in C++."
+ }
+}
