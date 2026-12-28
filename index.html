@@ -98,6 +98,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.filters [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .checks{display:flex;flex-wrap:wrap;gap:4px 16px}.checks label{display:flex;align-items:center;gap:8px;min-height:36px;font-weight:400}.checks input{width:18px;min-height:18px;height:18px;margin:0}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:15px;padding:0}
 body.view :is(.ed,#addBtn,#tform,#mform,[data-act=add],[data-act=edit],[data-act=del],[data-act=notes],[data-act=ask],[data-act=tdone],[data-act=tedit],[data-act=grade],[data-act=later],[data-act=backup]),body:not(.view) .vw{display:none}
+.days .meta{margin:10px 0 2px;font-weight:600}.days li.now{outline:2px solid var(--btn);outline-offset:-2px;border-radius:18px}.days .q{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding-block:5px}.days .q a{color:var(--ink);font-weight:600;overflow-wrap:anywhere}.cal em.k{color:var(--soft)}
 .empty{color:var(--soft);background:var(--card);border-radius:18px;padding:20px;margin-bottom:28px;max-width:none}
 footer{padding-block:0 40px}footer .acts{align-items:center}
 @media(max-width:899px){.bento>*{order:1}.bento>.next,.bento>.half{order:0}.half p:not(.meta){display:none}.deck.half{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}}
@@ -146,19 +147,20 @@ header nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2
 <section id="v-calendar" hidden>
 <div class="calhead"><h2 id="calName"></h2><button data-act="month" data-n="-1" aria-label="Previous month">‹</button><button data-act="month" data-n="0">Today</button><button data-act="month" data-n="1" aria-label="Next month">›</button></div>
 <div class="cal" id="cal"></div>
-<p class="meta" style="margin-bottom:24px">In each day: <b style="color:var(--acc)">new problems</b>, <b style="color:var(--alt)">revisions</b>, <b>targets due</b>. Pick a day to see them.</p>
+<p class="meta" style="margin-bottom:24px">In each day: <b style="color:var(--acc)">new problems</b>, <b style="color:var(--alt)">revisions</b>, done questions and <b>goals due</b>. Pick a day to see them.</p>
 <h3 id="dayName"></h3><div id="dayList"></div>
 </section>
 
 <section id="v-targets" hidden>
 <h2>Targets</h2>
-<div class="cols"><div id="tarList"></div>
-<form id="tform" class="card" style="align-self:start"><h3 id="tformHead" style="margin:0">Add a target</h3>
+<p>The same plan as the calendar. Revision is 3 easy questions, or 1 medium and 1 easy, from what you have already solved.</p>
+<div class="cols"><div><h3>Next 7 days</h3><div id="tarDays"></div></div>
+<div><h3>Weekly goals</h3><div id="tarList"></div><form id="tform" class="card" style="align-self:start"><h3 id="tformHead" style="margin:0">Add a target</h3>
 <label>Target<input id="tTitle" required maxlength="200"></label>
 <label>Due date<input id="tDue" type="date" required></label>
 <div class="two"><label>Count problems in<select id="tTopic"></select></label><label>How many<input id="tGoal" type="number" min="1" max="500"></label></div>
 <p class="meta">Pick a topic and a number to track progress automatically, or leave both empty and tick it off yourself.</p>
-<div class="acts"><button class="main">Save target</button><button type="button" data-act="tcancel" id="tCancel" hidden>Cancel edit</button></div></form></div>
+<div class="acts"><button class="main">Save target</button><button type="button" data-act="tcancel" id="tCancel" hidden>Cancel edit</button></div></form></div></div>
 </section>
 
 <section id="v-messages" hidden>
@@ -265,6 +267,11 @@ const isDone=t=>t.goal?count(t)>=t.goal:!!t.done;
 function targets(ts,edit){return ts.length?'<ul class="list">'+ts.map(t=>{
  const c=t.goal?count(t):0,d=isDone(t),late=!d&&t.due<today(),i=esc(t.id);
  return `<li><b>${esc(t.title)}</b><p class="meta">${d?'Done':`<span class="${late?'late':''}">Due ${esc(nice(t.due))}${late?' (late)':''}</span>`}${t.goal?`. ${c} of ${esc(t.goal)} solved`:''}</p>${t.goal?`<div class="bar"><i style="width:${Math.min(100,c/t.goal*100)}%"></i></div>`:''}<div class="acts">${t.goal?'':`<button data-act="tdone" data-id="${i}">${d?'Mark not done':'Mark done'}</button>`}${edit?`<button data-act="tedit" data-id="${i}">Edit</button><button class="no" data-act="del" data-k="targets" data-id="${i}">Delete</button>`:''}</div></li>`}).join('')+'</ul>':''}
+const attempt=(p,d)=>(p.history||[]).filter(h=>h.d===d).at(-1);
+function dayPlan(d){const ps=all('problems').sort(byNext),on=p=>p.next===d||d===today()&&p.next&&p.next<d;
+ return {n:ps.filter(p=>p.status==='todo'&&on(p)),r:ps.filter(p=>p.status==='solved'&&on(p)),k:ps.filter(p=>attempt(p,d)),g:all('targets').filter(t=>t.due===d&&!isDone(t))}}
+function dayHtml(d){const x=dayPlan(d),q=(h,ps,f)=>ps.length?`<p class="meta">${h}</p>${ps.map(p=>`<div class="q"><a href="#p-${esc(p.id)}">${esc(p.title)}</a><span class="tag">${esc(f?f(p):p.diff)}</span></div>`).join('')}`:'';
+ return q('Revise',x.r)+q('New problems',x.n)+q('Done',x.k,p=>RES[attempt(p,d).r])+(x.g.length?`<p class="meta">Goals due</p>${x.g.map(t=>`<div class="q"><span>${esc(t.title)}</span></div>`).join('')}`:'')}
 const none=t=>`<p class="empty">${t}</p>`;
 function msg(m,del){const p=m.pid&&S.problems.get(m.pid);
  return `<div class="msg ${m.from==='teacher'?'teacher':''}"><p class="meta">${m.from==='teacher'?'Teacher':'You'}, ${esc(new Date(m.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}${p?`, about <a href="#p-${esc(p.id)}">${esc(p.title)}</a>`:''}</p><p class="pre">${esc(m.text)}</p>${del&&m.from!=='teacher'?`<div class="acts"><button class="no" data-act="del" data-k="messages" data-id="${esc(m.id)}">Delete</button></div>`:''}</div>`}
@@ -343,16 +350,15 @@ problem(id){
  <div class="card"><h3>Attempts</h3>${(p.history||[]).length?p.history.slice().reverse().map(h=>`<p style="margin:0 0 4px">${esc(nice(h.d))}: ${esc(RES[h.r]||h.r)}</p>`).join(''):'<p style="margin:0">None logged here yet.</p>'}</div>
  <div class="acts"><button data-act="edit" data-id="${i}">Edit</button><button data-act="ask" data-id="${i}">Ask about this</button><button class="no" data-act="del" data-k="problems" data-id="${i}">Delete</button></div></div></div>`},
 calendar(){
- const y=month.getFullYear(),m=month.getMonth(),lead=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate(),by={};
- const put=(d,k)=>{if(d)(by[d]??={n:0,r:0,g:0})[k]++};
- all('problems').forEach(p=>put(p.next,p.status==='todo'?'n':'r'));all('targets').forEach(t=>isDone(t)||put(t.due,'g'));
+ const y=month.getFullYear(),m=month.getMonth(),lead=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate();
  $('calName').textContent=month.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
  $('cal').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span class="d">${d}</span>`).join('')+'<span></span>'.repeat(lead)+Array.from({length:len},(_,i)=>{
-  const d=ymd(new Date(y,m,i+1)),c=by[d]||{n:0,r:0,g:0};
-  return `<button data-act="day" data-d="${d}" class="${d===today()?'today':''}" aria-pressed="${d===day}" aria-label="${esc(nice(d))}: ${c.n} new, ${c.r} to revise, ${plural(c.g,'target')}"><b>${i+1}</b>${c.n?`<em>${c.n}<span class="w"> new</span></em>`:''}${c.r?`<em class="r">${c.r}<span class="w"> revise</span></em>`:''}${c.g?`<em class="g">${c.g}<span class="w"> due</span></em>`:''}</button>`}).join('');
+  const d=ymd(new Date(y,m,i+1)),x=dayPlan(d),c={n:x.n.length,r:x.r.length,k:x.k.length,g:x.g.length};
+  return `<button data-act="day" data-d="${d}" class="${d===today()?'today':''}" aria-pressed="${d===day}" aria-label="${esc(nice(d))}: ${c.n} new, ${c.r} to revise, ${c.k} done, ${plural(c.g,'goal')} due"><b>${i+1}</b>${c.n?`<em>${c.n}<span class="w"> new</span></em>`:''}${c.r?`<em class="r">${c.r}<span class="w"> revise</span></em>`:''}${c.k?`<em class="k">${c.k}<span class="w"> done</span></em>`:''}${c.g?`<em class="g">${c.g}<span class="w"> due</span></em>`:''}</button>`}).join('');
  $('dayName').textContent=nice(day);
- $('dayList').innerHTML=(rows(all('problems').filter(p=>p.next===day).sort(byNext))+targets(all('targets').filter(t=>t.due===day)))||none('Nothing planned for this day.')},
-targets(){$('tarList').innerHTML=targets(all('targets').sort((a,b)=>isDone(a)-isDone(b)||a.due.localeCompare(b.due)),1)||none('No targets yet. Add your first one.')},
+ const h=dayHtml(day);$('dayList').innerHTML=h?`<ul class="list days"><li>${h}</li></ul>`:none('Nothing planned for this day.')},
+targets(){$('tarDays').innerHTML='<ul class="list days">'+Array.from({length:7},(_,i)=>{const d=plus(i);return `<li class="${i?'':'now'}"><b>${i?i===1?'Tomorrow, ':'':'Today, '}${esc(nice(d))}</b>${dayHtml(d)||'<p class="meta" style="font-weight:400">Rest day</p>'}</li>`}).join('')+'</ul>';
+ $('tarList').innerHTML=targets(all('targets').sort((a,b)=>isDone(a)-isDone(b)||a.due.localeCompare(b.due)),1)||none('No targets yet. Add your first one.')},
 messages(){$('msgList').innerHTML=all('messages').sort((a,b)=>b.at-a.at).map(m=>msg(m,1)).join('')||none('No messages yet.')}
 };
 function code(h,t){return `<div class="codehead"><h4>${h}</h4><button data-act="copy">Copy</button></div><pre tabindex="0"><code>${esc(t)}</code></pre>`}

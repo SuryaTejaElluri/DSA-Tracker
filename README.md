@@ -7,14 +7,18 @@ A study tracker for data structures and algorithms practice, built as one plain 
 - **Today:** the next problem, this week at a glance, and what is due
 - **Cards:** flashcards that ask for a problem's trigger and key idea before showing the answer
 - **Topics:** a page for each of 19 topics with notes (summary, logic, C++ syntax, a template and common mistakes) and problems (importance, key points and code)
-- **Calendar:** revisions spaced at 1, 7, 30 and 90 days, based on how each attempt went
-- **Targets and messages:** goals with automatic progress, and a place to write down doubts
+- **Calendar and Targets:** one shared daily plan of 2-3 revision questions (3 easy, or 1 medium and 1 easy), plus weekly goals
+- **Messages:** notes from the teacher
 
 ## Where data is stored
 
 Everything is in `data.json` in this repo: topic notes, problems, revision dates, targets and messages. The site is view-only and shows that file, so pushing a change to `main` updates the site within a couple of minutes. No login or token is needed.
 
 When the same page runs as a Claude artifact, it uses the artifact's own database and can be edited there.
+
+## Daily plan
+
+`python plan.py` rebuilds the revision dates in `data.json`. A question returns after 1, 7, 30 or 90 days, depending on how the last attempt went. `python plan.py --focus binary-search 2027-01-04 2027-01-10` limits those days to one topic.
 
 ## Run it
 
