@@ -8,12 +8,12 @@ This file describes the whole system, so a person or an AI assistant can underst
 
 ## In short
 
-The learner writes solved problems in a Google Doc. Every day at 5:00 AM IST, the cloud sync reads what is new, files it in `data.json` and pushes to `main`. GitHub Pages then shows it on the site. The site is view-only: it has no login, no token, no server and no build step.
+The learner writes solved problems in a Google Doc. Once a day, Claude reads what is new, files it in `data.json` and pushes to `main`. GitHub Pages then shows it on the site. The site is view-only: it has no login, no token, no server and no build step.
 
 ```mermaid
 flowchart LR
   A[Learner solves a problem] --> B[Google Doc]
-  B -->|daily at 5 AM IST| C[ChatGPT cloud automation]
+  B -->|daily, about 11 PM IST| C[Claude scheduled task]
   N[Anything sent in chat] --> C2[Claude in chat]
   C --> D[data.json and img on main]
   C2 --> D
@@ -27,7 +27,7 @@ flowchart LR
 |---|---|
 | Learner | Chooses problems, solves them, and writes them in the doc with the result, key idea, doubts and code. Also writes topic notes there, with images. |
 | Google Doc | The input. One parent section per topic (such as Heaps) holds that topic's notes and images. The sections under it are solved problems. A Revision section holds revision results. |
-| ChatGPT cloud automation | Runs daily at 5:00 AM Asia/Kolkata using the connected Google Docs and GitHub accounts, even when the learner's laptop is off. |
+| Claude scheduled task | Runs on the learner's laptop at about 11 PM IST. If the laptop is off, it runs the next time the Claude app opens. |
 | `data.json` | The only database. Images from the notes are in `img/`. Git history is the backup. |
 | GitHub Pages | Serves `main` from the root folder. A push is live within a few minutes. |
 
@@ -45,7 +45,7 @@ flowchart LR
    ```
 
    Revision results go in the Revision section, for example `29 Dec: Min Stack - alone`.
-2. The task reads the parent and child tabs and compares their content with the current tracker on main. If nothing is new, it stops.
+2. The task downloads the doc and compares it with the version from the last successful run. If nothing is new, it stops.
 3. New notes in a topic's parent section go to that topic's Notes tab, in the learner's own words, with clear headings, steps, tables and images.
 4. For each new problem, it:
    - looks for the problem by link and title, and updates it instead of adding a duplicate
@@ -55,9 +55,9 @@ flowchart LR
    - writes a short review of the code: bugs, overflow, edge cases, complexity and a follow-up question
 5. It records results and runs `plan.py` to rebuild the revision dates.
 6. A safety check runs. It blocks the push if a problem is broken or missing, a link is not LeetCode or GeeksforGeeks, or the text contains an email address, phone number or key.
-7. It commits `data.json` and `img/`, pushes to `main`, and verifies the resulting commit.
+7. It commits `data.json` and `img/`, pushes to `main`, and only then marks the doc text as processed.
 
-The schedule and Google Docs connection are managed in ChatGPT. If replacing an older laptop schedule, disable that schedule to avoid overlapping writers.
+The doc reader and the safety check are kept on the laptop, not in this repo.
 
 ## Files
 
