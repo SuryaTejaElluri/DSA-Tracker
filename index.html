@@ -462,13 +462,17 @@ $('fTopic').innerHTML=opts;$('tTopic').innerHTML='<option value="">No topic</opt
 async function localDb(){
  const K='dsa-tracker-data',subs=[];let D;
  try{D=JSON.parse(localStorage.getItem(K))}catch{}
- if(!D){D={};try{const r=await fetch('topics.json');if(r.ok)for(const [k,v] of Object.entries(await r.json()))D['topics/'+k]=v}catch{}}
+ D??={};
+ /* data.json holds the starting notes and problems. Each item is added once, so later edits and deletions are kept. */
+ try{const r=await fetch('data.json',{cache:'no-cache'});if(r.ok){const all=await r.json();let had=[];try{had=JSON.parse(localStorage.getItem(K+'-added'))||[]}catch{}
+  const fresh=Object.keys(all).filter(k=>!had.includes(k));for(const k of fresh)D[k]??=all[k];
+  if(fresh.length){localStorage.setItem(K,JSON.stringify(D));localStorage.setItem(K+'-added',JSON.stringify([...new Set([...had,...fresh])]))}}}catch{}
  const snap=c=>({docs:Object.keys(D).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),data:()=>structuredClone(D[k])})),empty:false,metadata:{fromCache:false}});
  const put=n=>{try{localStorage.setItem(K,JSON.stringify(n))}catch{throw{code:'quota_exceeded'}}D=n;for(const [c,f] of subs)f(snap(c))};
  const ref=p=>({set:async v=>put({...D,[p]:structuredClone(v)}),update:async v=>{if(!D[p])throw{code:'invalid_argument'};put({...D,[p]:{...D[p],...structuredClone(v)}})},delete:async()=>{const {[p]:_,...n}=D;put(n)}});
  const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
  return {doc:ref,load:async o=>put({...D,...structuredClone(o)}),collection:c=>({doc:i=>ref(c+'/'+(i||id())),add:async v=>ref(c+'/'+id()).set(v),onSnapshot:f=>{subs.push([c,f]);f(snap(c))}})}}
-$('where').textContent=LOCAL?'This copy saves only in this browser, and Claude can’t read it. Back up your data often.':'Saved online in your private tracker. Claude can read it when you ask.';
+$('where').textContent=LOCAL?'Your changes save only in this browser, and Claude can’t see them. Back up now and then, and paste the backup to Claude for a review.':'Saved online in your private tracker. Claude can read it when you ask.';
 if(LOCAL){$('restoreBtn').hidden=false;$('mHelp').textContent='Keep your doubts here. This copy can’t reach Claude, so paste them into chat yourself.'}
 
 let resume=null;
