@@ -121,11 +121,11 @@ header nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2
 <div class="tile dark next s4" id="tdNext"></div>
 <div class="tile half"><div class="big" id="tdCount"></div><p class="meta" id="tdCountSub"></p></div>
 <div class="tile"><h3>This week</h3><div class="week" id="tdWeek"></div></div>
-<div class="tile s4"><h3>Also due today</h3><div id="tdRest"></div></div>
+<div class="tile s4"><h3>Also today</h3><div id="tdRest"></div></div>
 <div class="tile deck half" id="tdDeck"></div>
 <div class="tile" id="tdProgT"><h3>Topics in progress</h3><div class="prog" id="tdProg"></div></div>
-<div class="tile s3"><h3>Open targets</h3><div id="tdTar"></div></div>
-<div class="tile s3"><h3>Latest from your teacher</h3><div id="tdMsg"></div></div>
+<div class="tile s3" id="tdTarT"><h3>Open targets</h3><div id="tdTar"></div></div>
+<div class="tile" id="tdMsgT"><h3>Latest from your teacher</h3><div id="tdMsg"></div></div>
 </div>
 </section>
 
@@ -147,15 +147,15 @@ header nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2
 <section id="v-calendar" hidden>
 <div class="calhead"><h2 id="calName"></h2><button data-act="month" data-n="-1" aria-label="Previous month">‹</button><button data-act="month" data-n="0">Today</button><button data-act="month" data-n="1" aria-label="Next month">›</button></div>
 <div class="cal" id="cal"></div>
-<p class="meta" style="margin-bottom:24px">In each day: <b style="color:var(--acc)">new problems</b>, <b style="color:var(--alt)">revisions</b>, done questions and <b>goals due</b>. Pick a day to see them.</p>
+<p class="meta" style="margin-bottom:24px">Pick a day to see its questions. If you miss a day, the plan waits for you.</p>
 <h3 id="dayName"></h3><div id="dayList"></div>
 </section>
 
 <section id="v-targets" hidden>
 <h2>Targets</h2>
-<p>The same plan as the calendar. Revision is 3 easy questions, or 1 medium and 1 easy, from what you have already solved.</p>
+<p>Your daily revision, the same as the calendar: 3 easy questions, or 1 medium and 1 easy, from what you have already solved. If you miss a day, the plan waits for you.</p>
 <div class="cols"><div><h3>Next 7 days</h3><div id="tarDays"></div></div>
-<div><h3>Weekly goals</h3><div id="tarList"></div><form id="tform" class="card" style="align-self:start"><h3 id="tformHead" style="margin:0">Add a target</h3>
+<div id="tarGoals"><h3>Weekly goals</h3><div id="tarList"></div><form id="tform" class="card" style="align-self:start"><h3 id="tformHead" style="margin:0">Add a target</h3>
 <label>Target<input id="tTitle" required maxlength="200"></label>
 <label>Due date<input id="tDue" type="date" required></label>
 <div class="two"><label>Count problems in<select id="tTopic"></select></label><label>How many<input id="tGoal" type="number" min="1" max="500"></label></div>
@@ -280,20 +280,21 @@ const V={
 today(){
  const ps=all('problems'),due=ps.filter(p=>p.next&&p.next<=today()).sort((a,b)=>(a.status!=='todo')-(b.status!=='todo')||byNext(a,b)),solved=ps.filter(p=>p.status==='solved');
  const n=due.filter(p=>p.status==='todo').length,up=due[0]||ps.filter(p=>p.next).sort(byNext)[0],rest=due.slice(1);
- $('tdSub').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'. '+(due.length?`${plural(n,'new problem')} and ${plural(due.length-n,'revision')} due.`:'Nothing due today.');
+ $('tdSub').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'. '+(due.length?`${n?plural(n,'new problem')+' and ':''}${plural(due.length-n,'question')} to revise today.`:'Nothing to revise today.');
  $('tdNext').innerHTML=up?`<p class="meta" style="margin:0 0 6px">${due.length?'Up next':'Coming up, '+esc(nice(up.next))}</p><h2>${esc(up.title)}</h2><p class="meta">${esc(TOPIC[up.topic]||up.topic)}, ${esc(up.diff)}. ${up.status==='todo'?'New problem':'Revision: solve it from a blank file'}</p>
  <div class="acts">${openUrl(up)?`<a class="btn main" href="${esc(openUrl(up))}">Start solving</a>`:''}<a class="btn" href="#p-${esc(up.id)}">Open notes</a></div>${due.length?'<p class="meta ed" style="margin-top:18px">When you finish, how did it go?</p><p class="meta vw" style="margin-top:18px">When you finish, send Claude your code and how it went.</p>'+grades(up):''}`:'<h2>Add your first problem</h2><p class="meta">Log one you solved, or plan one for later.</p><div class="acts"><button class="main" data-act="add">Add problem</button></div>';
- $('tdCount').textContent=solved.length;$('tdCountSub').textContent=`solved, ${ps.length-solved.length} planned`;
+ $('tdCount').textContent=solved.length;$('tdCountSub').textContent='solved'+(ps.length>solved.length?`, ${ps.length-solved.length} planned`:'');
  const mon=new Date();mon.setDate(mon.getDate()-(mon.getDay()+6)%7);
  $('tdWeek').innerHTML=Array.from({length:7},(_,i)=>{const x=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i),d=ymd(x),c=ps.filter(p=>p.next===d).length;
-  return `<button data-act="goday" data-d="${d}" class="${d===today()?'today':''}" aria-label="${esc(nice(d))}: ${plural(c,'problem')}"><span>${x.toLocaleDateString('en-GB',{weekday:'short'})}</span><b>${x.getDate()}</b><span>${c||'–'}<span class="w">${c?' to do':''}</span></span></button>`}).join('');
- $('tdRest').innerHTML=rows(rest,1)||none('Nothing else is due today.');
+  return `<button data-act="goday" data-d="${d}" class="${d===today()?'today':''}" aria-label="${esc(nice(d))}: ${plural(c,'problem')}"><span>${x.toLocaleDateString('en-GB',{weekday:'short'})}</span><b>${x.getDate()}</b><span>${c||'–'}<span class="w">${c?' to revise':''}</span></span></button>`}).join('');
+ $('tdRest').innerHTML=rows(rest,1)||none('Nothing else today.');
  const rev=due.length-n;
  $('tdDeck').innerHTML=`<p class="meta" style="margin:0 0 6px">Flashcards</p><h3 style="font-size:24px">${rev?plural(rev,'card')+' to revise':solved.length?'Recall a trigger':'No cards yet'}</h3><p>${solved.length?'See the problem, say the clue and idea out loud, then flip.':'Solve a problem and it becomes a card.'}</p>${solved.length?`<a class="btn main" href="#cards">${rev?'Revise now':'Quick recall'}</a>`:''}`;
  const act=Object.keys(TOPIC).filter(k=>ps.some(p=>p.topic===k&&p.status==='todo'));$('tdProgT').hidden=!act.length;
  $('tdProg').innerHTML=act.map(k=>{const x=ps.filter(p=>p.topic===k),s=x.filter(p=>p.status==='solved').length;return `<a href="#t-${k}">${TOPIC[k]}<span>${s} of ${x.length}</span><div class="bar"><i style="width:${s/x.length*100}%"></i></div></a>`}).join('');
  const m=all('messages').filter(m=>m.from==='teacher').sort((a,b)=>b.at-a.at)[0];
  $('tdMsg').innerHTML=m?msg({...m,from:''}).replace('>You, ','>'):none('No messages yet.');
+ {const g=all('targets').some(t=>!isDone(t));$('tdTarT').hidden=LOCAL&&!g;$('tdMsgT').classList.toggle('s3',!$('tdTarT').hidden)}
  $('tdTar').innerHTML=targets(all('targets').filter(t=>!isDone(t)).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5))||none('No open targets.');
 },
 cards(){
@@ -313,7 +314,7 @@ topics(){
   $('tpList').innerHTML=`<h3>${plural(f.length,'match').replace('matchs','matches')}</h3>`+(rows(f)||none('Nothing matches. Try a shorter word.'));return}
  $('tpList').innerHTML=GROUPS.map(([g,ts])=>`<h3>${g}</h3><div class="tgrid">${ts.map(([id,n])=>{
   const ps=all('problems').filter(p=>p.topic===id),s=ps.filter(p=>p.status==='solved').length,x=all('problems').filter(p=>p.status==='solved'&&p.topic!==id&&inT(p,id)).length;
-  return `<a href="#t-${id}"><b>${n}</b><span class="meta">${ps.length?`${s} solved${ps.length>s?`, ${ps.length-s} to do`:''}`:'Not started'}${x?`, ${x} related`:''}</span><div class="bar"><i style="width:${ps.length?s/ps.length*100:0}%"></i></div></a>`}).join('')}</div>`).join('')},
+  return `<a href="#t-${id}"><b>${n}</b><span class="meta">${ps.length?`${s} solved${ps.length>s?`, ${ps.length-s} to do`:''}`:'No problems yet'}${x?`, ${x} related`:''}</span></a>`}).join('')}</div>`).join('')},
 topic(id){
  const ps=all('problems').filter(p=>p.topic===id).sort(byNext),s=ps.filter(p=>p.status==='solved'),todo=ps.filter(p=>p.status==='todo'),n=S.topics.get(id)||{};
  const alone=s.filter(p=>last(p)?.r==='alone').length,due=s.filter(p=>p.next<=today()).length;
@@ -322,7 +323,7 @@ topic(id){
  const groups=[...by].sort((a,b)=>(a[0]==='Other')-(b[0]==='Other')||a[0].localeCompare(b[0]));
  $('v-topic').innerHTML=`${tabs(id,'notes')}
  <div class="hero dark"><h2>${esc(TOPIC[id])}</h2>${n.summary?`<p class="pre">${esc(n.summary)}</p>`:''}
- <div class="figs"><div><b>${s.length}</b>solved</div><div><b>${alone}</b>solved alone at last try</div><div><b>${due}</b>due for revision</div><div><b>${todo.length}</b>still to do</div></div></div>
+ <div class="figs"><div><b>${s.length}</b>solved</div><div><b>${alone}</b>solved alone at last try</div><div><b>${due}</b>due for revision</div>${todo.length?`<div><b>${todo.length}</b>still to do</div>`:''}</div></div>
  <div class="jump scroll">${s.length?`<button class="main" data-act="deal" data-m="quick" data-t="${id}">Flashcards</button>`:""}<button data-act="notes" data-id="${id}">${has?'Edit this page':'Write notes'}</button></div>
  ${has?`<div class="pair">${txt('When to use it','when')}${txt('Logic','logic')}</div>${cod('C++ syntax','syntax')}${cod('C++ template','template')}<div class="pair">${txt('Complexity','complexity')}${txt('Common mistakes','mistakes')}</div>`:none('No notes yet. Write your own, or ask Claude to fill this page.')}
  ${s.length?`<a class="btn main" href="#q-${id}">See the solved problems</a>`:''}`},
@@ -335,7 +336,7 @@ probs(id){
  ${groups.map(([g,x])=>`<h3>${esc(g)}</h3>${x.map(p=>full(p,id)).join('')}`).join('')}
  ${rel.length?`<h3>Related problems from other topics</h3>${rel.map(p=>full(p,id)).join('')}`:''}
  ${ps.length?'':none(every.length?'No problems with this importance. Pick another filter.':'Nothing solved here yet.')}
- <h3 style="margin-top:28px">To do</h3>${todo.length?`<p>The pattern stays hidden until you solve it.</p>`+rows(todo,0,1):none('Nothing planned in this topic.')}`},
+ ${todo.length?`<h3 style="margin-top:28px">To do</h3><p>The pattern stays hidden until you solve it.</p>`+rows(todo,0,1):''}`},
 problem(id){
  const p=S.problems.get(id),b=(h,t)=>t?`<h4>${h}</h4><p class="pre">${esc(t)}</p>`:'';
  if(!p){$('v-problem').innerHTML=none('This problem isn’t in the tracker. <a href="#topics">See all topics</a>');return}
@@ -356,8 +357,8 @@ calendar(){
   const d=ymd(new Date(y,m,i+1)),x=dayPlan(d),c={n:x.n.length,r:x.r.length,k:x.k.length,g:x.g.length};
   return `<button data-act="day" data-d="${d}" class="${d===today()?'today':''}" aria-pressed="${d===day}" aria-label="${esc(nice(d))}: ${c.n} new, ${c.r} to revise, ${c.k} done, ${plural(c.g,'goal')} due"><b>${i+1}</b>${c.n?`<em>${c.n}<span class="w"> new</span></em>`:''}${c.r?`<em class="r">${c.r}<span class="w"> revise</span></em>`:''}${c.k?`<em class="k">${c.k}<span class="w"> done</span></em>`:''}${c.g?`<em class="g">${c.g}<span class="w"> due</span></em>`:''}</button>`}).join('');
  $('dayName').textContent=nice(day);
- const h=dayHtml(day);$('dayList').innerHTML=h?`<ul class="list days"><li>${h}</li></ul>`:none('Nothing planned for this day.')},
-targets(){$('tarDays').innerHTML='<ul class="list days">'+Array.from({length:7},(_,i)=>{const d=plus(i);return `<li class="${i?'':'now'}"><b>${i?i===1?'Tomorrow, ':'':'Today, '}${esc(nice(d))}</b>${dayHtml(d)||'<p class="meta" style="font-weight:400">Rest day</p>'}</li>`}).join('')+'</ul>';
+ const h=dayHtml(day);$('dayList').innerHTML=h?`<ul class="list days"><li>${h}</li></ul>`:none('Nothing to revise on this day.')},
+targets(){$('tarGoals').hidden=LOCAL&&!S.targets.size;$('tarDays').innerHTML='<ul class="list days">'+Array.from({length:7},(_,i)=>{const d=plus(i);return `<li class="${i?'':'now'}"><b>${i?i===1?'Tomorrow, ':'':'Today, '}${esc(nice(d))}</b>${dayHtml(d)||'<p class="meta" style="font-weight:400">Rest day</p>'}</li>`}).join('')+'</ul>';
  $('tarList').innerHTML=targets(all('targets').sort((a,b)=>isDone(a)-isDone(b)||a.due.localeCompare(b.due)),1)||none('No targets yet. Add your first one.')},
 messages(){$('msgList').innerHTML=all('messages').sort((a,b)=>b.at-a.at).map(m=>msg(m,1)).join('')||none('No messages yet.')}
 };
@@ -477,6 +478,9 @@ $('fTopic').innerHTML=opts;$('tTopic').innerHTML='<option value="">No topic</opt
 async function siteDb(){
  try{localStorage.removeItem('dsa-github-key')}catch{}
  const r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw 0;const D=await r.json();
+ /* A missed day doesn't pile up: the plan moves forward so its first unfinished day is today. */
+ const rev=Object.values(D).filter(p=>p.status==='solved'&&p.next),first=rev.map(p=>p.next).sort()[0];
+ if(first<today()){const by=Math.round((parse(today())-parse(first))/864e5);for(const p of rev){const d=parse(p.next);d.setDate(d.getDate()+by);p.next=ymd(d)}}
  return {collection:c=>({onSnapshot:f=>f({docs:Object.keys(D).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),data:()=>D[k]})),empty:false,metadata:{fromCache:false}})})}}
 document.body.classList.toggle('view',LOCAL);
 $('where').textContent=LOCAL?'This site shows what is saved in GitHub. Send Claude your practice in chat to add to it.':'Saved online in your private tracker. Claude can read it when you ask.';
