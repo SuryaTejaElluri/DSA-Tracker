@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>DSA tracker</title>
-<meta name="claude:search" content="A study tracker for data structures and algorithms practice. You log solved problems with their trigger, key idea, mistakes and C++ code, open a parent page per topic with its summary, logic, C++ syntax and templates, see problems grouped by pattern, and re-solve them on a spaced revision calendar. It has a flashcard mode for recalling triggers, plus targets and messages. Light grey bento tiles with black, burnt orange and deep violet. Also: LeetCode log, flashcards, coding interview revision planner, spaced repetition notebook.">
+<meta name="claude:search" content="A study tracker for data structures and algorithms practice. You log solved problems with their trigger, key idea, mistakes and C++ code, open a parent page per topic with its summary, logic, C++ syntax and templates, a problems page per topic with importance, key points and code, and re-solve them on a spaced revision calendar. It has a flashcard mode for recalling triggers, plus targets and messages. Light grey bento tiles with black, burnt orange and deep violet. Also: LeetCode log, flashcards, coding interview revision planner, spaced repetition notebook.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=JetBrains+Mono&family=Outfit:wght@600;700&display=swap">
 <style>
@@ -23,9 +23,9 @@ h3{font-size:20px;font-weight:600;line-height:1.2;margin:0 0 10px}
 h4{font-size:16px;font-weight:600;margin:0 0 4px;color:var(--soft)}
 p{margin:0 0 12px;max-width:70ch}
 a{color:var(--acc)}
-nav{display:flex;gap:2px;background:var(--card);border-radius:26px;padding:4px}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:0 15px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px}
-nav a[aria-current]{background:var(--head);color:#fff}
+header nav{display:flex;gap:2px;background:var(--card);border-radius:26px;padding:4px}
+header nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:0 15px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px}
+header nav a[aria-current]{background:var(--head);color:#fff}
 main{padding-block:24px 72px}
 .scroll,pre{overflow-x:auto}.scroll a{flex:none}
 button,.btn{font:600 15px/1.2 'DM Sans',system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -90,12 +90,18 @@ dialog{width:min(760px,calc(100vw - 20px));max-height:92dvh;border:0;border-radi
 .hero{border-radius:22px;padding:clamp(22px,4vw,38px);margin-bottom:16px}.hero .pre{font-size:18px;margin-bottom:20px}
 .jump{display:flex;gap:8px;margin-bottom:16px}.jump>*{flex:none}
 .pair{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-bottom:16px}.pair .card{margin:0}.card .pre:last-child,.card pre:last-child{margin-bottom:0}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs a{flex:1;max-width:240px;justify-content:center}.tabs a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{display:inline-block;font-weight:600;font-size:13px;border-radius:12px;padding:2px 10px;margin:4px 6px 0 0;background:var(--bg)}.tag.i3{background:var(--btn);color:#fff}.tag.i2{background:light-dark(#fed7aa,#4a2412);color:light-dark(#431407,#ffe7d1)}
+.prob h4{margin-top:12px}.prob .pre{margin:0}.prob .t{font:600 21px/1.25 Outfit,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--acc)}summary::before{content:'+';font-size:20px}details[open] summary::before{content:'–'}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.filters [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.checks{display:flex;flex-wrap:wrap;gap:4px 16px}.checks label{display:flex;align-items:center;gap:8px;min-height:36px;font-weight:400}.checks input{width:18px;min-height:18px;height:18px;margin:0}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:15px;padding:0}
 .empty{color:var(--soft);background:var(--card);border-radius:18px;padding:20px;margin-bottom:28px;max-width:none}
 footer{padding-block:0 40px}footer .acts{align-items:center}
 @media(max-width:899px){.bento>*{order:1}.bento>.next,.bento>.half{order:0}.half p:not(.meta){display:none}.deck.half{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}}
 @media(min-width:900px){.cols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.bento{grid-template-columns:repeat(6,minmax(0,1fr))}.bento>.s4{grid-column:span 4}.bento>.half{grid-column:span 2}.bento>.s3{grid-column:span 3}}
 @media(max-width:760px){.w{display:none}.cal button{min-height:58px;padding:5px}main{padding-top:18px}
-nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}nav a{font-size:13px;padding:0;letter-spacing:-.02em;border-radius:12px}
+header nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}header nav a{font-size:13px;padding:0;letter-spacing:-.02em;border-radius:12px}
 #toast{bottom:68px}footer{padding-bottom:90px}}
 </style>
 </head>
@@ -132,6 +138,7 @@ nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2px;bord
 </section>
 
 <section id="v-topic" hidden></section>
+<section id="v-probs" hidden></section>
 <section id="v-problem" hidden></section>
 
 <section id="v-calendar" hidden>
@@ -171,6 +178,8 @@ nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2px;bord
 <h3 id="pdHead" style="margin:0">Add problem</h3>
 <label>Problem name<input id="fTitle" required maxlength="200"></label>
 <div class="two"><label>Topic<select id="fTopic" required></select></label><label>Difficulty<select id="fDiff"><option>Easy<option>Medium<option>Hard</select></label></div>
+<div class="two"><label>Importance<select id="fImp"><option value="">Not set</option><option value="3">Must know</option><option value="2">Good to know</option><option value="1">Warm-up</option></select></label><label>Why it matters<input id="fWhy" maxlength="300"></label></div>
+<fieldset><legend>Also show under these topics</legend><div class="checks" id="alsoBox"></div><input type="hidden" id="fAlso"></fieldset>
 <div class="two" id="newOnly"><label>How did it go?<select id="fState"><option value="alone">Solved alone<option value="help">Needed help<option value="todo">I’ll solve it later</select></label><label id="fNextL">Solve on<input id="fNext" type="date"></label></div>
 <label>Pattern group inside the topic<input id="fPattern" list="patList" maxlength="80" placeholder="Such as Top K"></label><datalist id="patList"></datalist>
 <label>Link<input id="fLink" type="url" placeholder="https://leetcode.com/problems/…"></label>
@@ -211,7 +220,7 @@ const GAPS=[1,7,30,90];
 const RES={alone:'Solved alone',help:'Needed help',fail:'Couldn’t solve'};
 const S={problems:new Map(),topics:new Map(),targets:new Map(),messages:new Map()};
 const got=new Set();
-let db=null,month=new Date(),day='',tEdit=null,msgPid='',form=null,toastT,armed=null,deck=null;
+let db=null,month=new Date(),day='',tEdit=null,msgPid='',form=null,toastT,armed=null,deck=null,impF=0;
 const LOCAL=!window.claude;
 
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -221,6 +230,9 @@ const today=()=>ymd(new Date());
 const nice=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?parse(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):'no date';
 const all=k=>[...S[k].values()];
 const byNext=(a,b)=>(a.next||'9').localeCompare(b.next||'9')||String(a.title).localeCompare(String(b.title));
+const IMP={3:'Must know',2:'Good to know',1:'Warm-up'};
+const inT=(p,t)=>p.topic===t||(p.also||[]).includes(t);
+const tag=p=>IMP[p.imp]?`<span class="tag i${+p.imp}">${IMP[p.imp]}</span>`:'';
 const last=p=>(p.history||[]).at(-1);
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 
@@ -236,6 +248,12 @@ function rows(ps,acts,trig){return ps.length?'<ul class="list">'+ps.map(p=>{
  const late=p.next&&p.next<today();
  return `<li><a class="t" href="#p-${esc(p.id)}">${esc(p.title)}</a><p class="meta">${esc(TOPIC[p.topic]||p.topic)}, ${esc(p.diff)}. <span class="${late?'late':''}">${p.status==='todo'?'Planned':'Revise'} ${esc(nice(p.next))}${late?' (late)':''}</span></p>${trig&&p.trigger?`<p class="pre" style="margin:6px 0 0">${esc(p.trigger)}</p>`:''}${acts?grades(p):''}</li>`}).join('')+'</ul>':''}
 function grades(p){const i=esc(p.id);return `<div class="acts">${Object.entries(RES).map(([r,t])=>`<button data-act="grade" data-r="${r}" data-id="${i}">${t}</button>`).join('')}${p.next<=today()?`<button data-act="later" data-id="${i}">Move to tomorrow</button>`:''}</div>`}
+function tabs(id,on){const n=all('problems').filter(p=>p.status==='solved'&&inT(p,id)).length;
+ return `<p><a href="#topics">All topics</a></p><nav class="tabs" aria-label="${esc(TOPIC[id])} pages"><a class="btn" href="#t-${id}" ${on==='notes'?'aria-current="page"':''}>Notes</a><a class="btn" href="#q-${id}" ${on==='probs'?'aria-current="page"':''}>Problems (${n})</a></nav>`}
+function full(p,home){const b=(h,x)=>x?`<h4>${h}</h4><p class="pre">${esc(x)}</p>`:'';
+ return `<div class="card prob"><a class="t" href="#p-${esc(p.id)}">${esc(p.title)}</a><div>${tag(p)}<span class="tag">${esc(p.diff)}</span>${home!==p.topic?`<span class="tag">Main topic: ${esc(TOPIC[p.topic]||p.topic)}</span>`:''}</div>
+ ${b('Why it matters',p.why)}${b('Trigger',p.trigger)}${b('Key points',p.idea)}${b('Mistake to avoid',p.mistake)}${b('Complexity',[p.time&&'Time '+p.time,p.space&&'Space '+p.space].filter(Boolean).join('. '))}
+ ${p.code?`<details><summary>Your code</summary>${code('C++',p.code)}</details>`:''}<p class="meta" style="margin-top:10px">Next revision ${esc(nice(p.next))}${p.review?`. <a href="#p-${esc(p.id)}">Read the teacher’s review</a>`:''}</p></div>`}
 const count=t=>all('problems').filter(p=>p.status==='solved'&&p.topic===t.topic&&(p.solvedOn||'')>=(t.from||'')).length;
 const isDone=t=>t.goal?count(t)>=t.goal:!!t.done;
 function targets(ts,edit){return ts.length?'<ul class="list">'+ts.map(t=>{
@@ -281,27 +299,37 @@ topics(){
  if(q){const f=all('problems').filter(p=>[p.title,p.trigger,p.idea,p.code,p.status==='solved'?p.pattern:'',TOPIC[p.topic]].join('\n').toLowerCase().includes(q)).sort((a,b)=>a.title.localeCompare(b.title));
   $('tpList').innerHTML=`<h3>${plural(f.length,'match').replace('matchs','matches')}</h3>`+(rows(f)||none('Nothing matches. Try a shorter word.'));return}
  $('tpList').innerHTML=GROUPS.map(([g,ts])=>`<h3>${g}</h3><div class="tgrid">${ts.map(([id,n])=>{
-  const ps=all('problems').filter(p=>p.topic===id),s=ps.filter(p=>p.status==='solved').length;
-  return `<a href="#t-${id}"><b>${n}</b><span class="meta">${ps.length?`${s} solved${ps.length>s?`, ${ps.length-s} to do`:''}`:'Not started'}</span><div class="bar"><i style="width:${ps.length?s/ps.length*100:0}%"></i></div></a>`}).join('')}</div>`).join('')},
+  const ps=all('problems').filter(p=>p.topic===id),s=ps.filter(p=>p.status==='solved').length,x=all('problems').filter(p=>p.status==='solved'&&p.topic!==id&&inT(p,id)).length;
+  return `<a href="#t-${id}"><b>${n}</b><span class="meta">${ps.length?`${s} solved${ps.length>s?`, ${ps.length-s} to do`:''}`:'Not started'}${x?`, ${x} related`:''}</span><div class="bar"><i style="width:${ps.length?s/ps.length*100:0}%"></i></div></a>`}).join('')}</div>`).join('')},
 topic(id){
  const ps=all('problems').filter(p=>p.topic===id).sort(byNext),s=ps.filter(p=>p.status==='solved'),todo=ps.filter(p=>p.status==='todo'),n=S.topics.get(id)||{};
  const alone=s.filter(p=>last(p)?.r==='alone').length,due=s.filter(p=>p.next<=today()).length;
  const has=Object.values(NF).some(k=>n[k]),txt=(h,k)=>n[k]?`<div class="card"><h3>${h}</h3><p class="pre">${esc(n[k])}</p></div>`:'',cod=(h,k)=>n[k]?`<div class="card">${code(h,n[k])}</div>`:'';
  const by=new Map();s.forEach(p=>{const g=p.pattern||'Other';by.set(g,[...(by.get(g)||[]),p])});
  const groups=[...by].sort((a,b)=>(a[0]==='Other')-(b[0]==='Other')||a[0].localeCompare(b[0]));
- $('v-topic').innerHTML=`<p><a href="#topics">All topics</a></p>
+ $('v-topic').innerHTML=`${tabs(id,'notes')}
  <div class="hero dark"><h2>${esc(TOPIC[id])}</h2>${n.summary?`<p class="pre">${esc(n.summary)}</p>`:''}
  <div class="figs"><div><b>${s.length}</b>solved</div><div><b>${alone}</b>solved alone at last try</div><div><b>${due}</b>due for revision</div><div><b>${todo.length}</b>still to do</div></div></div>
- <div class="jump scroll">${s.length?`<button class="main" data-act="deal" data-m="quick" data-t="${id}">Flashcards</button>`:""}<button data-act="jump" data-to="s-solved">Solved problems</button><button data-act="jump" data-to="s-todo">To do</button><button data-act="notes" data-id="${id}">${has?'Edit this page':'Write notes'}</button></div>
+ <div class="jump scroll">${s.length?`<button class="main" data-act="deal" data-m="quick" data-t="${id}">Flashcards</button>`:""}<button data-act="notes" data-id="${id}">${has?'Edit this page':'Write notes'}</button></div>
  ${has?`<div class="pair">${txt('When to use it','when')}${txt('Logic','logic')}</div>${cod('C++ syntax','syntax')}${cod('C++ template','template')}<div class="pair">${txt('Complexity','complexity')}${txt('Common mistakes','mistakes')}</div>`:none('No notes yet. Write your own, or ask Claude to fill this page.')}
- <h2 id="s-solved" style="font-size:28px;margin-top:32px">Solved problems</h2>${groups.map(([g,x])=>`<h3>${esc(g)}</h3>${rows(x,0,1)}`).join('')||none('Nothing solved in this topic yet.')}
- <h2 id="s-todo" style="font-size:28px">To do</h2>${todo.length?`<p>The pattern stays hidden until you solve it.</p>`+rows(todo):none('Nothing planned in this topic.')}`},
+ ${s.length?`<a class="btn main" href="#q-${id}">See the solved problems</a>`:''}`},
+probs(id){
+ const ps=all('problems').filter(p=>p.status==='solved'&&inT(p,id)&&(!impF||p.imp===impF)).sort((a,b)=>(b.imp||0)-(a.imp||0)||a.title.localeCompare(b.title)),every=all('problems').filter(p=>p.status==='solved'&&inT(p,id)),todo=all('problems').filter(p=>p.status==='todo'&&p.topic===id).sort(byNext);
+ const by=new Map();ps.filter(p=>p.topic===id).forEach(p=>{const g=p.pattern||'Other';by.set(g,[...(by.get(g)||[]),p])});
+ const groups=[...by].sort((a,b)=>(a[0]==='Other')-(b[0]==='Other')||a[0].localeCompare(b[0])),rel=ps.filter(p=>p.topic!==id);
+ $('v-probs').innerHTML=`${tabs(id,'probs')}<h2>${esc(TOPIC[id])} problems</h2>
+ ${every.length?`<div class="filters">${[0,3,2,1].map(i=>`<button data-act="imp" data-i="${i}" aria-pressed="${impF===i}">${i?IMP[i]:'All'} (${i?every.filter(p=>p.imp===i).length:every.length})</button>`).join('')}</div>`:''}
+ ${groups.map(([g,x])=>`<h3>${esc(g)}</h3>${x.map(p=>full(p,id)).join('')}`).join('')}
+ ${rel.length?`<h3>Related problems from other topics</h3>${rel.map(p=>full(p,id)).join('')}`:''}
+ ${ps.length?'':none(every.length?'No problems with this importance. Pick another filter.':'Nothing solved here yet.')}
+ <h3 style="margin-top:28px">To do</h3>${todo.length?`<p>The pattern stays hidden until you solve it.</p>`+rows(todo):none('Nothing planned in this topic.')}`},
 problem(id){
  const p=S.problems.get(id),b=(h,t)=>t?`<h4>${h}</h4><p class="pre">${esc(t)}</p>`:'';
  if(!p){$('v-problem').innerHTML=none('This problem isn’t in the tracker. <a href="#topics">See all topics</a>');return}
  const i=esc(p.id);
  $('v-problem').innerHTML=`<p><a href="#t-${esc(p.topic)}">${esc(TOPIC[p.topic]||p.topic)}</a>${p.pattern&&p.status==='solved'?', '+esc(p.pattern):''}</p><h2>${esc(p.title)}</h2>
  <p>${esc(p.diff)}${p.platform?', '+esc(p.platform):''}. ${/^https:\/\//.test(p.link||'')?`<a href="${esc(p.link)}">Open the problem</a>`:'No link saved.'}</p>
+ ${tag(p)||p.why||(p.also||[]).length?`<div class="card">${tag(p)}${p.why?`<p style="margin:10px 0 0">${esc(p.why)}</p>`:''}${(p.also||[]).length?`<p class="meta" style="margin-top:8px">Also in ${p.also.filter(x=>TOPIC[x]).map(x=>`<a href="#q-${x}">${TOPIC[x]}</a>`).join(', ')}</p>`:''}</div>`:''}
  ${p.review?`<div class="review"><h4>Teacher’s review</h4><p class="pre">${esc(p.review)}</p></div>`:''}
  <div class="cols"><div>${b('Trigger',p.trigger)}${b('Key points',p.idea)}${p.code?code('Your code',p.code):none(p.status==='todo'?'Solve it first, then pick a result to save your notes and code.':'No code saved.')}${b('Mistake to avoid',p.mistake)}${b('Edge cases',p.edge)}${b('Complexity',[p.time&&'Time '+p.time,p.space&&'Space '+p.space].filter(Boolean).join('\n'))}${b('Still confused about',p.stuck)}</div>
  <div><div class="card"><h3>${p.status==='todo'?'Planned for':'Next revision'}</h3><label>Date<input type="date" id="mv" data-id="${i}" value="${esc(p.next)}"></label><p class="meta" style="margin-top:12px">After you try it, pick a result:</p>${grades(p)}</div>
@@ -323,40 +351,44 @@ messages(){$('msgList').innerHTML=all('messages').sort((a,b)=>b.at-a.at).map(m=>
 function code(h,t){return `<div class="codehead"><h4>${h}</h4><button data-act="copy">Copy</button></div><pre tabindex="0"><code>${esc(t)}</code></pre>`}
 
 function route(){let h=location.hash.slice(1)||'today',id='';
- if(h.startsWith('t-')&&TOPIC[h.slice(2)]){id=h.slice(2);h='topic'}else if(h.startsWith('p-')){id=h.slice(2);h='problem'}
+ if(h.startsWith('t-')&&TOPIC[h.slice(2)]){id=h.slice(2);h='topic'}else if(h.startsWith('q-')&&TOPIC[h.slice(2)]){id=h.slice(2);h='probs'}else if(h.startsWith('p-')){id=h.slice(2);h='problem'}
  return V[h]?[h,id]:['today','']}
 function render(){
- const [v,id]=route(),tab={topic:'topics',problem:'topics'}[v]||v;
- document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const [v,id]=route(),tab={topic:'topics',probs:'topics',problem:'topics'}[v]||v;
+ document.querySelectorAll('header nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const ready=got.size===4;$('state').hidden=ready;
  document.querySelectorAll('main section').forEach(s=>s.hidden=!ready||s.id!=='v-'+v);
  if(!ready)return;
  if(document.activeElement?.id==='mv')return;
  armed=null;V[v](id)}
-addEventListener('hashchange',()=>{document.activeElement?.blur();if(route()[0]==='cards'&&!deck?.q.length)deck=null;render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{document.activeElement?.blur();impF=0;if(route()[0]==='cards'&&!deck?.q.length)deck=null;render();scrollTo(0,0)});
 
 /* dialogs: unsaved text is kept in this browser until saved or cancelled */
-const PF={fTitle:'title',fTopic:'topic',fDiff:'diff',fPattern:'pattern',fLink:'link',fTrigger:'trigger',fCode:'code',fIdea:'idea',fMistake:'mistake',fEdge:'edge',fTime:'time',fSpace:'space',fStuck:'stuck'};
+const PF={fTitle:'title',fTopic:'topic',fDiff:'diff',fImp:'imp',fWhy:'why',fAlso:'also',fPattern:'pattern',fLink:'link',fTrigger:'trigger',fCode:'code',fIdea:'idea',fMistake:'mistake',fEdge:'edge',fTime:'time',fSpace:'space',fStuck:'stuck'};
 const NF={nSummary:'summary',nWhen:'when',nLogic:'logic',nSyntax:'syntax',nTemplate:'template',nComplexity:'complexity',nMistakes:'mistakes'};
 const store=(k,v)=>{try{v===undefined?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-const vals=f=>Object.fromEntries([...f.querySelectorAll('input,select,textarea')].map(e=>[e.id,e.value]));
+const vals=f=>Object.fromEntries([...f.querySelectorAll('input[id],select,textarea')].map(e=>[e.id,e.value]));
 function open(kind,id){
  const d=$(kind),map=kind==='pd'?PF:NF,src=(kind==='pd'?S.problems:S.topics).get(id)||{};
  form={kind,id,key:'dsa-draft-'+kind+'-'+id};
- for(const [f,k] of Object.entries(map))$(f).value=src[k]??(f==='fDiff'?'Medium':f==='fTopic'?(route()[0]==='topic'?route()[1]:'heap'):'');
+ for(const [f,k] of Object.entries(map))$(f).value=src[k]??(f==='fDiff'?'Medium':f==='fTopic'?(/^(topic|probs)$/.test(route()[0])?route()[1]:'heap'):'');
  if(kind==='pd'){$('pdHead').textContent=id?'Edit problem':'Add problem';$('newOnly').hidden=!!id;$('fState').value='alone';$('fNext').value=today()}
  else $('ndHead').textContent=TOPIC[id]+' page';
  const dr=load(form.key);if(dr)for(const [f,v] of Object.entries(dr))if($(f))$(f).value=v;
+ if(kind==='pd'){const on=$('fAlso').value.split(',');$('alsoBox').querySelectorAll('input').forEach(c=>c.checked=on.includes(c.value))}
  need();if(!d.open)d.showModal();d.scrollTop=0}
 function need(){const ed=form?.id,p=ed&&S.problems.get(ed),todo=ed?p?.status==='todo':$('fState').value==='todo';
  $('fTrigger').required=$('fCode').required=!todo;$('fNextL').hidden=!todo||!!ed;
  $('patList').innerHTML=[...new Set(all('problems').filter(p=>p.topic===$('fTopic').value&&p.pattern).map(p=>p.pattern))].map(x=>`<option value="${esc(x)}">`).join('')}
 function shut(discard){if(!form)return;if(discard)store(form.key);const d=$(form.kind);form=null;d.close()}
+$('alsoBox').innerHTML=Object.entries(TOPIC).map(([i,n])=>`<label><input type="checkbox" value="${i}">${n}</label>`).join('');
+$('alsoBox').addEventListener('input',()=>$('fAlso').value=[...$('alsoBox').querySelectorAll(':checked')].map(c=>c.value).join(','));
 for(const k of ['pd','nd']){$(k).addEventListener('input',()=>{if(form)store(form.key,vals($(k)));if(k==='pd')need()});$(k).addEventListener('close',()=>form=null)}
 
 $('pform').addEventListener('submit',async e=>{e.preventDefault();
  const f=form,b=Object.fromEntries(Object.entries(PF).map(([i,k])=>[k,k==='code'?$(i).value.replace(/\s+$/,''):$(i).value.trim()]));
+ b.imp=+b.imp||0;b.also=b.also.split(',').filter(x=>TOPIC[x]&&x!==b.topic);
  let ok;
  if(f.id)ok=await save(()=>db.doc('problems/'+f.id).update(b),'Problem saved.');
  else{const st=$('fState').value,id=(b.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'problem')+'-'+Math.random().toString(36).slice(2,6);
@@ -381,11 +413,12 @@ addEventListener('change',e=>{if(e.target.id!=='mv'||!e.target.value)return;cons
 function newDeck(mode,topic){
  const s=all('problems').filter(p=>p.status==='solved'),due=s.filter(p=>p.next<=today());
  mode??=due.length?'due':'quick';topic??='';
- const q=(mode==='due'?due.sort(byNext):s.map(p=>[Math.random(),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])).filter(p=>!topic||p.topic===topic).map(p=>p.id);
+ const q=(mode==='due'?due.sort(byNext):s.map(p=>[Math.random(),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])).filter(p=>!topic||inT(p,topic)).map(p=>p.id);
  deck={mode,topic,q,total:q.length,open:false};$('cMode').value=mode;$('cTopic').value=topic}
 function card(){V.cards();$('cBox').querySelector('button.main')?.focus({preventScroll:true})}
 for(const i of ['cMode','cTopic'])$(i).addEventListener('change',()=>{newDeck($('cMode').value,$('cTopic').value);V.cards()});
 const A={
+ imp({i}){impF=+i;V.probs(route()[1]);document.querySelector(`[data-act=imp][data-i="${i}"]`)?.focus()},
  flip(){deck.open=true;card()},
  skip(){deck.q.push(deck.q.shift());deck.open=false;card()},
  recall({ok}){const x=deck.q.shift();if(!ok)deck.q.push(x);deck.open=false;card()},
@@ -396,7 +429,7 @@ const A={
   $('bdHead').textContent='Back up data';$('bdHelp').textContent='Copy this text and keep it in a file. It holds every problem, note, target and message.';$('bText').value=JSON.stringify(o);$('bText').readOnly=true;$('bGo').textContent='Copy';$('bd').showModal()},
  restore(){$('bdHead').textContent='Restore from backup';$('bdHelp').textContent='Paste a backup. Items with the same name are replaced, and everything else stays.';$('bText').value='';$('bText').readOnly=false;$('bGo').textContent='Restore';$('bd').showModal()},
  bclose(){$('bd').close()},
- add(){open('pd','')},jump({to}){$(to).scrollIntoView()},edit(b){open('pd',b.id)},notes(b){open('nd',b.id)},discard(){shut(true)},
+ add(){open('pd','')},edit(b){open('pd',b.id)},notes(b){open('nd',b.id)},discard(){shut(true)},
  async grade({id,r}){const p=S.problems.get(id),step=r==='alone'?Math.min((p.step||0)+1,3):r==='help'?(p.step||0):0,was=p.status==='todo';
   const b={step,next:plus(GAPS[step]),history:[...(p.history||[]),{d:today(),r}]};
   if(was&&r!=='fail'){b.status='solved';b.solvedOn=today()}
