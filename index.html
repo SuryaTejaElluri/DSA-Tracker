@@ -72,7 +72,7 @@ pre{background:light-dark(#1c1917,#0b0a09);color:#f5f3f0;padding:18px;border-rad
 .flash .deck{border-radius:26px;min-height:min(58vh,440px);padding:clamp(22px,5vw,44px);display:flex;flex-direction:column;justify-content:center;gap:14px}
 .flash .front{text-align:center;align-items:center}.flash .deck h2{margin:0}.flash .deck h4{color:var(--peach);margin:0 0 2px}.flash .deck .pre{margin:0}
 .flash .deck a{color:#fff}
-.pick{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-bottom:16px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.cats [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @keyframes flip{from{transform:perspective(1200px) rotateY(-70deg);opacity:.3}to{transform:none;opacity:1}}.back{animation:flip .28s ease-out}
 @media(prefers-reduced-motion:reduce){.back{animation:none}}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:12px}
@@ -103,7 +103,7 @@ body.view :is(.ed,#addBtn,#tform,#mform,[data-act=add],[data-act=edit],[data-act
 footer{padding-block:0 40px}footer .acts{align-items:center}
 @media(max-width:899px){.bento>*{order:1}.bento>.next,.bento>.half{order:0}.half p:not(.meta){display:none}.deck.half{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}}
 @media(min-width:900px){.cols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.bento{grid-template-columns:repeat(6,minmax(0,1fr))}.bento>.s4{grid-column:span 4}.bento>.half{grid-column:span 2}.bento>.s3{grid-column:span 3}}
-@media(max-width:760px){.w{display:none}.cal button{min-height:58px;padding:5px}main{padding-top:18px}
+@media(max-width:760px){.cats{flex-wrap:nowrap;overflow-x:auto;padding-block:4px;margin-inline:-16px;padding-inline:16px}.cats button{flex:none}.w{display:none}.cal button{min-height:58px;padding:5px}main{padding-top:18px}
 header nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}header nav a{font-size:13px;padding:0;letter-spacing:-.02em;border-radius:12px}
 #toast{bottom:68px}footer{padding-bottom:90px}}
 </style>
@@ -130,7 +130,8 @@ header nav{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;padding:4px 2
 </section>
 
 <section id="v-cards" hidden><div class="flash">
-<div class="pick"><label>Deck<select id="cMode"><option value="due">Revise what’s due</option><option value="quick">Quick recall</option></select></label><label>Topic<select id="cTopic"></select></label></div>
+<h2 id="cHead" style="font-size:28px">Pick a category</h2>
+<div class="cats" id="cCats" role="group" aria-labelledby="cHead"></div>
 <div id="cBox"></div></div>
 </section>
 
@@ -289,7 +290,7 @@ today(){
   return `<button data-act="goday" data-d="${d}" class="${d===today()?'today':''}" aria-label="${esc(nice(d))}: ${plural(c,'problem')}"><span>${x.toLocaleDateString('en-GB',{weekday:'short'})}</span><b>${x.getDate()}</b><span>${c||'–'}<span class="w">${c?' to revise':''}</span></span></button>`}).join('');
  $('tdRest').innerHTML=rows(rest,1)||none('Nothing else today.');
  const rev=due.length-n;
- $('tdDeck').innerHTML=`<p class="meta" style="margin:0 0 6px">Flashcards</p><h3 style="font-size:24px">${rev?plural(rev,'card')+' to revise':solved.length?'Recall a trigger':'No cards yet'}</h3><p>${solved.length?'See the problem, say the clue and idea out loud, then flip.':'Solve a problem and it becomes a card.'}</p>${solved.length?`<a class="btn main" href="#cards">${rev?'Revise now':'Quick recall'}</a>`:''}`;
+ $('tdDeck').innerHTML=`<p class="meta" style="margin:0 0 6px">Flashcards</p><h3 style="font-size:24px">${rev?plural(rev,'card')+' to revise':solved.length?'Recall a trigger':'No cards yet'}</h3><p>${solved.length?'See the problem, say the clue and idea out loud, then flip.':'Solve a problem and it becomes a card.'}</p>${solved.length?`<button class="main" data-act="deal" data-sel="${rev?'due':'all'}">${rev?'Revise now':'Quick recall'}</button>`:''}`;
  const act=Object.keys(TOPIC).filter(k=>ps.some(p=>p.topic===k&&p.status==='todo'));$('tdProgT').hidden=!act.length;
  $('tdProg').innerHTML=act.map(k=>{const x=ps.filter(p=>p.topic===k),s=x.filter(p=>p.status==='solved').length;return `<a href="#t-${k}">${TOPIC[k]}<span>${s} of ${x.length}</span><div class="bar"><i style="width:${s/x.length*100}%"></i></div></a>`}).join('');
  const m=all('messages').filter(m=>m.from==='teacher').sort((a,b)=>b.at-a.at)[0];
@@ -299,9 +300,10 @@ today(){
 },
 cards(){
  if(!deck)newDeck();
+ cats();
  deck.q=deck.q.filter(i=>S.problems.get(i)?.status==='solved');
  const p=S.problems.get(deck.q[0]),due=deck.mode==='due';
- if(!p){$('cBox').innerHTML=`<div class="deck front"><h2>${deck.total?'Deck finished':due?'Nothing to revise today':'No cards here'}</h2><p>${deck.total?(due&&!LOCAL?'Every due problem has a new date.':`You went through ${plural(deck.total,'card')}.`):due?'Try quick recall to practise triggers. It doesn’t change your revision dates.':'Pick another topic, or solve a problem to make a card.'}</p><div class="acts" style="justify-content:center"><button class="main" data-act="deal" data-m="quick">${deck.total&&!due?'Go again':'Start quick recall'}</button></div></div>`;return}
+ if(!p){$('cBox').innerHTML=`<div class="deck front"><h2>${deck.total?'Deck finished':due?'Nothing to revise today':'No cards here'}</h2><p>${deck.total?(due&&!LOCAL?'Every due problem has a new date.':`You went through ${plural(deck.total,'card')}.`):due?'Pick All or a category to practise.':'Send Claude a problem you solved and it becomes a card.'}</p><div class="acts" style="justify-content:center"><button class="main" data-act="deal" data-sel="${due?'all':deck.sel}">${due?'Practise all cards':'Go again'}</button></div></div>`;return}
  const b=(h,x)=>x?`<div><h4>${h}</h4><p class="pre">${esc(x)}</p></div>`:'',i=esc(p.id);
  const head=`<p class="meta" style="margin:0">${plural(deck.q.length,'card')} left. ${esc(TOPIC[p.topic]||p.topic)}, ${esc(p.diff)}</p>`;
  $('cBox').innerHTML=deck.open?`<div class="deck back">${head}<h3 style="font-size:26px;margin:0">${esc(p.title)}</h3>${b('Trigger',p.trigger)}${b('Key points',p.idea)}${b('Mistake to avoid',p.mistake)}${b('Complexity',[p.time&&'Time '+p.time,p.space&&'Space '+p.space].filter(Boolean).join('. '))}<a href="#p-${i}">See the code and full notes</a>
@@ -324,7 +326,7 @@ topic(id){
  $('v-topic').innerHTML=`${tabs(id,'notes')}
  <div class="hero dark"><h2>${esc(TOPIC[id])}</h2>${n.summary?`<p class="pre">${esc(n.summary)}</p>`:''}
  <div class="figs"><div><b>${s.length}</b>solved</div><div><b>${alone}</b>solved alone at last try</div><div><b>${due}</b>due for revision</div>${todo.length?`<div><b>${todo.length}</b>still to do</div>`:''}</div></div>
- <div class="jump scroll">${s.length?`<button class="main" data-act="deal" data-m="quick" data-t="${id}">Flashcards</button>`:""}<button data-act="notes" data-id="${id}">${has?'Edit this page':'Write notes'}</button></div>
+ <div class="jump scroll">${s.length?`<button class="main" data-act="deal" data-sel="${id}">Flashcards</button>`:""}<button data-act="notes" data-id="${id}">${has?'Edit this page':'Write notes'}</button></div>
  ${has?`<div class="pair">${txt('When to use it','when')}${txt('Logic','logic')}</div>${cod('C++ syntax','syntax')}${cod('C++ template','template')}<div class="pair">${txt('Complexity','complexity')}${txt('Common mistakes','mistakes')}</div>`:none('No notes yet. Write your own, or ask Claude to fill this page.')}
  ${s.length?`<a class="btn main" href="#q-${id}">See the solved problems</a>`:''}`},
 probs(id){
@@ -426,20 +428,24 @@ $('q').addEventListener('input',()=>got.size===4&&V.topics());
 addEventListener('change',e=>{if(e.target.id!=='mv'||!e.target.value)return;const p=S.problems.get(e.target.dataset.id),next=e.target.value,old=p.next;
  save(()=>db.doc('problems/'+p.id).update({next}),'Moved to '+nice(next)+'.',()=>save(()=>db.doc('problems/'+p.id).update({next:old}),'Moved back.'))});
 
-function newDeck(mode,topic){
- const s=all('problems').filter(p=>p.status==='solved'),due=s.filter(p=>p.next<=today());
- mode??=due.length?'due':'quick';topic??='';
- const q=(mode==='due'?due.sort(byNext):s.map(p=>[Math.random(),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])).filter(p=>!topic||inT(p,topic)).map(p=>p.id);
- deck={mode,topic,q,total:q.length,open:false};$('cMode').value=mode;$('cTopic').value=topic}
+const solvedIn=sel=>all('problems').filter(p=>p.status==='solved'&&(sel==='all'||(sel==='due'?p.next&&p.next<=today():p.topic===sel)));
+function newDeck(sel='all'){
+ const s=solvedIn(sel),q=(sel==='due'?s.sort(byNext):s.map(p=>[Math.random(),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])).map(p=>p.id);
+ deck={sel,mode:sel==='due'?'due':'quick',q,total:q.length,open:false}}
+let catSig='';
+function cats(){
+ const due=solvedIn('due').length,c=[['all','All',solvedIn('all').length],...(due||deck.sel==='due'?[['due','Today’s revision',due]]:[]),...Object.entries(TOPIC).map(([i,n])=>[i,n,solvedIn(i).length]).filter(x=>x[2])];
+ const sig=JSON.stringify(c);if(sig!==catSig){catSig=sig;$('cCats').innerHTML=c.map(([i,n,k])=>`<button data-act="deal" data-sel="${i}">${n} (${k})</button>`).join('')}
+ $('cCats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sel===deck.sel))}
 function card(){V.cards();$('cBox').querySelector('button.main')?.focus({preventScroll:true})}
-for(const i of ['cMode','cTopic'])$(i).addEventListener('change',()=>{newDeck($('cMode').value,$('cTopic').value);V.cards()});
 const A={
  imp({i}){impF=+i;V.probs(route()[1]);document.querySelector(`[data-act=imp][data-i="${i}"]`)?.focus()},
  flip(){deck.open=true;card()},
  skip(){deck.q.push(deck.q.shift());deck.open=false;card()},
  recall({ok}){const x=deck.q.shift();if(!ok)deck.q.push(x);deck.open=false;card()},
  async cgrade(d){const id=d.id;if(await A.grade(d)){deck.q=deck.q.filter(x=>x!==id);deck.open=false;if(route()[0]==='cards')card()}},
- deal({m,t}){newDeck(m,t||(route()[0]==='cards'?$('cTopic').value:''));if(route()[0]==='cards')card();else location.hash='cards'},
+ deal({sel},el){newDeck(sel);if(route()[0]!=='cards'){location.hash='cards';return}
+  V.cards();if(el.closest('#cCats'))el.scrollIntoView({block:'nearest',inline:'nearest'});else $('cBox').querySelector('button.main')?.focus({preventScroll:true})},
  goday({d}){day=d;month=parse(d);location.hash='calendar'},
  backup(){const o={};for(const k of Object.keys(S))for(const {id,...v} of all(k))o[k+'/'+id]=v;
   $('bdHead').textContent='Back up data';$('bdHelp').textContent='Copy this text and keep it in a file. It holds every problem, note, target and message.';$('bText').value=JSON.stringify(o);$('bText').readOnly=true;$('bGo').textContent='Copy';$('bd').showModal()},
@@ -472,7 +478,7 @@ $('bform').addEventListener('submit',async e=>{e.preventDefault();const x=$('bTe
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)A[b.dataset.act](b.dataset,b)});
 
 const opts=GROUPS.map(([g,ts])=>`<optgroup label="${g}">${ts.map(([i,n])=>`<option value="${i}">${n}</option>`).join('')}</optgroup>`).join('');
-$('fTopic').innerHTML=opts;$('tTopic').innerHTML='<option value="">No topic</option>'+opts;$('cTopic').innerHTML='<option value="">All topics</option>'+opts;day=today();clearT();
+$('fTopic').innerHTML=opts;$('tTopic').innerHTML='<option value="">No topic</option>'+opts;day=today();clearT();
 
 /* The hosted site is view-only: it shows data.json from this repo. New problems and notes are pushed there. */
 async function siteDb(){
