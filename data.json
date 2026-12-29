@@ -97,7 +97,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Assuming one of the two choices is always better.",
-  "next": "2027-01-06",
+  "next": "2027-01-07",
   "pattern": "Sort, then choose",
   "platform": "CodeChef",
   "review": "I moved this from Two pointers to Greedy and sorting, because sorting and choosing is the real pattern.",
@@ -181,7 +181,7 @@
   "imp": 2,
   "link": "",
   "mistake": "Assuming every count exists. It jumps from 4 to 6 at 25!.",
-  "next": "2027-01-08",
+  "next": "2027-01-10",
   "pattern": "Counting factors",
   "platform": "Practice",
   "review": "",
@@ -223,7 +223,7 @@
   "imp": 2,
   "link": "https://www.geeksforgeeks.org/problems/rotation4723/1",
   "mistake": "Forgetting that rotation count = index of the minimum.",
-  "next": "2027-01-01",
+  "next": "2027-01-02",
   "pattern": "Rotated sorted array",
   "platform": "GeeksforGeeks",
   "review": "",
@@ -307,7 +307,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/find-pivot-index/",
   "mistake": "Calculating left and right sums separately for every index, which is O(n²).",
-  "next": "2026-12-31",
+  "next": "2027-01-01",
   "pattern": "Left side vs right side",
   "platform": "LeetCode",
   "review": "",
@@ -349,7 +349,7 @@
   "imp": 1,
   "link": "https://www.geeksforgeeks.org/problems/remove-character3815/1",
   "mistake": "Not initialising the array to false.",
-  "next": "2027-01-07",
+  "next": "2027-01-09",
   "pattern": "Letter presence array",
   "platform": "CodeChef",
   "review": "",
@@ -391,7 +391,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Adding k directly to the character without wrapping.",
-  "next": "2027-01-08",
+  "next": "2027-01-09",
   "pattern": "Circular and modulo",
   "platform": "Practice",
   "review": "",
@@ -475,7 +475,7 @@
   "imp": 2,
   "link": "",
   "mistake": "Updating the maximum only at the end. Mixing up substring and subsequence.",
-  "next": "2027-01-02",
+  "next": "2027-01-03",
   "pattern": "Runs and scanning",
   "platform": "Practice",
   "review": "",
@@ -642,7 +642,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Checking the sum instead of whether N is odd.",
-  "next": "2027-01-06",
+  "next": "2027-01-08",
   "pattern": "Parity",
   "platform": "CodeChef",
   "review": "",
@@ -684,7 +684,7 @@
   "imp": 1,
   "link": "https://leetcode.com/problems/check-if-n-and-its-double-exist/",
   "mistake": "Checking only one direction.",
-  "next": "2027-01-11",
+  "next": "2027-01-12",
   "pattern": "Seen set",
   "platform": "LeetCode",
   "review": "",
@@ -720,7 +720,7 @@
   "imp": 2,
   "link": "https://www.geeksforgeeks.org/problems/find-nth-root-of-m5843/1",
   "mistake": "Linear search times out. pow() is risky for large values.",
-  "next": "2027-01-11",
+  "next": "2027-01-13",
   "pattern": "Search on the answer",
   "platform": "GeeksforGeeks",
   "review": "Your notes warn against pow(), but the code still uses it. pow() returns a double, so comparing it with == is fragile. Write your own multiply loop with long long that stops as soon as the product passes m.",
@@ -888,7 +888,7 @@
   "imp": 1,
   "link": "https://www.geeksforgeeks.org/problems/count-rotations-divisible-by-43523/1",
   "mistake": "Forgetting the pair made of the last and first digits. Forgetting - '0'.",
-  "next": "2027-01-09",
+  "next": "2027-01-11",
   "pattern": "Circular and modulo",
   "platform": "CodeChef",
   "review": "",
@@ -966,7 +966,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
   "mistake": "Writing l = mid + 1 instead of l = mid + 2. Using l <= r instead of l < r.",
-  "next": "2027-01-10",
+  "next": "2027-01-11",
   "pattern": "Neighbours give the direction",
   "platform": "LeetCode",
   "review": "",
@@ -1009,7 +1009,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Checking minimum == K instead of minimum <= K.",
-  "next": "2027-01-10",
+  "next": "2027-01-12",
   "pattern": "Runs and scanning",
   "platform": "CodeChef",
   "review": "",
@@ -1052,7 +1052,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/summary-ranges/",
   "mistake": "Ignoring integer overflow when comparing neighbours.",
-  "next": "2027-01-03",
+  "next": "2027-01-04",
   "pattern": "Group consecutive values",
   "platform": "LeetCode",
   "review": "Your final code is right, but one note isn't. nums[i+1] - nums[i] can overflow int, for example INT_MAX - INT_MIN. nums[i+1] == nums[i] + 1 is safe here because the array is sorted with no duplicates, so nums[i] is never INT_MAX when there is a next element.",
@@ -1168,7 +1168,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/factorial-trailing-zeroes/",
   "mistake": "Using int when N can be 10^15. Counting only multiples of 5.",
-  "next": "2027-01-04",
+  "next": "2027-01-05",
   "pattern": "Counting factors",
   "platform": "Practice",
   "review": "",
@@ -1254,7 +1254,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Reading past the array. Use min(K + 1, N).",
-  "next": "2027-01-09",
+  "next": "2027-01-10",
   "pattern": "Sort, then choose",
   "platform": "CodeChef",
   "review": "I moved this from Prefix sum to Greedy and sorting. Also check the limits: if the values can be large, sum should be long long.",
@@ -1294,7 +1294,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Using cin >> s. Forgetting cin.ignore() before the first getline.",
-  "next": "2027-01-12",
+  "next": "2027-01-13",
   "pattern": "Runs and scanning",
   "platform": "Practice",
   "review": "",
@@ -1369,13 +1369,358 @@
   "when": "- Order doesn't matter, so you may sort\n- Maximize or minimize with a simple repeated choice\n- Pair, assign or schedule things"
  },
  "topics/hashing": {
-  "complexity": "Average O(1) per operation, worst case O(n). Space O(n).",
-  "logic": "Seen set: check first, then insert.\n\nComplement: for each x, look for target - x among earlier elements.\n\nGrouping: give equal items the same key, such as a word's sorted letters.",
-  "mistakes": "- Inserting before checking, so an element matches itself.\n- Reading map[key] creates the key. Use count() or find() to test.\n- set and map are O(log n). unordered_ versions are O(1) on average.",
   "summary": "Trade memory for speed: remember what you have seen, so the next lookup takes O(1) on average.",
-  "syntax": "unordered_set<int> seen;\nseen.insert(5);\nbool has = seen.count(5);                    // 1 or 0\nunordered_map<int, int> freq;\nfreq[7]++;                                   // creates the key with 0 first\nauto it = freq.find(7);\nif (it != freq.end()) cout << it->first << \" \" << it->second;\nfor (auto& kv : freq) cout << kv.first << \" \" << kv.second;\nmap<int, int> ordered;                       // sorted keys, O(log n)",
-  "template": "// group words that are anagrams of each other\nvector<vector<string>> groupAnagrams(const vector<string>& words) {\n    unordered_map<string, vector<string>> groups;\n    for (const string& w : words) {\n        string key = w;\n        sort(key.begin(), key.end());\n        groups[key].push_back(w);\n    }\n    vector<vector<string>> out;\n    for (auto& g : groups) out.push_back(g.second);\n    return out;\n}",
-  "when": "- Have I seen this before?\n- Pair with a given sum\n- Count frequencies\n- Group items by a shared key"
+  "sections": [
+   {
+    "h": "1. What is a map?",
+    "blocks": [
+     {
+      "list": [
+       "A map stores **key-value pairs**.",
+       "Keys are unique. Values can repeat.",
+       "Examples: score → rank, number → frequency, name → marks."
+      ]
+     },
+     {
+      "table": {
+       "head": [
+        "Type",
+        "Order of keys"
+       ],
+       "rows": [
+        [
+         "map",
+         "Sorted by default (ascending)"
+        ],
+        [
+         "unordered_map",
+         "Uses hashing, with no guaranteed iteration order"
+        ]
+       ]
+      }
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "2. Map syntax",
+    "blocks": [
+     {
+      "code": "#include <map>\n#include <unordered_map>\n#include <string>\nusing namespace std;\n\nmap<int, int> mp;\nunordered_map<int, int> ump;\nmap<int, int, greater<int>> desc;\nmap<string, int> marks;\nunordered_map<int, string> ranks;",
+      "name": "Declare"
+     },
+     {
+      "list": [
+       "For `greater<int>`, include `<functional>` as needed.",
+       "Use `map` when sorted keys are required.",
+       "Use `unordered_map` for fast average lookup."
+      ]
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "3. Important methods",
+    "blocks": [
+     {
+      "sub": "Insert and update"
+     },
+     {
+      "table": {
+       "head": [
+        "Method",
+        "What it does"
+       ],
+       "rows": [
+        [
+         "mp[5] = 10",
+         "Insert or update"
+        ],
+        [
+         "mp.insert({2, 20})",
+         "Insert if the key is absent"
+        ],
+        [
+         "mp.emplace(3, 30)",
+         "Construct and insert"
+        ],
+        [
+         "mp.insert_or_assign(5, 50)",
+         "C++17: insert or update"
+        ],
+        [
+         "mp[5]++",
+         "Increment the value"
+        ]
+       ]
+      }
+     },
+     {
+      "sub": "Find and check"
+     },
+     {
+      "table": {
+       "head": [
+        "Method",
+        "What it does"
+       ],
+       "rows": [
+        [
+         "mp.at(5)",
+         "Access. Throws if absent"
+        ],
+        [
+         "mp.find(5)",
+         "Iterator, or mp.end()"
+        ],
+        [
+         "mp.count(5)",
+         "0 or 1"
+        ],
+        [
+         "mp.contains(5)",
+         "C++20: true or false"
+        ]
+       ]
+      }
+     },
+     {
+      "sub": "Remove, size and iterators"
+     },
+     {
+      "table": {
+       "head": [
+        "Method",
+        "What it does"
+       ],
+       "rows": [
+        [
+         "mp.erase(5)",
+         "Remove by key"
+        ],
+        [
+         "mp.clear()",
+         "Remove all entries"
+        ],
+        [
+         "mp.size()",
+         "Number of key-value pairs"
+        ],
+        [
+         "mp.empty()",
+         "Check if empty"
+        ],
+        [
+         "mp.begin()",
+         "First iterator"
+        ],
+        [
+         "mp.end()",
+         "Past-the-end iterator"
+        ]
+       ]
+      }
+     },
+     {
+      "note": "`insert()` and `emplace()` do not overwrite an existing key. `operator[]` inserts a default value if the key does not exist (0 for int, empty string for string). Use `find()`, `count()` or `contains()` to check existence without inserting."
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "4. Traverse a map",
+    "blocks": [
+     {
+      "code": "for(auto p : mp){\n    cout << p.first << \" \" << p.second << \"\\n\";\n}\n// p.first = key; p.second = value",
+      "name": "With a pair"
+     },
+     {
+      "code": "for(auto &[key, val] : mp){\n    cout << key << \" \" << val << \"\\n\";\n}",
+      "name": "C++17 structured binding"
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "5. Frequency counting",
+    "blocks": [
+     {
+      "code": "vector<int> a = {4, 2, 4, 1, 2, 4};\nunordered_map<int,int> freq;\nfor(int x : a){\n    freq[x]++;\n}\n// freq[4] = 3, freq[2] = 2, freq[1] = 1"
+     },
+     {
+      "t": "Use `map<int,int>` instead if the frequency pairs must be printed in sorted key order."
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "6. Check a key and store a value",
+    "blocks": [
+     {
+      "code": "if(mp.find(5) != mp.end()){\n    cout << mp[5];\n}",
+      "name": "Check a key"
+     },
+     {
+      "code": "unordered_map<int,string> rank;\nrank[10] = \"Gold Medal\";\nrank[9] = \"Silver Medal\";\ncout << rank[10];  // Gold Medal",
+      "name": "Store a value"
+     },
+     {
+      "t": "Used in Relative Ranks: score → rank."
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "7. Ordered map special operations",
+    "blocks": [
+     {
+      "code": "auto it = mp.lower_bound(5); // first key >= 5\nauto jt = mp.upper_bound(5); // first key > 5\nif(it != mp.end()){\n    cout << it->first << \" \" << it->second;\n}"
+     },
+     {
+      "list": [
+       "`lower_bound` and `upper_bound` are available on the ordered `map`, not on `unordered_map`.",
+       "Check `end()` before dereferencing.",
+       "These meanings are for the default ascending comparator."
+      ]
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "8. Map complexity",
+    "blocks": [
+     {
+      "table": {
+       "head": [
+        "Operation",
+        "map",
+        "unordered_map"
+       ],
+       "rows": [
+        [
+         "Insert or update",
+         "O(log n)",
+         "O(1) average"
+        ],
+        [
+         "Find or count",
+         "O(log n)",
+         "O(1) average"
+        ],
+        [
+         "Erase by key",
+         "O(log n)",
+         "O(1) average"
+        ],
+        [
+         "Bounds",
+         "O(log n)",
+         "Not supported"
+        ],
+        [
+         "Traverse",
+         "O(n)",
+         "O(n)"
+        ],
+        [
+         "Space",
+         "O(n)",
+         "O(n)"
+        ]
+       ]
+      }
+     },
+     {
+      "list": [
+       "`unordered_map` operations may take O(n) in the worst case due to collisions.",
+       "`size()` and `empty()` are O(1). `clear()` is O(n)."
+      ]
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "9. Key takeaway",
+    "blocks": [
+     {
+      "list": [
+       "Frequency counting, value lookup, and linking values with ranks or indexes → **maps**.",
+       "Use `unordered_map` for average fast lookup. Use `map` for sorted traversal and bounds.",
+       "Avoid accidentally inserting missing keys with `mp[key]`."
+      ]
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
+    "h": "When to use hashing",
+    "blocks": [
+     {
+      "list": [
+       "Have I seen this before?",
+       "Pair with a given sum",
+       "Count frequencies",
+       "Group items by a shared key"
+      ]
+     }
+    ],
+    "g": "More for revision"
+   },
+   {
+    "h": "Three ways to use it",
+    "blocks": [
+     {
+      "list": [
+       "Seen set: check first, then insert.",
+       "Complement: for each x, look for target - x among earlier elements.",
+       "Grouping: give equal items the same key, such as a word's sorted letters."
+      ]
+     }
+    ],
+    "g": "More for revision"
+   },
+   {
+    "h": "Sets and maps together",
+    "blocks": [
+     {
+      "code": "unordered_set<int> seen;\nseen.insert(5);\nbool has = seen.count(5);                    // 1 or 0\nunordered_map<int, int> freq;\nfreq[7]++;                                   // creates the key with 0 first\nauto it = freq.find(7);\nif (it != freq.end()) cout << it->first << \" \" << it->second;\nfor (auto& kv : freq) cout << kv.first << \" \" << kv.second;\nmap<int, int> ordered;                       // sorted keys, O(log n)",
+      "name": "Syntax"
+     }
+    ],
+    "g": "More for revision"
+   },
+   {
+    "h": "Template: group anagrams",
+    "blocks": [
+     {
+      "code": "// group words that are anagrams of each other\nvector<vector<string>> groupAnagrams(const vector<string>& words) {\n    unordered_map<string, vector<string>> groups;\n    for (const string& w : words) {\n        string key = w;\n        sort(key.begin(), key.end());\n        groups[key].push_back(w);\n    }\n    vector<vector<string>> out;\n    for (auto& g : groups) out.push_back(g.second);\n    return out;\n}"
+     }
+    ],
+    "g": "More for revision"
+   },
+   {
+    "h": "Complexity in short",
+    "blocks": [
+     {
+      "t": "Average O(1) per operation, worst case O(n). Space O(n)."
+     }
+    ],
+    "g": "More for revision"
+   },
+   {
+    "h": "Common mistakes",
+    "blocks": [
+     {
+      "list": [
+       "Inserting before checking, so an element matches itself.",
+       "Reading map[key] creates the key. Use count() or find() to test.",
+       "set and map are O(log n). unordered_ versions are O(1) on average."
+      ]
+     }
+    ],
+    "g": "More for revision"
+   }
+  ]
  },
  "topics/heap": {
   "summary": "A heap keeps the best element on top, so you can take the largest or smallest again and again without sorting everything.",
@@ -3000,7 +3345,7 @@
    }
   ],
   "step": 0,
-  "next": "2027-01-05",
+  "next": "2027-01-06",
   "created": 1798482684414,
   "review": "Both approaches are correct. They matched the standard library's is_heap on 20,000 random arrays, plus all your edge cases.\n\nLead with approach 2 in an interview: one loop, one comparison, and no right-child check, so there is less to get wrong.\n\nYour mistakes list is the best part. Mistakes 1, 3 and 4 are the same ones people make when writing heapify, so reread it before you code that.\n\nFollow-up to prepare: if the array is not a max heap, how do you turn it into one in O(n), and why is it not O(n log n)?",
   "sections": [
@@ -3326,6 +3671,714 @@
        "**Parent traversal:** i < n/2. First leaf n/2, last parent n/2 - 1.",
        "**Child traversal:** start at i = 1 and compare with (i-1)/2.",
        "Prefer child-to-parent for simple validation. The parent approach is useful for understanding bounds and heap structure."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "problems/last-stone-weight": {
+  "topic": "heap",
+  "status": "solved",
+  "solvedOn": "2026-12-29",
+  "stuck": "",
+  "history": [
+   {
+    "d": "2026-12-29",
+    "r": "help"
+   }
+  ],
+  "step": 0,
+  "next": "2026-12-31",
+  "created": 1798542461258,
+  "title": "Last Stone Weight",
+  "platform": "LeetCode",
+  "link": "https://leetcode.com/problems/last-stone-weight/",
+  "also": [
+   "greedy"
+  ],
+  "pattern": "Greedy with a heap",
+  "diff": "Easy",
+  "trigger": "Repeatedly choose the two heaviest elements, remove them, and insert their difference if nonzero.",
+  "idea": "Build a max heap from all stones. While it has more than one stone, pop the largest x and the second largest y. If they are equal, both disappear. Otherwise push x - y. At the end return 0 if the heap is empty, else top().",
+  "mistake": "Loop while size > 1, not while not empty. Read top() before pop(). Compute x - y, not y - x. Don't push 0. Check empty() before the final top().",
+  "edge": "One stone. Two equal stones give 0. All equal with an odd count leaves one stone.",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "code": "class Solution {\npublic:\n    int lastStoneWeight(vector<int>& stones) {\n        priority_queue<int>pq(stones.begin(),stones.end());\n        while(pq.size() > 1){\n            int x = pq.top();\n            pq.pop();\n            if(x==pq.top()){\n                pq.pop();\n            }\n            else{\n                int y = pq.top();\n                pq.pop();\n                pq.push(x-y);\n            }\n        }\n        if(pq.empty()){\n            return 0;\n        }\n        else{\n            return pq.top();\n        }\n    }\n};",
+  "links": [
+   {
+    "s": "LeetCode",
+    "t": "1046. Last Stone Weight",
+    "u": "https://leetcode.com/problems/last-stone-weight/",
+    "same": true
+   }
+  ],
+  "imp": 3,
+  "why": "The simplest example of a common heap pattern: take the best items, combine them, and put the result back.",
+  "review": "Correct. It matched a sort-every-round brute force on 20,000 random arrays, plus all your edge cases.\n\nComparing x with the new top() before the second pop is neat, and checking empty() at the end avoids a crash.\n\nYou can make it shorter: pop both x and y, then push x - y only if x != y. It does the same thing with one less branch to explain.\n\nFollow-up to prepare: Last Stone Weight II lets you smash any two stones. Why does this greedy approach stop working there?",
+  "sections": [
+   {
+    "h": "Problem statement",
+    "blocks": [
+     {
+      "t": "Given an array of stone weights, repeatedly remove the two largest stones. If their weights match, discard both. Otherwise, insert their positive difference. Return the weight remaining, or 0 if none remain."
+     },
+     {
+      "t": "**Constraints:** 1 ≤ stones.size() ≤ 30 and 1 ≤ stones[i] ≤ 1000."
+     }
+    ]
+   },
+   {
+    "h": "1. Important observation",
+    "blocks": [
+     {
+      "list": [
+       "We need the two largest elements repeatedly, even after inserting a new weight.",
+       "A max heap gives the largest element through `top()` in O(1), and allows insertion and removal in O(log n).",
+       "There is no need to sort the entire array after every round.",
+       "In C++, `priority_queue<int>` is a max heap by default."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "2. Core idea",
+    "blocks": [
+     {
+      "code": "priority_queue<int>pq(stones.begin(),stones.end());",
+      "name": "Build a max heap from the entire array"
+     },
+     {
+      "t": "While the heap has more than one stone:"
+     },
+     {
+      "steps": [
+       "Store the largest weight in x and pop it.",
+       "If x equals the new top, pop the second stone too. Both disappear.",
+       "Otherwise store the second largest weight in y, pop it, and push x-y.",
+       "Repeat until the heap contains zero or one stone."
+      ]
+     },
+     {
+      "t": "If `pq.empty()`, return 0. Otherwise return `pq.top()`."
+     }
+    ]
+   },
+   {
+    "h": "3. C++ code",
+    "blocks": [
+     {
+      "code": "class Solution {\npublic:\n    int lastStoneWeight(vector<int>& stones) {\n        priority_queue<int>pq(stones.begin(),stones.end());\n        while(pq.size() > 1){\n            int x = pq.top();\n            pq.pop();\n            if(x==pq.top()){\n                pq.pop();\n            }\n            else{\n                int y = pq.top();\n                pq.pop();\n                pq.push(x-y);\n            }\n        }\n        if(pq.empty()){\n            return 0;\n        }\n        else{\n            return pq.top();\n        }\n    }\n};"
+     }
+    ]
+   },
+   {
+    "h": "4. Dry run",
+    "blocks": [
+     {
+      "t": "Input: stones = [2, 7, 4, 1, 8, 1]"
+     },
+     {
+      "t": "The initial max heap contains [8, 7, 4, 2, 1, 1]. Values are shown in descending order for clarity. The internal heap is not necessarily sorted."
+     },
+     {
+      "table": {
+       "head": [
+        "Round",
+        "x",
+        "y",
+        "Action",
+        "Remaining weights"
+       ],
+       "rows": [
+        [
+         "1",
+         "8",
+         "7",
+         "Push 1",
+         "[4, 2, 1, 1, 1]"
+        ],
+        [
+         "2",
+         "4",
+         "2",
+         "Push 2",
+         "[2, 1, 1, 1]"
+        ],
+        [
+         "3",
+         "2",
+         "1",
+         "Push 1",
+         "[1, 1, 1]"
+        ],
+        [
+         "4",
+         "1",
+         "1",
+         "Destroy both",
+         "[1]"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Now pq.size() == 1. The loop stops and `pq.top()` returns 1. Output: **1**."
+     }
+    ]
+   },
+   {
+    "h": "5. Understanding the pattern",
+    "blocks": [
+     {
+      "list": [
+       "After popping x, the new `pq.top()` is the second-largest weight y.",
+       "Since x ≥ y, x-y is always nonnegative.",
+       "When x == y, both stones are removed and no zero is inserted.",
+       "The max heap always represents the weights still present after the completed rounds.",
+       "Each round reduces its size by at least one, so the process ends after at most n-1 rounds."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "6. Edge cases",
+    "blocks": [
+     {
+      "table": {
+       "head": [
+        "Stones",
+        "Answer",
+        "Reason"
+       ],
+       "rows": [
+        [
+         "[1]",
+         "1",
+         "One stone"
+        ],
+        [
+         "[5, 5]",
+         "0",
+         "Equal weights disappear"
+        ],
+        [
+         "[9, 4]",
+         "5",
+         "Difference remains"
+        ],
+        [
+         "[2, 2, 2]",
+         "2",
+         "One equal pair disappears"
+        ],
+        [
+         "[1, 1, 1, 1]",
+         "0",
+         "All stones disappear"
+        ],
+        [
+         "[2, 7, 4, 1, 8, 1]",
+         "1",
+         "Multiple rounds"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "h": "7. Common mistakes",
+    "blocks": [
+     {
+      "list": [
+       "Use `while(pq.size() > 1)`, not `while(!pq.empty())`, because each round needs two stones.",
+       "Read `top()` before `pop()`. `pop()` does not return an element.",
+       "Calculate x-y, where x is the largest and y is the second largest. Do not reverse the subtraction.",
+       "If the weights are equal, discard both. Do not push 0 back into the heap.",
+       "Check `pq.empty()` before the final `pq.top()` to avoid accessing an empty heap."
+      ]
+     },
+     {
+      "t": "These are revision pitfalls, not errors in the submitted solution."
+     }
+    ]
+   },
+   {
+    "h": "8. Complexity",
+    "blocks": [
+     {
+      "table": {
+       "head": [
+        "Part",
+        "Cost"
+       ],
+       "rows": [
+        [
+         "Build the heap",
+         "O(n)"
+        ],
+        [
+         "At most n-1 rounds, each with two pops and at most one push",
+         "O(log n) per operation"
+        ],
+        [
+         "Total time (worst case)",
+         "O(n log n)"
+        ],
+        [
+         "Auxiliary space",
+         "O(n), the priority queue stores up to n elements"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "h": "9. Key takeaway",
+    "blocks": [
+     {
+      "list": [
+       "When a problem repeatedly needs the **largest two** elements and inserts a new value, think of a **max heap**.",
+       "Use `priority_queue<int>` in C++ and maintain the heap after every operation."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "problems/min-cost-to-connect-ropes": {
+  "topic": "heap",
+  "status": "solved",
+  "solvedOn": "2026-12-29",
+  "stuck": "",
+  "history": [
+   {
+    "d": "2026-12-29",
+    "r": "help"
+   }
+  ],
+  "step": 0,
+  "next": "2027-01-08",
+  "created": 1798542461259,
+  "title": "Min Cost to Connect Ropes",
+  "platform": "GeeksforGeeks",
+  "link": "https://www.geeksforgeeks.org/problems/minimum-cost-of-ropes-1587115620/1",
+  "also": [
+   "greedy"
+  ],
+  "pattern": "Greedy with a heap",
+  "diff": "Medium",
+  "trigger": "Minimize total cost when each merge costs the sum of two elements.",
+  "idea": "Build a min heap. While its size is greater than 1, pop the two smallest lengths x and y, add x + y to cost, and push x + y back.",
+  "mistake": "Use a min heap, not a max heap. Add every merge to cost, and push the merged length back. Stop when one rope remains. The cost can overflow int.",
+  "edge": "One rope costs 0. Two ropes cost their sum. Large inputs overflow a 32-bit int.",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "code": "class Solution {\npublic:\n    int minCost(vector<int>& arr) {\n        priority_queue<int,vector<int>, greater<int>>minpq(arr.begin(),arr.end());\n        int cost=0;\n        while(minpq.size()>1){\n            int x = minpq.top();\n            minpq.pop();\n            int y = minpq.top();\n            minpq.pop();\n            cost+=(x+y);\n            minpq.push(x+y);\n        }\n        return cost;\n    }\n};",
+  "links": [
+   {
+    "s": "GeeksforGeeks",
+    "t": "Min Cost to Connect Ropes",
+    "u": "https://www.geeksforgeeks.org/problems/minimum-cost-of-ropes-1587115620/1",
+    "same": true
+   },
+   {
+    "s": "LeetCode",
+    "t": "1167. Minimum Cost to Connect Sticks (Premium)",
+    "u": "https://leetcode.com/problems/minimum-cost-to-connect-sticks/",
+    "same": true
+   }
+  ],
+  "imp": 3,
+  "why": "A classic greedy heap question. It is the same idea as Huffman coding, and interviewers like to ask why the greedy choice is right.",
+  "review": "The logic is correct. It matched trying every merge order on 1,500 small arrays, plus all your examples.\n\nYour overflow note is right, and it matters: with 100,000 ropes of length 10,000, the total is 16,689,280,000, but int stops at about 2.1 billion. In an interview, use long long for cost and for the heap, and say why.\n\nFollow-up to prepare: why is merging the two smallest first always best? Hint: the ropes merged first are counted the most times.",
+  "sections": [
+   {
+    "h": "Problem statement",
+    "blocks": [
+     {
+      "t": "Connect all ropes into one. Each connection costs the sum of the two rope lengths. Return the minimum total cost."
+     }
+    ]
+   },
+   {
+    "h": "1. Important observation",
+    "blocks": [
+     {
+      "list": [
+       "Merged ropes can be used again, so smaller lengths should be merged first.",
+       "A min heap gives the two smallest ropes efficiently."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "2. Core idea",
+    "blocks": [
+     {
+      "steps": [
+       "Build a min heap.",
+       "While its size is greater than 1, pop the two smallest lengths x and y.",
+       "Add x+y to cost.",
+       "Push x+y back into the heap."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "3. C++ code",
+    "blocks": [
+     {
+      "code": "class Solution {\npublic:\n    int minCost(vector<int>& arr) {\n        priority_queue<int,vector<int>, greater<int>>minpq(arr.begin(),arr.end());\n        int cost=0;\n        while(minpq.size()>1){\n            int x = minpq.top();\n            minpq.pop();\n            int y = minpq.top();\n            minpq.pop();\n            cost+=(x+y);\n            minpq.push(x+y);\n        }\n        return cost;\n    }\n};"
+     }
+    ]
+   },
+   {
+    "h": "4. Dry run",
+    "blocks": [
+     {
+      "t": "Input: [4, 3, 2, 6]"
+     },
+     {
+      "table": {
+       "head": [
+        "Merge",
+        "Remaining",
+        "Total cost"
+       ],
+       "rows": [
+        [
+         "2+3 = 5",
+         "[4, 5, 6]",
+         "5"
+        ],
+        [
+         "4+5 = 9",
+         "[6, 9]",
+         "14"
+        ],
+        [
+         "6+9 = 15",
+         "[15]",
+         "29"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Output: **29**"
+     }
+    ]
+   },
+   {
+    "h": "5. Understanding the pattern",
+    "blocks": [
+     {
+      "t": "**Greedy:** repeatedly combining the two smallest ropes minimizes their repeated contribution to the total cost. There are exactly n-1 merges."
+     }
+    ]
+   },
+   {
+    "h": "6. Edge cases",
+    "blocks": [
+     {
+      "table": {
+       "head": [
+        "Ropes",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "[10]",
+         "0 (no merge)"
+        ],
+        [
+         "[2, 3]",
+         "5"
+        ],
+        [
+         "[4, 2, 7, 6, 9]",
+         "62"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "h": "7. Common mistakes",
+    "blocks": [
+     {
+      "list": [
+       "Use a min heap, not a max heap.",
+       "Add every merge to cost, and push the merged length back.",
+       "Stop when only one rope remains."
+      ]
+     },
+     {
+      "note": "**Overflow:** use `long long` for cumulative costs if the platform's bounds and return type require it. A 32-bit int is not sufficient for all stated inputs. The original submitted code is kept above. Checked: 100,000 ropes of length 10,000 cost 16,689,280,000."
+     }
+    ]
+   },
+   {
+    "h": "8. Complexity",
+    "blocks": [
+     {
+      "table": {
+       "head": [
+        "Part",
+        "Cost"
+       ],
+       "rows": [
+        [
+         "Heap construction",
+         "O(n)"
+        ],
+        [
+         "n-1 merges",
+         "O(log n) each"
+        ],
+        [
+         "Total time",
+         "O(n log n)"
+        ],
+        [
+         "Auxiliary space",
+         "O(n)"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "h": "9. Key takeaway",
+    "blocks": [
+     {
+      "t": "**Minimum total merge cost → min heap + greedy.**"
+     }
+    ]
+   }
+  ]
+ },
+ "problems/relative-ranks": {
+  "topic": "heap",
+  "status": "solved",
+  "solvedOn": "2026-12-29",
+  "stuck": "",
+  "history": [
+   {
+    "d": "2026-12-29",
+    "r": "help"
+   }
+  ],
+  "step": 0,
+  "next": "2027-01-06",
+  "created": 1798542461260,
+  "title": "Relative Ranks",
+  "platform": "LeetCode",
+  "link": "https://leetcode.com/problems/relative-ranks/",
+  "also": [
+   "hashing",
+   "arrays"
+  ],
+  "pattern": "Rank with a heap and a map",
+  "diff": "Easy",
+  "trigger": "Rank elements by descending value, but return the results in original order.",
+  "idea": "Build a max heap and pop scores from highest to lowest, with i = 1 to n as the rank. Store score to medal or rank in a map. Then fill ans[i] = mp[score[i]] to restore the original order.",
+  "mistake": "Off by one: the loop started at i = 0 but checked i == 1 for Gold, so every rank shifted and the highest score got \"0\". Fixed with i from 1 to n and to_string(i).",
+  "edge": "One athlete gets Gold. Two athletes: only Gold and Silver. Exactly three: only medals. Unsorted input must keep its order.",
+  "time": "O(n log n)",
+  "space": "O(n)",
+  "code": "class Solution {\npublic:\n    vector<string> findRelativeRanks(vector<int>& score) {\n        priority_queue<int>pq(score.begin(),score.end());\n        int n = score.size();\n        vector<string>ans(n);\n        unordered_map<int,string>mp;\n        for(int i=1;i<=n;i++){\n            int val= pq.top();\n            pq.pop();\n            if(i==1) mp[val] = \"Gold Medal\";\n            else if(i==2) mp[val] = \"Silver Medal\";\n            else if(i==3) mp[val] = \"Bronze Medal\";\n            else{\n                mp[val] = to_string(i);\n            }\n        }\n        for(int i=0;i<n;i++){\n            ans[i] = mp[score[i]];\n        }\n        return ans;\n    }\n};",
+  "links": [
+   {
+    "s": "LeetCode",
+    "t": "506. Relative Ranks",
+    "u": "https://leetcode.com/problems/relative-ranks/",
+    "same": true
+   }
+  ],
+  "imp": 2,
+  "why": "Tests whether you can process values in sorted order and still return answers in the original order.",
+  "review": "Correct. It matched a brute force on 20,000 random arrays, plus your edge cases. You also found and explained your own off-by-one bug, which is exactly how to use a mistakes section.\n\nA simpler version: push pairs {score, index} into the heap, then write ans[index] directly. You no longer need the map, and it still gives every athlete an answer if scores repeat.\n\nFollow-up to prepare: if two athletes could tie, what rank should each get, and what would you change?",
+  "sections": [
+   {
+    "h": "Problem statement",
+    "blocks": [
+     {
+      "t": "Assign medals to the three highest unique scores and numeric ranks to the others. Return each athlete's rank in their original order."
+     }
+    ]
+   },
+   {
+    "h": "1. Important observation",
+    "blocks": [
+     {
+      "list": [
+       "A max heap returns the largest score first.",
+       "Since scores are unique, a hash map can store each score's rank and recover the original order."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "2. Core idea",
+    "blocks": [
+     {
+      "steps": [
+       "Build a max heap and pop scores from highest to lowest.",
+       "Use i = 1 through n as the actual rank.",
+       "Store score → medal or numeric rank in `mp`.",
+       "Iterate over the original scores and fill `ans[i] = mp[score[i]]`."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "3. C++ code",
+    "blocks": [
+     {
+      "code": "class Solution {\npublic:\n    vector<string> findRelativeRanks(vector<int>& score) {\n        priority_queue<int>pq(score.begin(),score.end());\n        int n = score.size();\n        vector<string>ans(n);\n        unordered_map<int,string>mp;\n        for(int i=1;i<=n;i++){\n            int val= pq.top();\n            pq.pop();\n            if(i==1) mp[val] = \"Gold Medal\";\n            else if(i==2) mp[val] = \"Silver Medal\";\n            else if(i==3) mp[val] = \"Bronze Medal\";\n            else{\n                mp[val] = to_string(i);\n            }\n        }\n        for(int i=0;i<n;i++){\n            ans[i] = mp[score[i]];\n        }\n        return ans;\n    }\n};"
+     }
+    ]
+   },
+   {
+    "h": "4. Dry run",
+    "blocks": [
+     {
+      "sub": "Example 1: score = [5, 4, 3, 2, 1]"
+     },
+     {
+      "img": "img/relative-ranks-1.png",
+      "w": 800,
+      "h": 485,
+      "alt": "Max heap of 5, 4, 3, 2, 1. Popping gives 5 Gold, 4 Silver, 3 Bronze, 2 rank 4, 1 rank 5. The input is already in that order.",
+      "cap": "Example 1: build the heap, pop to assign ranks, then return them in input order."
+     },
+     {
+      "t": "Output: [\"Gold Medal\", \"Silver Medal\", \"Bronze Medal\", \"4\", \"5\"]"
+     },
+     {
+      "sub": "Example 2: score = [10, 3, 8, 9, 4]"
+     },
+     {
+      "img": "img/relative-ranks-2.png",
+      "w": 800,
+      "h": 485,
+      "alt": "Max heap of 10, 9, 8, 3, 4. Popping gives 10 Gold, 9 Silver, 8 Bronze, 4 rank 4, 3 rank 5. In input order: 10 Gold, 3 rank 5, 8 Bronze, 9 Silver, 4 rank 4.",
+      "cap": "Example 2: the input is unsorted, so the map restores the original order."
+     },
+     {
+      "t": "Output: [\"Gold Medal\", \"5\", \"Bronze Medal\", \"Silver Medal\", \"4\"]"
+     }
+    ]
+   },
+   {
+    "h": "5. Understanding the pattern",
+    "blocks": [
+     {
+      "list": [
+       "The heap determines rank order: 10, 9, 8, 4, 3.",
+       "The map remembers each rank, and the final loop restores input order.",
+       "The priority queue is empty after all n pops."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "6. Edge cases",
+    "blocks": [
+     {
+      "table": {
+       "head": [
+        "Scores",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "[1]",
+         "[\"Gold Medal\"]"
+        ],
+        [
+         "[2, 10]",
+         "[\"Silver Medal\", \"Gold Medal\"]"
+        ],
+        [
+         "Exactly three scores",
+         "Only medals"
+        ],
+        [
+         "Unsorted input",
+         "Restore the original order"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "h": "7. Common mistake: off by one",
+    "blocks": [
+     {
+      "t": "My earlier loop started at i=0 but checked i==1 for Gold, shifting every rank and assigning \"0\" to the highest score."
+     },
+     {
+      "list": [
+       "**Fixed by** using `for(int i=1;i<=n;i++)` and `to_string(i)`.",
+       "**With a zero-based loop,** use i==0,1,2 for medals and `to_string(i+1)` for other ranks."
+      ]
+     }
+    ]
+   },
+   {
+    "h": "8. Complexity",
+    "blocks": [
+     {
+      "table": {
+       "head": [
+        "Part",
+        "Cost"
+       ],
+       "rows": [
+        [
+         "Heap construction",
+         "O(n)"
+        ],
+        [
+         "n pops",
+         "O(log n) each"
+        ],
+        [
+         "Map operations",
+         "O(1) average"
+        ],
+        [
+         "Total time (expected)",
+         "O(n log n)"
+        ],
+        [
+         "Auxiliary space",
+         "O(n) for heap and hash-map entries, excluding returned output"
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Numeric strings add O(n log n) characters in the general case."
+     }
+    ]
+   },
+   {
+    "h": "9. Key takeaway",
+    "blocks": [
+     {
+      "list": [
+       "Ranking in descending order → **max heap**.",
+       "Preserve original positions → **map** each unique value to its rank."
       ]
      }
     ]
