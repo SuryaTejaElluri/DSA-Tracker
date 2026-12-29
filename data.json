@@ -12,7 +12,7 @@
   "imp": 1,
   "link": "https://leetcode.com/problems/array-partition/",
   "mistake": "Pairing the smallest with the largest wastes the large values.",
-  "next": "2027-01-06",
+  "next": "2027-01-07",
   "pattern": "Sort, then choose",
   "platform": "LeetCode",
   "review": "",
@@ -55,7 +55,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
   "mistake": "Trying all pairs is O(n²).",
-  "next": "2026-12-30",
+  "next": "2026-12-31",
   "pattern": "Track the best so far",
   "platform": "LeetCode",
   "review": "",
@@ -97,7 +97,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Assuming one of the two choices is always better.",
-  "next": "2027-01-07",
+  "next": "2027-01-08",
   "pattern": "Sort, then choose",
   "platform": "CodeChef",
   "review": "I moved this from Two pointers to Greedy and sorting, because sorting and choosing is the real pattern.",
@@ -181,7 +181,7 @@
   "imp": 2,
   "link": "",
   "mistake": "Assuming every count exists. It jumps from 4 to 6 at 25!.",
-  "next": "2027-01-10",
+  "next": "2027-01-11",
   "pattern": "Counting factors",
   "platform": "Practice",
   "review": "",
@@ -223,7 +223,7 @@
   "imp": 2,
   "link": "https://www.geeksforgeeks.org/problems/rotation4723/1",
   "mistake": "Forgetting that rotation count = index of the minimum.",
-  "next": "2027-01-02",
+  "next": "2027-01-03",
   "pattern": "Rotated sorted array",
   "platform": "GeeksforGeeks",
   "review": "",
@@ -265,7 +265,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/find-peak-element/",
   "mistake": "Comparing both neighbours separately, which makes the code complicated.",
-  "next": "2027-01-01",
+  "next": "2027-01-02",
   "pattern": "Neighbours give the direction",
   "platform": "LeetCode",
   "review": "",
@@ -307,7 +307,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/find-pivot-index/",
   "mistake": "Calculating left and right sums separately for every index, which is O(n²).",
-  "next": "2027-01-01",
+  "next": "2027-01-02",
   "pattern": "Left side vs right side",
   "platform": "LeetCode",
   "review": "",
@@ -433,7 +433,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/koko-eating-bananas/",
   "mistake": "Using float with ceil() loses precision. Use integer ceiling division.\nWith while(r - l > 1), check l before returning r.",
-  "next": "2027-01-02",
+  "next": "2027-01-04",
   "pattern": "Search on the answer",
   "platform": "LeetCode",
   "review": "Correct idea. Two improvements:\n1. The sort isn't needed. You only want the largest pile, so use max_element. The sort also adds O(n log n) that your complexity leaves out.\n2. Use long long for the total hours. It's a safer habit when summing many large values.",
@@ -517,7 +517,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/merge-sorted-array/",
   "mistake": "Merging from the front overwrites nums1.",
-  "next": "2026-12-29",
+  "next": "2026-12-30",
   "pattern": "Merge sorted arrays",
   "platform": "LeetCode",
   "review": "",
@@ -557,7 +557,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/min-stack/",
   "mistake": "Searching the whole stack for the minimum, which is O(n).",
-  "next": "2026-12-29",
+  "next": "2026-12-30",
   "pattern": "Stack with extra state",
   "platform": "GeeksforGeeks",
   "review": "",
@@ -599,7 +599,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
   "mistake": "Using normal binary search on a rotated array.",
-  "next": "2026-12-30",
+  "next": "2027-01-01",
   "pattern": "Rotated sorted array",
   "platform": "LeetCode",
   "review": "",
@@ -642,7 +642,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Checking the sum instead of whether N is odd.",
-  "next": "2027-01-08",
+  "next": "2027-01-09",
   "pattern": "Parity",
   "platform": "CodeChef",
   "review": "",
@@ -720,7 +720,7 @@
   "imp": 2,
   "link": "https://www.geeksforgeeks.org/problems/find-nth-root-of-m5843/1",
   "mistake": "Linear search times out. pow() is risky for large values.",
-  "next": "2027-01-13",
+  "next": "2027-01-14",
   "pattern": "Search on the answer",
   "platform": "GeeksforGeeks",
   "review": "Your notes warn against pow(), but the code still uses it. pow() returns a double, so comparing it with == is fragile. Write your own multiply loop with long long that stops as soon as the product passes m.",
@@ -804,7 +804,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Forgetting the +1 for one leftover element.",
-  "next": "2027-01-09",
+  "next": "2027-01-10",
   "pattern": "Count and pair",
   "platform": "CodeChef",
   "review": "",
@@ -846,7 +846,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/rotate-image/",
   "mistake": "Starting j from 0 swaps every pair twice. Start from i + 1.",
-  "next": "2027-01-04",
+  "next": "2027-01-05",
   "pattern": "Transform in place",
   "platform": "LeetCode",
   "review": "",
@@ -888,7 +888,7 @@
   "imp": 1,
   "link": "https://www.geeksforgeeks.org/problems/count-rotations-divisible-by-43523/1",
   "mistake": "Forgetting the pair made of the last and first digits. Forgetting - '0'.",
-  "next": "2027-01-11",
+  "next": "2027-01-12",
   "pattern": "Circular and modulo",
   "platform": "CodeChef",
   "review": "",
@@ -924,7 +924,7 @@
   "imp": 3,
   "link": "https://leetcode.com/problems/set-matrix-zeroes/",
   "mistake": "Changing the matrix during the first pass, so new zeros look like original ones.",
-  "next": "2027-01-05",
+  "next": "2027-01-07",
   "pattern": "Mark, then modify",
   "platform": "LeetCode / GFG",
   "review": "Correct. The usual interview follow-up is: can you do it in O(1) extra space? Try using the first row and first column as your markers.",
@@ -966,7 +966,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
   "mistake": "Writing l = mid + 1 instead of l = mid + 2. Using l <= r instead of l < r.",
-  "next": "2027-01-11",
+  "next": "2027-01-13",
   "pattern": "Neighbours give the direction",
   "platform": "LeetCode",
   "review": "",
@@ -1052,7 +1052,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/summary-ranges/",
   "mistake": "Ignoring integer overflow when comparing neighbours.",
-  "next": "2027-01-04",
+  "next": "2027-01-05",
   "pattern": "Group consecutive values",
   "platform": "LeetCode",
   "review": "Your final code is right, but one note isn't. nums[i+1] - nums[i] can overflow int, for example INT_MAX - INT_MIN. nums[i+1] == nums[i] + 1 is safe here because the array is sorted with no duplicates, so nums[i] is never INT_MAX when there is a next element.",
@@ -1094,7 +1094,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/third-maximum-number/",
   "mistake": "Forgetting duplicates gives a wrong answer.",
-  "next": "2027-01-03",
+  "next": "2027-01-04",
   "pattern": "Track the best so far",
   "platform": "LeetCode",
   "review": "This fails on your own compiler. There, long is only 32 bits, so LONG_MIN equals INT_MIN. I ran {1, 2, INT_MIN} and got 2 instead of INT_MIN. Use long long and LLONG_MIN.",
@@ -1134,7 +1134,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Using <= g instead of < g.",
-  "next": "2027-01-12",
+  "next": "2027-01-13",
   "pattern": "Cycles and modulo",
   "platform": "Practice",
   "review": "",
@@ -1168,7 +1168,7 @@
   "imp": 2,
   "link": "https://leetcode.com/problems/factorial-trailing-zeroes/",
   "mistake": "Using int when N can be 10^15. Counting only multiples of 5.",
-  "next": "2027-01-05",
+  "next": "2027-01-06",
   "pattern": "Counting factors",
   "platform": "Practice",
   "review": "",
@@ -1254,7 +1254,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Reading past the array. Use min(K + 1, N).",
-  "next": "2027-01-10",
+  "next": "2027-01-11",
   "pattern": "Sort, then choose",
   "platform": "CodeChef",
   "review": "I moved this from Prefix sum to Greedy and sorting. Also check the limits: if the values can be large, sum should be long long.",
@@ -1294,7 +1294,7 @@
   "imp": 1,
   "link": "",
   "mistake": "Using cin >> s. Forgetting cin.ignore() before the first getline.",
-  "next": "2027-01-13",
+  "next": "2027-01-14",
   "pattern": "Runs and scanning",
   "platform": "Practice",
   "review": "",
@@ -2162,6 +2162,110 @@
     "g": "Your notes"
    },
    {
+    "h": "8. Top K pattern: Kth largest using a size-K min heap",
+    "blocks": [
+     {
+      "t": "**Trigger:** find the kth largest element in an array or a continuously arriving stream."
+     },
+     {
+      "sub": "Core idea"
+     },
+     {
+      "steps": [
+       "Keep only the K largest values in a **min heap**.",
+       "Whenever its size exceeds K, pop the smallest one.",
+       "The root is the smallest of the K largest values, i.e. the **kth largest**."
+      ]
+     },
+     {
+      "sub": "Example: arr = [40, 30, 20, 10, 50, 5], K = 4"
+     },
+     {
+      "t": "There are N − K = 6 − 4 = 2 values to remove: 10 and 5. We do not need to calculate N − K in code."
+     },
+     {
+      "img": "img/heap-top-k-steps.png",
+      "w": 800,
+      "h": 486,
+      "alt": "Table that inserts 40, 30, 20, 10, 50 and 5 into a min heap of size 4. Inserting 50 makes the size 5, so 10 is removed. Inserting 5 makes it 5 again, so 5 is removed. The heap keeps 20, 40, 30, 50 and top is 20.",
+      "cap": "Step-by-step heap formation and removals"
+     },
+     {
+      "img": "img/heap-top-k-stream.png",
+      "w": 800,
+      "h": 451,
+      "alt": "The values ranked in descending order: 50, 40, 30 and 20 are kept, 10 and 5 are removed. The final min heap has root 20. After 60 arrives and 20 is popped, the root is 30.",
+      "cap": "Final min heap and streaming update"
+     },
+     {
+      "list": [
+       "The final heap has values 20, 30, 40, 50, so `top()` = **20**.",
+       "When 60 arrives, push it and pop 20. The new `top()` is **30**."
+      ]
+     },
+     {
+      "code": "priority_queue<int, vector<int>, greater<int>> pq;\nfor (int x : arr) {\n    pq.push(x);\n    if (pq.size() > k) pq.pop();\n}\ncout << pq.top(); // 20, if at least k elements exist",
+      "name": "Simple C++ template"
+     },
+     {
+      "sub": "For a stream"
+     },
+     {
+      "steps": [
+       "`push(val)`",
+       "Pop if size > k.",
+       "Return `top()` after at least K elements have been seen."
+      ]
+     },
+     {
+      "t": "The heap size is at most K after each completed insertion (temporarily K + 1)."
+     },
+     {
+      "sub": "Complexity"
+     },
+     {
+      "table": {
+       "head": [
+        "Task",
+        "Cost"
+       ],
+       "rows": [
+        [
+         "All N values, K ≥ 2",
+         "O(N log K)"
+        ],
+        [
+         "All N values, K = 1",
+         "O(N)"
+        ],
+        [
+         "One insertion, K ≥ 2",
+         "O(log K)"
+        ],
+        [
+         "top()",
+         "O(1)"
+        ],
+        [
+         "Auxiliary space",
+         "O(K)"
+        ]
+       ]
+      }
+     },
+     {
+      "sub": "Remember"
+     },
+     {
+      "list": [
+       "**Kth largest** → min heap of size K",
+       "**Kth smallest** → max heap of size K"
+      ]
+     }
+    ],
+    "g": "Your notes"
+   },
+   {
     "h": "What a heap is",
     "t": "A heap is a complete binary tree with one rule:\n- Max-heap: every parent is >= its children, so the largest value is at the top.\n- Min-heap: every parent is <= its children, so the smallest value is at the top.\n\n\"Complete\" means every level is full, except the last one, which fills from left to right. That is what lets us store it in a plain array.\n\nOnly the top is guaranteed. The rest is not sorted, and left and right children have no order between them.\n\nA priority queue is the idea (\"give me the best item first\"). A heap is the usual way to build it.",
     "g": "More for revision"
@@ -2239,8 +2343,7 @@
    },
    {
     "h": "Pattern 1: Top K",
-    "t": "Clue: \"K largest\", \"K closest\", \"K most frequent\".\n\nUse the opposite heap: a min-heap for the K largest, and a max-heap for the K smallest. The top is the weakest of your K, so it is the one to throw away.\n\nTime O(n log k), space O(k). Sorting takes O(n log n).",
-    "code": "// kth largest: keep the k largest seen so far in a MIN-heap\nint kthLargest(const vector<int>& a, int k) {\n    priority_queue<int, vector<int>, greater<int>> pq;\n    for (int x : a) {\n        pq.push(x);\n        if ((int)pq.size() > k) pq.pop();       // throw away the smallest\n    }\n    return pq.top();                            // smallest of the k largest\n}",
+    "t": "Clue: \"K largest\", \"K closest\", \"K most frequent\".\n\nThe idea, template and complexity are in your notes, section 8. The top is the weakest of your K, so it is the one to throw away.\n\nFor comparison, sorting everything takes O(n log n) and needs all the data first.",
     "g": "More for revision"
    },
    {
@@ -3063,7 +3166,7 @@
    }
   ],
   "step": 0,
-  "next": "2027-01-07",
+  "next": "2027-01-08",
   "created": 1798478211679,
   "review": "Both approaches are correct, and it's good that you know two. I ran them on thousands of random arrays and they matched sorting every time.\n\nLead with the min heap in an interview: it uses only O(k) space and also works on a stream.\n\nSmall improvement: when the heap already has k values and the new one isn't larger than top(), skip the push. It saves work.\n\nFollow-up to prepare: quickselect finds the answer in O(n) time on average. What is its worst case, and why?",
   "sections": [
@@ -3689,7 +3792,7 @@
    }
   ],
   "step": 0,
-  "next": "2026-12-31",
+  "next": "2027-01-01",
   "created": 1798542461258,
   "title": "Last Stone Weight",
   "platform": "LeetCode",
@@ -3961,7 +4064,7 @@
    }
   ],
   "step": 0,
-  "next": "2027-01-08",
+  "next": "2027-01-10",
   "created": 1798542461259,
   "title": "Min Cost to Connect Ropes",
   "platform": "GeeksforGeeks",
